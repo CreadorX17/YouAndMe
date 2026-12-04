@@ -833,4 +833,59 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get comingSoonBody => 'Esta sección llegará en una próxima fase.';
+
+  @override
+  String get profilesTitle => 'Personas y perfiles';
+
+  @override
+  String get addPerson => 'Añadir persona';
+
+  @override
+  String get editPerson => 'Editar persona';
+
+  @override
+  String get personName => 'Nombre';
+
+  @override
+  String get personEmoji => 'Emoji';
+
+  @override
+  String get personRole => 'Rol';
+
+  @override
+  String get personPetName => 'Nombre en el rol (ej. Rex)';
+
+  @override
+  String get personSpecies => 'Especie (perro, gato, conejo, poni…)';
+
+  @override
+  String get personPronouns => 'Pronombres';
+
+  @override
+  String get personAddress => 'Cómo prefiere que le llamen';
+
+  @override
+  String get personTraits => 'Personalidad';
+
+  @override
+  String get personTreats => 'Gustos y premios';
+
+  @override
+  String get personAftercare => 'Cuidados después de jugar';
+
+  @override
+  String get personNotes => 'Notas';
+
+  @override
+  String get commaHint => 'Separadas por comas';
+
+  @override
+  String get removePersonTitle => '¿Eliminar a esta persona?';
+
+  @override
+  String get removePersonBody =>
+      'Se borrarán también sus puntos y su historial. No se puede deshacer.';
+
+  @override
+  String get needOnePerson => 'Debe quedar al menos una persona.';
 }

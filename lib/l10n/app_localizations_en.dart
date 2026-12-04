@@ -833,4 +833,59 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get comingSoonBody => 'This section arrives in a later phase.';
+
+  @override
+  String get profilesTitle => 'People & profiles';
+
+  @override
+  String get addPerson => 'Add person';
+
+  @override
+  String get editPerson => 'Edit person';
+
+  @override
+  String get personName => 'Name';
+
+  @override
+  String get personEmoji => 'Emoji';
+
+  @override
+  String get personRole => 'Role';
+
+  @override
+  String get personPetName => 'Role name (e.g. Rex)';
+
+  @override
+  String get personSpecies => 'Species (puppy, kitten, bunny, pony…)';
+
+  @override
+  String get personPronouns => 'Pronouns';
+
+  @override
+  String get personAddress => 'How they like to be called';
+
+  @override
+  String get personTraits => 'Personality';
+
+  @override
+  String get personTreats => 'Likes & rewards';
+
+  @override
+  String get personAftercare => 'Aftercare needs';
+
+  @override
+  String get personNotes => 'Notes';
+
+  @override
+  String get commaHint => 'Comma separated';
+
+  @override
+  String get removePersonTitle => 'Remove this person?';
+
+  @override
+  String get removePersonBody =>
+      'Their points and history will be deleted too. This cannot be undone.';
+
+  @override
+  String get needOnePerson => 'At least one person must remain.';
 }

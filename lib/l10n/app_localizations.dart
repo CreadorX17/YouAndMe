@@ -1627,6 +1627,114 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Esta sección llegará en una próxima fase.'**
   String get comingSoonBody;
+
+  /// No description provided for @profilesTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Personas y perfiles'**
+  String get profilesTitle;
+
+  /// No description provided for @addPerson.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir persona'**
+  String get addPerson;
+
+  /// No description provided for @editPerson.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar persona'**
+  String get editPerson;
+
+  /// No description provided for @personName.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre'**
+  String get personName;
+
+  /// No description provided for @personEmoji.
+  ///
+  /// In es, this message translates to:
+  /// **'Emoji'**
+  String get personEmoji;
+
+  /// No description provided for @personRole.
+  ///
+  /// In es, this message translates to:
+  /// **'Rol'**
+  String get personRole;
+
+  /// No description provided for @personPetName.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre en el rol (ej. Rex)'**
+  String get personPetName;
+
+  /// No description provided for @personSpecies.
+  ///
+  /// In es, this message translates to:
+  /// **'Especie (perro, gato, conejo, poni…)'**
+  String get personSpecies;
+
+  /// No description provided for @personPronouns.
+  ///
+  /// In es, this message translates to:
+  /// **'Pronombres'**
+  String get personPronouns;
+
+  /// No description provided for @personAddress.
+  ///
+  /// In es, this message translates to:
+  /// **'Cómo prefiere que le llamen'**
+  String get personAddress;
+
+  /// No description provided for @personTraits.
+  ///
+  /// In es, this message translates to:
+  /// **'Personalidad'**
+  String get personTraits;
+
+  /// No description provided for @personTreats.
+  ///
+  /// In es, this message translates to:
+  /// **'Gustos y premios'**
+  String get personTreats;
+
+  /// No description provided for @personAftercare.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuidados después de jugar'**
+  String get personAftercare;
+
+  /// No description provided for @personNotes.
+  ///
+  /// In es, this message translates to:
+  /// **'Notas'**
+  String get personNotes;
+
+  /// No description provided for @commaHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Separadas por comas'**
+  String get commaHint;
+
+  /// No description provided for @removePersonTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Eliminar a esta persona?'**
+  String get removePersonTitle;
+
+  /// No description provided for @removePersonBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Se borrarán también sus puntos y su historial. No se puede deshacer.'**
+  String get removePersonBody;
+
+  /// No description provided for @needOnePerson.
+  ///
+  /// In es, this message translates to:
+  /// **'Debe quedar al menos una persona.'**
+  String get needOnePerson;
 }
 
 class _AppLocalizationsDelegate
