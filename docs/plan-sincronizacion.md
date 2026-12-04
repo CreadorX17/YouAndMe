@@ -55,7 +55,7 @@ Usar `records` genérico evita una migración por cada campo nuevo y encaja con 
 |---|---|
 | 2.1 | **Hecho:** ids deterministas de descuentos y `SyncCodec` (aplanar, reensamblar, diferencias) con tests. |
 | 2.2 | **Hecho:** esquema SQL, RLS y comprobación de políticas en `supabase/`. |
-| 2.3 | Pantallas de cuenta obligatoria: registro, entrada con correo y con Google, recuperar contraseña. |
+| 2.3 | **Hecho:** cuenta obligatoria con registro, entrada con correo y con Google, recuperar contraseña y cerrar sesión. |
 | 2.4 | Crear dinámica, invitar y unirse con código. |
 | 2.5 | Motor de sincronización con cola sin conexión. |
 | 2.6 | Realtime y estado de conexión en la interfaz. |
@@ -86,3 +86,11 @@ Garantías verificadas: quien no está en la dinámica no ve ni escribe nada; la
 Límite conocido: como los datos viajan como JSON en `records`, el servidor no puede validar cada regla de negocio (por ejemplo, que un sub no cambie el coste de un premio). Esas reglas las aplica la app; el servidor garantiza aislamiento entre dinámicas, autoría del diario y protocolos solo de quien guía. Si algún día hace falta más rigor, se pasa a tablas tipadas.
 
 El aviso del analizador de Supabase sobre funciones `SECURITY DEFINER` es esperado: son las tres funciones de la app (crear dinámica, invitar, canjear) y tres ayudantes que las políticas necesitan; solo responden sobre la propia cuenta.
+
+## Ajustes pendientes en el panel de Supabase (los haces tú)
+
+En *Authentication → URL Configuration*:
+- **Site URL:** la dirección final de la web cuando exista. Mientras tanto, `http://localhost:8099` sirve para probar.
+- **Redirect URLs:** añade `http://localhost:8099/**` y `io.supabase.youandme://login-callback/` (vuelta del inicio de sesión en el móvil).
+
+En *Authentication → Sign In / Providers → Email*: deja activada la confirmación de correo.
