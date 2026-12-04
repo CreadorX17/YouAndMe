@@ -308,8 +308,12 @@ class AppController extends ChangeNotifier {
           final created = dateOnly(t.createdAt);
           if (t.extra || t.penalty <= 0 || t.assigneeId.isEmpty || created.isAfter(d)) continue;
           if (!t.isDueOn(d) || t.completionOn(d) != null || t.missedOn(d)) continue;
-          t.completions.add(Completion(day: dayKey(d), status: 'missed'));
+          // ids fijos: si dos móviles calculan el mismo descuento, al fusionar queda uno solo
+          final penaltyId = 'penalty:${t.id}:${dayKey(d)}';
+          t.completions.add(Completion(id: 'missed:${t.id}:${dayKey(d)}', day: dayKey(d), status: 'missed'));
+          if (data.ledger.any((e) => e.id == penaltyId)) continue;
           data.ledger.add(LedgerEntry(
+            id: penaltyId,
             memberId: t.assigneeId,
             delta: -t.penalty,
             reason: t.title,
