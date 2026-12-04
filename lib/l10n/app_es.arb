@@ -1,0 +1,453 @@
+{
+  "@@locale": "es",
+  "appName": "YouAndMe",
+  "cancel": "Cancelar",
+  "save": "Guardar",
+  "delete": "Eliminar",
+  "confirm": "Confirmar",
+  "continueLabel": "Continuar",
+  "back": "Volver",
+  "add": "Añadir",
+  "edit": "Editar",
+  "close": "Cerrar",
+  "yes": "Sí",
+  "none": "Ninguno",
+  "missingField": "Falta: {field}",
+  "@missingField": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "copied": "Copiado al portapapeles",
+  "navHome": "Inicio",
+  "navTasks": "Tareas",
+  "navTrain": "Entrenar",
+  "navMore": "Más",
+  "pointsName": "Good puppy points",
+  "pointsAbbr": "GPP",
+  "ptsPlus": "+{n} {unit}",
+  "@ptsPlus": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "ptsMinus": "−{n} {unit}",
+  "@ptsMinus": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "ptsAmount": "{n} {unit}",
+  "@ptsAmount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "semPoints": "{n} {name}",
+  "@semPoints": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "roleHandler": "Handler",
+  "rolePet": "Pup",
+  "roleSwitch": "Switch",
+  "roleOther": "Otro",
+  "errPausedRed": "La dinámica está en pausa roja. Primero, cuidaros.",
+  "errPausedYellow": "La dinámica está en pausa amarilla. Hablad antes de continuar.",
+  "errInsufficient": "No alcanzan los puntos.",
+  "errNotAllowed": "Esta acción corresponde a quien guía.",
+  "trafficLight": "Semáforo",
+  "lightGreen": "Verde · todo bien",
+  "lightYellow": "Amarillo · bajemos el ritmo",
+  "lightRed": "Rojo · paramos todo",
+  "lightYellowDesc": "Se detienen correcciones y descuentos.",
+  "lightRedDesc": "Se pausan tareas, canjes y entrenamiento. Primero, el cuidado.",
+  "pauseBannerYellow": "Pausa amarilla de {name}",
+  "@pauseBannerYellow": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pauseBannerRed": "Pausa roja de {name}",
+  "@pauseBannerRed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "resume": "Reanudar",
+  "resumeConfirmTitle": "¿Reanudar?",
+  "resumeConfirmBody": "Reanudad solo si ambos estáis bien y lo habéis hablado.",
+  "safetyNote": "La palabra de seguridad en la app no sustituye la que acordáis para cuando no hay teléfono a mano.",
+  "safewordRed": "Palabra roja",
+  "safewordYellow": "Palabra amarilla",
+  "safewordRedDefault": "Rojo",
+  "safewordYellowDefault": "Amarillo",
+  "setupTitle": "Bienvenide a YouAndMe",
+  "setupSubtitle": "Un espacio privado para vuestra dinámica. Todo se guarda solo en este dispositivo.",
+  "setupDynamicName": "Nombre de vuestra dinámica",
+  "setupDynamicDefault": "Nuestra dinámica",
+  "setupYou": "Tú",
+  "setupPartner": "Tu pareja",
+  "setupName": "Nombre",
+  "setupRole": "Rol",
+  "setupStart": "Empezar",
+  "setupLanguage": "Idioma",
+  "setupPrivacy": "Puedes poner un PIN en Ajustes. Solo para mayores de 18 años.",
+  "rewardFavTreat": "Premio favorito",
+  "rewardCuddle": "Mimos y rascado (10 min)",
+  "rewardMovie": "Elegir la película",
+  "rewardPlayTime": "Hora extra de juego",
+  "rewardDinner": "Elegir la cena",
+  "homeGreeting": "Hola, {name}",
+  "@homeGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeDynamicFallback": "Nuestra dinámica",
+  "homeRituals": "Obligatorias de hoy",
+  "homeStreak": "Racha de {n} días",
+  "@homeStreak": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "homeLevel": "Nivel {n}",
+  "@homeLevel": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "homeXp": "{xp} / {total} XP para el siguiente nivel",
+  "@homeXp": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "homeForToday": "Para hoy",
+  "homeSeeAll": "Ver todo",
+  "homeNothingToday": "No hay tareas para hoy.",
+  "homePendingReviews": "{n} por revisar",
+  "@homePendingReviews": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "homeProposals": "{n} propuestas",
+  "@homeProposals": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "homeNoPets": "Aún no hay nadie con rol de mascota.",
+  "homeBalanceOf": "Saldo de {name}",
+  "@homeBalanceOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tasksTitle": "Tareas",
+  "tabToday": "Hoy",
+  "tabAll": "Todas",
+  "tabReview": "Revisar",
+  "sectionMandatory": "Obligatorias",
+  "sectionExtra": "Extras (opcionales)",
+  "tagMandatoryPenalty": "Obligatoria · −{n} si no se cumple",
+  "@tagMandatoryPenalty": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tagMandatory": "Obligatoria",
+  "tagExtraBonus": "Extra · bonus",
+  "tagProposed": "Propuesta",
+  "markDone": "Marcar como hecha",
+  "taskDoneToast": "¡Hecha!",
+  "taskPendingApproval": "Enviada: espera la revisión",
+  "taskMissed": "No cumplida",
+  "newTask": "Nueva tarea",
+  "proposeTask": "Proponer tarea",
+  "editTask": "Editar tarea",
+  "taskTitleField": "Título",
+  "taskDescriptionField": "Descripción",
+  "taskCategory": "Categoría",
+  "taskAssignee": "Asignada a",
+  "taskKind": "Tipo de tarea",
+  "kindMandatory": "Obligatoria",
+  "kindExtra": "Extra (opcional)",
+  "taskRepeat": "Repetición",
+  "repOnce": "Una vez",
+  "repDaily": "Cada día",
+  "repWeekly": "Semanal",
+  "taskWeekdays": "Días",
+  "taskPointsField": "Puntos al cumplirla (bonus si es extra)",
+  "taskPenaltyField": "Si no se cumple (solo obligatorias)",
+  "taskRequiresApproval": "Requiere aprobación",
+  "taskRequiresApprovalHint": "Quien guía revisa antes de dar los puntos",
+  "taskPenaltyNote": "Se avisa antes de aceptar la tarea. No se aplica con el semáforo en amarillo o rojo.",
+  "taskProposeNote": "Tu propuesta llega a quien guía, que fija los puntos y el descuento.",
+  "taskSaved": "Tarea guardada",
+  "taskProposedToast": "Propuesta enviada",
+  "accept": "Aceptar",
+  "reject": "Rechazar",
+  "approve": "Aprobar",
+  "requestRedo": "Pedir repetir",
+  "forgive": "Perdonar",
+  "proposalFrom": "Propuesta de {name}",
+  "@proposalFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewFrom": "{name} envió esta tarea",
+  "@reviewFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tabProposals": "Propuestas",
+  "tasksEmptyHint": "Aún no hay tareas. Quien guía puede crear la primera.",
+  "tasksEmptyPet": "Aún no hay tareas. Puedes proponer una.",
+  "recentMissed": "Descuentos recientes",
+  "catRoutine": "Rutina",
+  "catTraining": "Entrenamiento",
+  "catObedience": "Obediencia",
+  "catCare": "Cuidado",
+  "catPlay": "Juego",
+  "catSocial": "Socialización",
+  "catWellbeing": "Bienestar",
+  "catCommunication": "Comunicación",
+  "catOther": "Otros",
+  "wd1": "L",
+  "wd2": "M",
+  "wd3": "X",
+  "wd4": "J",
+  "wd5": "V",
+  "wd6": "S",
+  "wd7": "D",
+  "trainTitle": "Entrenamiento",
+  "newCommand": "Nuevo comando",
+  "cmdName": "Nombre",
+  "cmdCue": "Señal o palabra",
+  "cmdPoints": "Puntos por cada logro",
+  "cmdCategory": "Categoría",
+  "resultFail": "Falló",
+  "resultPartial": "A medias",
+  "resultSuccess": "¡Logrado!",
+  "mastery0": "Nuevo",
+  "mastery1": "Aprendiz",
+  "mastery2": "En progreso",
+  "mastery3": "Competente",
+  "mastery4": "Experto",
+  "trainLogged": "Intento registrado",
+  "trainEmpty": "Aún no hay comandos. Quien guía puede añadir el primero.",
+  "trainNoPets": "Primero añade a alguien con rol de mascota.",
+  "cmdCatBasic": "Básico",
+  "cmdCatObedience": "Obediencia",
+  "cmdCatTricks": "Trucos",
+  "cmdCatProtocol": "Protocolo",
+  "cmdCatPlay": "Juego",
+  "cmdCatHome": "Casa",
+  "lastAttempts": "Últimos intentos: {n}",
+  "@lastAttempts": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardsTitle": "Premios",
+  "tabRewards": "Premios",
+  "tabLedger": "Libro",
+  "redeem": "Canjear",
+  "redeemedToast": "Canjeado: {title}",
+  "@redeemedToast": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "missingPoints": "Faltan {n}",
+  "@missingPoints": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "newReward": "Nuevo premio",
+  "rewardTitleField": "Premio",
+  "rewardCostField": "Coste",
+  "ledgerEmpty": "Todavía no hay movimientos.",
+  "rewardsEmpty": "No hay premios. Quien guía puede crearlos.",
+  "kindTask": "Tarea",
+  "kindExtraLedger": "Extra",
+  "kindTraining": "Entrenamiento",
+  "kindPenalty": "Descuento",
+  "kindRedeem": "Canje",
+  "kindManual": "Ajuste",
+  "summaryTitle": "Resumen",
+  "periodWeek": "Semana",
+  "periodMonth": "Mes",
+  "periodAll": "Todo",
+  "kpiBalance": "Saldo",
+  "kpiEarned": "Ganados",
+  "kpiPenalized": "Descontados",
+  "kpiExtras": "Extras",
+  "kpiExtrasValue": "{done} de {offered}",
+  "@kpiExtrasValue": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "offered": {
+        "type": "int"
+      }
+    }
+  },
+  "chartBalance": "Saldo en el tiempo",
+  "chartCompliance": "Cumplimiento de obligatorias",
+  "chartCategories": "Dónde se ganan los puntos",
+  "chartObligExtras": "Obligatorias y extras",
+  "chartTopCommands": "Comandos",
+  "semBalanceChart": "Gráfico de líneas: saldo de {name}, de {from} a {to} puntos",
+  "@semBalanceChart": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "semBarsChart": "Barras: porcentaje de obligatorias cumplidas por día",
+  "semDonutChart": "Anillo: reparto de puntos por categoría",
+  "summaryNoData": "Todavía no hay datos suficientes.",
+  "doneOfTotal": "{done} de {total}",
+  "@doneOfTotal": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "summaryWho": "Resumen de {name}",
+  "@summaryWho": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsTitle": "Ajustes y seguridad",
+  "language": "Idioma",
+  "langSystem": "Del dispositivo",
+  "langEs": "Español",
+  "langEn": "English",
+  "appearance": "Apariencia",
+  "paletteTitle": "Paleta (cambia botones, estrellas y gráficas)",
+  "palette_lavender": "Lavanda",
+  "palette_rose": "Rosa",
+  "palette_mint": "Menta",
+  "palette_peach": "Durazno",
+  "palette_sky": "Cielo",
+  "palette_butter": "Mantequilla",
+  "themeMode": "Tema",
+  "themeSystem": "Sistema",
+  "themeLight": "Claro",
+  "themeDark": "Oscuro",
+  "security": "Privacidad",
+  "pinTitle": "Bloqueo con PIN",
+  "pinOn": "Activado",
+  "pinOff": "Desactivado",
+  "pinSetTitle": "Elige un PIN de 4 a 6 números",
+  "pinEnter": "Introduce tu PIN",
+  "pinWrong": "PIN incorrecto",
+  "pinRemove": "Quitar PIN",
+  "unlock": "Desbloquear",
+  "vocabulary": "Vocabulario propio",
+  "vocabularyHint": "Cambia los nombres por los que uséis.",
+  "dynamicNameLabel": "Nombre de la dinámica",
+  "handlerLabel": "Nombre del rol que guía",
+  "petLabel": "Nombre del rol de mascota",
+  "pointsLabel": "Nombre de la moneda",
+  "data": "Datos",
+  "exportData": "Copiar copia de seguridad",
+  "exportHint": "Se copia sin tu PIN. Guárdala en un lugar privado.",
+  "activeProfile": "Perfil activo",
+  "moreTitle": "Más",
+  "moreSubtitle": "Todo lo de vuestra dinámica",
+  "modSummary": "Resumen y gráficas",
+  "modRewards": "Premios",
+  "modSettings": "Ajustes y seguridad",
+  "modRules": "Protocolos y contrato",
+  "modConsent": "Consentimiento",
+  "modScenes": "Escenas",
+  "modDiary": "Diario",
+  "modCheckin": "Check-in",
+  "modGear": "Accesorios",
+  "modCalendar": "Calendario",
+  "modChat": "Chat y distancia",
+  "modDynamic": "Nuestra dinámica",
+  "modProfile": "Perfil de la mascota",
+  "comingSoon": "Próximamente",
+  "comingSoonBody": "Esta sección llegará en una próxima fase."
+}
