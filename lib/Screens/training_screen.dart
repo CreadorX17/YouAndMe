@@ -70,9 +70,12 @@ class TrainingScreen extends StatelessWidget {
                   Expanded(
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 3),
-                      child: OutlinedButton.icon(
-                        icon: Icon(icon, size: 18),
-                        label: FittedBox(child: Text(label)),
+                      child: OutlinedButton(
+                        style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 4)),
+                        child: Column(mainAxisSize: MainAxisSize.min, children: [
+                          Icon(icon, size: 18),
+                          Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12)),
+                        ]),
                         onPressed: () {
                           final err = app.logTraining(c, petId, v);
                           err != null ? context.showError(err) : toast(context, l.trainLogged);
