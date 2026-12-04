@@ -9,6 +9,7 @@ import '../Screens/home_screen.dart';
 import '../Screens/more_screen.dart';
 import '../Screens/profiles_screen.dart';
 import '../Screens/rewards_screen.dart';
+import '../Screens/rules_screen.dart';
 import '../Screens/safety_screen.dart';
 import '../Screens/setup_screen.dart';
 import '../Screens/settings_screen.dart';
@@ -31,6 +32,7 @@ abstract final class Routes {
   static const profiles = '/profiles';
   static const diary = '/diary';
   static const consent = '/consent';
+  static const rules = '/rules';
   static const checkin = '/checkin';
   static String soon(String id) => '/soon/$id';
 }
@@ -65,6 +67,7 @@ GoRouter buildRouter(AppController app) => GoRouter(
         GoRoute(path: Routes.profiles, parentNavigatorKey: _rootKey, builder: (_, _) => const ProfilesScreen()),
         GoRoute(path: Routes.diary, parentNavigatorKey: _rootKey, builder: (_, _) => const DiaryScreen()),
         GoRoute(path: Routes.consent, parentNavigatorKey: _rootKey, builder: (_, _) => const ConsentScreen()),
+        GoRoute(path: Routes.rules, parentNavigatorKey: _rootKey, builder: (_, _) => const RulesScreen()),
         GoRoute(path: Routes.checkin, parentNavigatorKey: _rootKey, builder: (_, _) => const CheckinScreen()),
         GoRoute(
           path: '/soon/:id',
