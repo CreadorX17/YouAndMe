@@ -477,5 +477,39 @@
   "calendarTitle": "Calendar",
   "calendarNoEvents": "Nothing for this day.",
   "calendarScenes": "Scenes",
-  "calendarTasks": "One-off tasks"
+  "calendarTasks": "One-off tasks",
+  "authTitle": "Sign in to YouAndMe",
+  "authSubtitle": "You need an account to use the app and share it with your partner.",
+  "tabSignIn": "Sign in",
+  "tabSignUp": "Create account",
+  "emailField": "Email",
+  "passwordField": "Password",
+  "passwordHint": "At least 8 characters",
+  "signInButton": "Sign in",
+  "signUpButton": "Create account",
+  "googleButton": "Continue with Google",
+  "orDivider": "or",
+  "forgotPassword": "Forgot your password?",
+  "resetSent": "We emailed you a link to change your password.",
+  "confirmEmailSent": "Check your email and confirm the account to sign in.",
+  "ageCheck": "I am 18 or older",
+  "ageRequired": "You must be 18 or older.",
+  "errInvalidCredentials": "Wrong email or password.",
+  "errEmailNotConfirmed": "Confirm your email before signing in.",
+  "errWeakPassword": "That password is too weak.",
+  "errAlreadyRegistered": "That email already has an account.",
+  "errNetwork": "Can't reach the server. Try again.",
+  "errUnknown": "Something went wrong. Try again.",
+  "signOut": "Sign out",
+  "accountTitle": "Account",
+  "signedInAs": "Signed in as {email}",
+  "emailInvalid": "Enter a valid email.",
+  "passwordShort": "The password needs at least 8 characters.",
+  "@signedInAs": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -1475,4 +1475,89 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get calendarTasks => 'One-off tasks';
+
+  @override
+  String get authTitle => 'Sign in to YouAndMe';
+
+  @override
+  String get authSubtitle =>
+      'You need an account to use the app and share it with your partner.';
+
+  @override
+  String get tabSignIn => 'Sign in';
+
+  @override
+  String get tabSignUp => 'Create account';
+
+  @override
+  String get emailField => 'Email';
+
+  @override
+  String get passwordField => 'Password';
+
+  @override
+  String get passwordHint => 'At least 8 characters';
+
+  @override
+  String get signInButton => 'Sign in';
+
+  @override
+  String get signUpButton => 'Create account';
+
+  @override
+  String get googleButton => 'Continue with Google';
+
+  @override
+  String get orDivider => 'or';
+
+  @override
+  String get forgotPassword => 'Forgot your password?';
+
+  @override
+  String get resetSent => 'We emailed you a link to change your password.';
+
+  @override
+  String get confirmEmailSent =>
+      'Check your email and confirm the account to sign in.';
+
+  @override
+  String get ageCheck => 'I am 18 or older';
+
+  @override
+  String get ageRequired => 'You must be 18 or older.';
+
+  @override
+  String get errInvalidCredentials => 'Wrong email or password.';
+
+  @override
+  String get errEmailNotConfirmed => 'Confirm your email before signing in.';
+
+  @override
+  String get errWeakPassword => 'That password is too weak.';
+
+  @override
+  String get errAlreadyRegistered => 'That email already has an account.';
+
+  @override
+  String get errNetwork => 'Can\'t reach the server. Try again.';
+
+  @override
+  String get errUnknown => 'Something went wrong. Try again.';
+
+  @override
+  String get signOut => 'Sign out';
+
+  @override
+  String get accountTitle => 'Account';
+
+  @override
+  String signedInAs(String email) {
+    return 'Signed in as $email';
+  }
+
+  @override
+  String get emailInvalid => 'Enter a valid email.';
+
+  @override
+  String get passwordShort => 'The password needs at least 8 characters.';
 }

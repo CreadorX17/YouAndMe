@@ -672,5 +672,39 @@
   "calendarTitle": "Calendario",
   "calendarNoEvents": "Nada para este día.",
   "calendarScenes": "Escenas",
-  "calendarTasks": "Tareas puntuales"
+  "calendarTasks": "Tareas puntuales",
+  "authTitle": "Entra a YouAndMe",
+  "authSubtitle": "Necesitas una cuenta para usar la app y compartirla con tu pareja.",
+  "tabSignIn": "Entrar",
+  "tabSignUp": "Crear cuenta",
+  "emailField": "Correo",
+  "passwordField": "Contraseña",
+  "passwordHint": "Mínimo 8 caracteres",
+  "signInButton": "Entrar",
+  "signUpButton": "Crear cuenta",
+  "googleButton": "Continuar con Google",
+  "orDivider": "o",
+  "forgotPassword": "¿Olvidaste tu contraseña?",
+  "resetSent": "Te enviamos un correo para cambiar la contraseña.",
+  "confirmEmailSent": "Revisa tu correo y confirma la cuenta para entrar.",
+  "ageCheck": "Tengo 18 años o más",
+  "ageRequired": "Debes ser mayor de 18 años.",
+  "errInvalidCredentials": "Correo o contraseña incorrectos.",
+  "errEmailNotConfirmed": "Confirma tu correo antes de entrar.",
+  "errWeakPassword": "La contraseña es demasiado débil.",
+  "errAlreadyRegistered": "Ese correo ya tiene una cuenta.",
+  "errNetwork": "Sin conexión con el servidor. Inténtalo de nuevo.",
+  "errUnknown": "Algo salió mal. Inténtalo de nuevo.",
+  "signOut": "Cerrar sesión",
+  "accountTitle": "Cuenta",
+  "signedInAs": "Sesión iniciada como {email}",
+  "emailInvalid": "Escribe un correo válido.",
+  "passwordShort": "La contraseña necesita al menos 8 caracteres.",
+  "@signedInAs": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  }
 }

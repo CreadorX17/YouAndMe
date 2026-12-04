@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../Models/member.dart';
+import '../Services/auth_service.dart';
 import 'app_localizations.dart';
 
 extension L10nX on BuildContext {
@@ -97,4 +98,13 @@ String gearTypeLabel(AppLocalizations l, String id) => switch (id) {
       'bowl' => l.gtBowl,
       'other' || 'Otro' => l.gtOther,
       _ => id,
+    };
+
+String authFailureText(AppLocalizations l, AuthFailure f) => switch (f) {
+      AuthFailure.invalidCredentials => l.errInvalidCredentials,
+      AuthFailure.emailNotConfirmed => l.errEmailNotConfirmed,
+      AuthFailure.weakPassword => l.errWeakPassword,
+      AuthFailure.alreadyRegistered => l.errAlreadyRegistered,
+      AuthFailure.network => l.errNetwork,
+      AuthFailure.unknown => l.errUnknown,
     };

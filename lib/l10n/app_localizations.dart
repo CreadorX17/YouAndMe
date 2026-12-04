@@ -2839,6 +2839,168 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Tareas puntuales'**
   String get calendarTasks;
+
+  /// No description provided for @authTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Entra a YouAndMe'**
+  String get authTitle;
+
+  /// No description provided for @authSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Necesitas una cuenta para usar la app y compartirla con tu pareja.'**
+  String get authSubtitle;
+
+  /// No description provided for @tabSignIn.
+  ///
+  /// In es, this message translates to:
+  /// **'Entrar'**
+  String get tabSignIn;
+
+  /// No description provided for @tabSignUp.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear cuenta'**
+  String get tabSignUp;
+
+  /// No description provided for @emailField.
+  ///
+  /// In es, this message translates to:
+  /// **'Correo'**
+  String get emailField;
+
+  /// No description provided for @passwordField.
+  ///
+  /// In es, this message translates to:
+  /// **'Contraseña'**
+  String get passwordField;
+
+  /// No description provided for @passwordHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Mínimo 8 caracteres'**
+  String get passwordHint;
+
+  /// No description provided for @signInButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Entrar'**
+  String get signInButton;
+
+  /// No description provided for @signUpButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear cuenta'**
+  String get signUpButton;
+
+  /// No description provided for @googleButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Continuar con Google'**
+  String get googleButton;
+
+  /// No description provided for @orDivider.
+  ///
+  /// In es, this message translates to:
+  /// **'o'**
+  String get orDivider;
+
+  /// No description provided for @forgotPassword.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Olvidaste tu contraseña?'**
+  String get forgotPassword;
+
+  /// No description provided for @resetSent.
+  ///
+  /// In es, this message translates to:
+  /// **'Te enviamos un correo para cambiar la contraseña.'**
+  String get resetSent;
+
+  /// No description provided for @confirmEmailSent.
+  ///
+  /// In es, this message translates to:
+  /// **'Revisa tu correo y confirma la cuenta para entrar.'**
+  String get confirmEmailSent;
+
+  /// No description provided for @ageCheck.
+  ///
+  /// In es, this message translates to:
+  /// **'Tengo 18 años o más'**
+  String get ageCheck;
+
+  /// No description provided for @ageRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Debes ser mayor de 18 años.'**
+  String get ageRequired;
+
+  /// No description provided for @errInvalidCredentials.
+  ///
+  /// In es, this message translates to:
+  /// **'Correo o contraseña incorrectos.'**
+  String get errInvalidCredentials;
+
+  /// No description provided for @errEmailNotConfirmed.
+  ///
+  /// In es, this message translates to:
+  /// **'Confirma tu correo antes de entrar.'**
+  String get errEmailNotConfirmed;
+
+  /// No description provided for @errWeakPassword.
+  ///
+  /// In es, this message translates to:
+  /// **'La contraseña es demasiado débil.'**
+  String get errWeakPassword;
+
+  /// No description provided for @errAlreadyRegistered.
+  ///
+  /// In es, this message translates to:
+  /// **'Ese correo ya tiene una cuenta.'**
+  String get errAlreadyRegistered;
+
+  /// No description provided for @errNetwork.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin conexión con el servidor. Inténtalo de nuevo.'**
+  String get errNetwork;
+
+  /// No description provided for @errUnknown.
+  ///
+  /// In es, this message translates to:
+  /// **'Algo salió mal. Inténtalo de nuevo.'**
+  String get errUnknown;
+
+  /// No description provided for @signOut.
+  ///
+  /// In es, this message translates to:
+  /// **'Cerrar sesión'**
+  String get signOut;
+
+  /// No description provided for @accountTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuenta'**
+  String get accountTitle;
+
+  /// No description provided for @signedInAs.
+  ///
+  /// In es, this message translates to:
+  /// **'Sesión iniciada como {email}'**
+  String signedInAs(String email);
+
+  /// No description provided for @emailInvalid.
+  ///
+  /// In es, this message translates to:
+  /// **'Escribe un correo válido.'**
+  String get emailInvalid;
+
+  /// No description provided for @passwordShort.
+  ///
+  /// In es, this message translates to:
+  /// **'La contraseña necesita al menos 8 caracteres.'**
+  String get passwordShort;
 }
 
 class _AppLocalizationsDelegate

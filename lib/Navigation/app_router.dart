@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../Controllers/app_controller.dart';
+import '../Controllers/auth_controller.dart';
+import '../Screens/auth_screen.dart';
 import '../Screens/calendar_screen.dart';
 import '../Screens/checkin_screen.dart';
 import '../Screens/consent_screen.dart';
@@ -24,6 +26,7 @@ import '../Screens/training_screen.dart';
 import 'app_shell.dart';
 
 abstract final class Routes {
+  static const auth = '/auth';
   static const setup = '/setup';
   static const home = '/home';
   static const tasks = '/tasks';
@@ -47,17 +50,20 @@ abstract final class Routes {
 
 final _rootKey = GlobalKey<NavigatorState>(debugLabel: 'root');
 
-GoRouter buildRouter(AppController app) => GoRouter(
+GoRouter buildRouter(AppController app, AuthController auth) => GoRouter(
       navigatorKey: _rootKey,
       initialLocation: Routes.home,
-      refreshListenable: app,
+      refreshListenable: Listenable.merge([app, auth]),
       redirect: (context, state) {
+        final onAuth = state.matchedLocation == Routes.auth;
+        if (!auth.signedIn) return onAuth ? null : Routes.auth;
         final onSetup = state.matchedLocation == Routes.setup;
         if (app.needsSetup) return onSetup ? null : Routes.setup;
-        if (onSetup) return Routes.home;
+        if (onSetup || onAuth) return Routes.home;
         return null;
       },
       routes: [
+        GoRoute(path: Routes.auth, builder: (_, _) => const AuthScreen()),
         GoRoute(path: Routes.setup, builder: (_, _) => const SetupScreen()),
         StatefulShellRoute.indexedStack(
           builder: (_, _, shell) => AppShell(shell: shell),
