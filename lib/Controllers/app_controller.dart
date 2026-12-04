@@ -1,0 +1,512 @@
+import 'dart:convert';
+
+import 'package:flutter/foundation.dart';
+
+import '../Models/app_data.dart';
+import '../Models/entities.dart';
+import '../Models/member.dart';
+import '../Models/util.dart';
+import '../Services/storage_service.dart';
+
+/// Motivos por los que una acción no se realiza. La UI los traduce.
+enum ActionError { pausedRed, pausedYellow, insufficient, notAllowed }
+
+class LevelInfo {
+  const LevelInfo(this.level, this.progress, this.xp, this.xpForNext);
+  final int level;
+  final double progress; // 0..1 hacia el siguiente nivel
+  final int xp, xpForNext;
+}
+
+/// Estado global de la app. Toda la lógica de negocio vive aquí (las pantallas solo pintan).
+class AppController extends ChangeNotifier {
+  AppController(this._storage, {AppData? initial}) {
+    if (initial != null) {
+      data = initial;
+      loaded = true;
+    }
+  }
+
+  static const int xpPerLevel = 100;
+
+  final StorageService _storage;
+  AppData data = AppData.seeded();
+  bool loaded = false;
+  bool locked = false;
+
+  Settings get settings => data.settings;
+  bool get needsSetup => !settings.onboarded;
+
+  // ───────────── ciclo de vida ─────────────
+  Future<void> load() async {
+    data = await _storage.load();
+    locked = data.settings.pinHash != null;
+    loaded = true;
+    processMissed();
+    notifyListeners();
+  }
+
+  void commit() {
+    notifyListeners();
+    _storage.save(data);
+  }
+
+  // ───────────── personalización ─────────────
+  String? get localeCode => settings.locale.isEmpty ? null : settings.locale;
+  void setLocale(String code) {
+    settings.locale = code;
+    commit();
+  }
+
+  void setSeed(int seed) {
+    settings.seed = seed;
+    commit();
+  }
+
+  void setThemeMode(String mode) {
+    settings.themeMode = mode;
+    commit();
+  }
+
+  void rename({String? dynamicName, String? points, String? handler, String? pet}) {
+    if (dynamicName != null) settings.dynamicName = dynamicName;
+    void t(String k, String? v) {
+      if (v == null) return;
+      v.trim().isEmpty ? settings.terms.remove(k) : settings.terms[k] = v.trim();
+    }
+
+    t('points', points);
+    t('handler', handler);
+    t('pet', pet);
+    commit();
+  }
+
+  void setSafewords({required String red, required String yellow}) {
+    settings.safeword = red.trim();
+    settings.safewordYellow = yellow.trim();
+    commit();
+  }
+
+  // ───────────── miembros ─────────────
+  List<Member> get members => data.members;
+
+  Member? memberById(String id) {
+    for (final m in data.members) {
+      if (m.id == id) return m;
+    }
+    return null;
+  }
+
+  String nameOf(String id) => memberById(id)?.display ?? '—';
+
+  Member? get activeMember {
+    final m = memberById(settings.activeMemberId);
+    return m ?? (data.members.isEmpty ? null : data.members.first);
+  }
+
+  /// Solo quien guía (Handler / switch) crea tareas y fija puntos.
+  bool get activeIsHandler => activeMember?.isHandlerLike ?? false;
+
+  List<Member> get petLike => data.members.where((m) => m.isPetLike).toList();
+
+  void setActiveMember(String id) {
+    settings.activeMemberId = id;
+    commit();
+  }
+
+  void addMember(Member m) {
+    data.members.add(m);
+    if (settings.activeMemberId.isEmpty) settings.activeMemberId = m.id;
+    commit();
+  }
+
+  void updateMember(Member m) => commit();
+
+  void removeMember(String id) {
+    data.members.removeWhere((m) => m.id == id);
+    data.ledger.removeWhere((e) => e.memberId == id);
+    data.trainingLogs.removeWhere((e) => e.memberId == id);
+    data.checkIns.removeWhere((e) => e.memberId == id);
+    data.journal.removeWhere((e) => e.authorId == id);
+    data.consentAnswers.remove(id);
+    for (final t in data.tasks) {
+      if (t.assigneeId == id) t.assigneeId = '';
+    }
+    if (settings.activeMemberId == id) settings.activeMemberId = '';
+    commit();
+  }
+
+  /// Termina la configuración inicial con las personas y recompensas de ejemplo ya traducidas.
+  void completeSetup({
+    required String dynamicName,
+    required List<Member> people,
+    required List<Reward> starterRewards,
+    required String locale,
+    required String safewordRed,
+    required String safewordYellow,
+  }) {
+    settings.dynamicName = dynamicName.trim();
+    settings.locale = locale;
+    settings.safeword = safewordRed;
+    settings.safewordYellow = safewordYellow;
+    data.members
+      ..clear()
+      ..addAll(people);
+    data.rewards
+      ..clear()
+      ..addAll(starterRewards);
+    settings.activeMemberId = people.isEmpty ? '' : people.first.id;
+    settings.onboarded = true;
+    settings.lastPenaltyDay = dayKey(DateTime.now());
+    commit();
+  }
+
+  // ───────────── semáforo / pausa ─────────────
+  PauseState? get pause => settings.pause;
+  bool get isRed => pause?.level == 'red';
+  bool get isPaused => pause != null;
+
+  /// Cualquier persona puede pausar al instante. Reanudar es una decisión consciente.
+  void setPause(String level, {String note = ''}) {
+    settings.pause = PauseState(level: level, byId: activeMember?.id ?? '', note: note);
+    commit();
+  }
+
+  void resume() {
+    settings.pause = null;
+    commit();
+  }
+
+  /// Rojo bloquea casi todo; amarillo bloquea solo lo "estricto" (correcciones/descuentos).
+  ActionError? blocked({bool strict = false}) {
+    if (pause == null) return null;
+    if (isRed) return ActionError.pausedRed;
+    return strict ? ActionError.pausedYellow : null;
+  }
+
+  // ───────────── puntos ─────────────
+  int balance(String memberId) => data.ledger.where((e) => e.memberId == memberId).fold(0, (a, e) => a + e.delta);
+
+  int earned(String memberId, {DateTime? since}) => data.ledger
+      .where((e) => e.memberId == memberId && e.delta > 0 && (since == null || !e.at.isBefore(since)))
+      .fold(0, (a, e) => a + e.delta);
+
+  int penalized(String memberId, {DateTime? since}) => data.ledger
+      .where((e) => e.memberId == memberId && e.kind == 'penalty' && (since == null || !e.at.isBefore(since)))
+      .fold(0, (a, e) => a + e.delta.abs());
+
+  /// Nivel según los puntos ganados en total (100 por nivel).
+  LevelInfo level(String memberId) {
+    final xp = earned(memberId);
+    final lvl = xp ~/ xpPerLevel + 1;
+    final into = xp % xpPerLevel;
+    return LevelInfo(lvl, into / xpPerLevel, into, xpPerLevel);
+  }
+
+  List<LedgerEntry> ledgerOf(String memberId) =>
+      data.ledger.where((e) => e.memberId == memberId).toList()..sort((a, b) => b.at.compareTo(a.at));
+
+  void addLedger(String memberId, int delta, String reason, {String kind = 'manual', String category = ''}) {
+    if (memberId.isEmpty || delta == 0) return;
+    data.ledger.add(LedgerEntry(memberId: memberId, delta: delta, reason: reason, kind: kind, category: category));
+    commit();
+  }
+
+  // ───────────── tareas ─────────────
+  /// Quien guía crea tareas activas. Quien obedece solo propone (queda pendiente del Dom).
+  void addTask(TaskItem t) {
+    if (!activeIsHandler) {
+      t.proposed = true;
+      t.penalty = 0;
+    }
+    if (t.recurrence == 'once') t.dueDay ??= dateOnly(DateTime.now());
+    data.tasks.add(t);
+    commit();
+  }
+
+  void deleteTask(String id) {
+    data.tasks.removeWhere((t) => t.id == id);
+    commit();
+  }
+
+  void acceptProposal(TaskItem t, {required int points, required int penalty, bool extra = false}) {
+    t
+      ..proposed = false
+      ..points = points
+      ..penalty = extra ? 0 : penalty
+      ..extra = extra;
+    commit();
+  }
+
+  List<TaskItem> get proposals => data.tasks.where((t) => t.proposed).toList();
+
+  List<TaskItem> tasksOn(String memberId, DateTime day, {required bool extra}) => data.tasks
+      .where((t) => t.assigneeId == memberId && t.extra == extra && t.isDueOn(day))
+      .toList();
+
+  /// Marca una tarea como hecha. Devuelve el motivo del bloqueo o null.
+  ActionError? completeTask(TaskItem t, {String note = '', DateTime? day}) {
+    final b = blocked();
+    if (b != null) return b;
+    final d = day ?? DateTime.now();
+    if (t.completionOn(d) != null) return null;
+    // si ya se había marcado como no cumplida, se devuelve el descuento al cumplirla tarde
+    t.completions.removeWhere((c) => c.day == dayKey(d) && (c.status == 'rejected'));
+    final c = Completion(day: dayKey(d), note: note, status: t.requiresApproval ? 'pending' : 'approved');
+    t.completions.add(c);
+    if (!t.requiresApproval) _award(t);
+    commit();
+    return null;
+  }
+
+  void _award(TaskItem t) {
+    data.ledger.add(LedgerEntry(
+      memberId: t.assigneeId,
+      delta: t.points,
+      reason: t.title,
+      kind: t.extra ? 'extra' : 'task',
+      category: t.category,
+    ));
+  }
+
+  void undoCompletion(TaskItem t, Completion c) {
+    if (c.status == 'approved' && t.points != 0) {
+      data.ledger.add(LedgerEntry(
+          memberId: t.assigneeId, delta: -t.points, reason: t.title, kind: 'manual', category: t.category));
+    }
+    t.completions.removeWhere((x) => x.id == c.id);
+    commit();
+  }
+
+  void reviewCompletion(TaskItem t, Completion c, bool approve) {
+    if (c.status != 'pending') return;
+    c.status = approve ? 'approved' : 'rejected';
+    if (approve) _award(t);
+    commit();
+  }
+
+  List<(TaskItem, Completion)> get pendingReviews => [
+        for (final t in data.tasks)
+          for (final c in t.completions)
+            if (c.status == 'pending') (t, c),
+      ];
+
+  /// Descuenta GPP por obligatorias no cumplidas en días ya terminados.
+  /// Los días en pausa quedan perdonados. Se puede llamar muchas veces sin duplicar descuentos.
+  void processMissed({DateTime? now}) {
+    final today = dateOnly(now ?? DateTime.now());
+    final last = DateTime.tryParse(settings.lastPenaltyDay);
+    if (last == null) {
+      settings.lastPenaltyDay = dayKey(today);
+      return;
+    }
+    var d = dateOnly(last);
+    var changed = false;
+    while (d.isBefore(today)) {
+      if (!isPaused) {
+        for (final t in data.tasks) {
+          final created = dateOnly(t.createdAt);
+          if (t.extra || t.penalty <= 0 || t.assigneeId.isEmpty || created.isAfter(d)) continue;
+          if (!t.isDueOn(d) || t.completionOn(d) != null || t.missedOn(d)) continue;
+          t.completions.add(Completion(day: dayKey(d), status: 'missed'));
+          data.ledger.add(LedgerEntry(
+            memberId: t.assigneeId,
+            delta: -t.penalty,
+            reason: t.title,
+            kind: 'penalty',
+            category: t.category,
+            at: DateTime(d.year, d.month, d.day, 23, 59),
+          ));
+        }
+      }
+      d = d.add(const Duration(days: 1));
+      changed = true;
+    }
+    if (changed) {
+      settings.lastPenaltyDay = dayKey(today);
+      commit();
+    }
+  }
+
+  /// Perdona un descuento ya aplicado (solo quien guía).
+  void forgive(TaskItem t, Completion c) {
+    if (c.status != 'missed') return;
+    t.completions.removeWhere((x) => x.id == c.id);
+    data.ledger.add(LedgerEntry(
+        memberId: t.assigneeId, delta: t.penalty, reason: t.title, kind: 'manual', category: t.category));
+    commit();
+  }
+
+  // ───────────── recompensas ─────────────
+  void addReward(Reward r) {
+    data.rewards.add(r);
+    commit();
+  }
+
+  void deleteReward(String id) {
+    data.rewards.removeWhere((r) => r.id == id);
+    commit();
+  }
+
+  ActionError? redeem(String memberId, Reward r) {
+    final b = blocked();
+    if (b != null) return b;
+    if (balance(memberId) < r.cost) return ActionError.insufficient;
+    data.ledger.add(LedgerEntry(memberId: memberId, delta: -r.cost, reason: r.title, kind: 'redeem'));
+    commit();
+    return null;
+  }
+
+  // ───────────── entrenamiento ─────────────
+  List<Command> commandsFor(String memberId) =>
+      data.commands.where((c) => c.memberIds.isEmpty || c.memberIds.contains(memberId)).toList();
+
+  void addCommand(Command c) {
+    data.commands.add(c);
+    commit();
+  }
+
+  void deleteCommand(String id) {
+    data.commands.removeWhere((c) => c.id == id);
+    data.trainingLogs.removeWhere((l) => l.commandId == id);
+    commit();
+  }
+
+  /// 0..1 según los últimos 5 intentos (con pocos intentos el máximo está limitado).
+  double mastery(String commandId, String memberId) {
+    final logs = data.trainingLogs.where((l) => l.commandId == commandId && l.memberId == memberId).toList()
+      ..sort((a, b) => b.at.compareTo(a.at));
+    if (logs.isEmpty) return 0;
+    final recent = logs.take(5).toList();
+    final score = recent.fold(0, (a, l) => a + l.result);
+    final cap = (recent.length / 5).clamp(0.2, 1.0);
+    return (score / (recent.length * 2)) * cap;
+  }
+
+  ActionError? logTraining(Command c, String memberId, int result, {String note = ''}) {
+    final b = blocked();
+    if (b != null) return b;
+    data.trainingLogs.add(TrainingLog(commandId: c.id, memberId: memberId, result: result, note: note));
+    if (result == 2 && c.points > 0) {
+      data.ledger.add(LedgerEntry(
+          memberId: memberId, delta: c.points, reason: c.name, kind: 'training', category: 'training'));
+    }
+    commit();
+    return null;
+  }
+
+  // ───────────── estadísticas para el resumen ─────────────
+  /// Saldo acumulado al final de cada uno de los últimos [days] días.
+  List<int> balanceSeries(String memberId, int days, {DateTime? now}) {
+    final today = dateOnly(now ?? DateTime.now());
+    final entries = data.ledger.where((e) => e.memberId == memberId).toList();
+    return [
+      for (var i = days - 1; i >= 0; i--)
+        () {
+          final end = today.subtract(Duration(days: i)).add(const Duration(days: 1));
+          return entries.where((e) => e.at.isBefore(end)).fold(0, (a, e) => a + e.delta);
+        }(),
+    ];
+  }
+
+  /// % de obligatorias cumplidas por día (null si ese día no tocaba ninguna). Más antiguo primero.
+  List<double?> complianceSeries(String memberId, int days, {DateTime? now}) {
+    final today = dateOnly(now ?? DateTime.now());
+    final tasks = data.tasks.where((t) => t.assigneeId == memberId && t.mandatory).toList();
+    return [
+      for (var i = days - 1; i >= 0; i--)
+        () {
+          final d = today.subtract(Duration(days: i));
+          final due = tasks.where((t) => !dateOnly(t.createdAt).isAfter(d) && t.isDueOn(d)).toList();
+          if (due.isEmpty) return null;
+          final done = due.where((t) => t.completionOn(d) != null).length;
+          return done * 100 / due.length;
+        }(),
+    ];
+  }
+
+  /// Puntos ganados por categoría en el periodo.
+  Map<String, int> earnedByCategory(String memberId, {DateTime? since}) {
+    final out = <String, int>{};
+    for (final e in data.ledger) {
+      if (e.memberId != memberId || e.delta <= 0) continue;
+      if (since != null && e.at.isBefore(since)) continue;
+      final k = e.category.isEmpty ? 'other' : e.category;
+      out[k] = (out[k] ?? 0) + e.delta;
+    }
+    return out;
+  }
+
+  int extrasDone(String memberId, {DateTime? since}) => data.ledger
+      .where((e) => e.memberId == memberId && e.kind == 'extra' && (since == null || !e.at.isBefore(since)))
+      .length;
+
+  int extrasOffered(String memberId, int days, {DateTime? now}) {
+    final today = dateOnly(now ?? DateTime.now());
+    var n = 0;
+    for (final t in data.tasks.where((t) => t.assigneeId == memberId && t.extra)) {
+      for (var i = 0; i < days; i++) {
+        final d = today.subtract(Duration(days: i));
+        if (!dateOnly(t.createdAt).isAfter(d) && t.isDueOn(d)) n++;
+      }
+    }
+    return n;
+  }
+
+  // ───────────── seguridad de la app ─────────────
+  void setPin(String? pin) {
+    if (pin == null) {
+      settings.pinHash = null;
+      settings.pinSalt = null;
+      locked = false;
+    } else {
+      final salt = PinService.newSalt();
+      settings.pinSalt = salt;
+      settings.pinHash = PinService.hash(pin, salt);
+    }
+    commit();
+  }
+
+  bool tryUnlock(String pin) {
+    if (settings.pinHash == null || PinService.hash(pin, settings.pinSalt ?? '') == settings.pinHash) {
+      locked = false;
+      notifyListeners();
+      return true;
+    }
+    return false;
+  }
+
+  void lockNow() {
+    if (settings.pinHash != null && !locked) {
+      locked = true;
+      notifyListeners();
+    }
+  }
+
+  // ───────────── datos: exportar / importar / borrar ─────────────
+  /// La copia nunca incluye el PIN.
+  String exportJson() {
+    final m = data.toJson();
+    final s = Map<String, dynamic>.from(m['settings'] as Map)
+      ..['pinHash'] = null
+      ..['pinSalt'] = null;
+    m['settings'] = s;
+    return const JsonEncoder.withIndent(' ').convert(m);
+  }
+
+  void importJson(String raw) {
+    final parsed = AppData.fromJson(Map<String, dynamic>.from(jsonDecode(raw) as Map));
+    final keepPin = (settings.pinHash, settings.pinSalt);
+    data = parsed;
+    data.settings.pinHash = keepPin.$1;
+    data.settings.pinSalt = keepPin.$2;
+    commit();
+  }
+
+  Future<void> wipeAll() async {
+    await _storage.wipe();
+    data = AppData.seeded();
+    locked = false;
+    notifyListeners();
+  }
+}
