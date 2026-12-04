@@ -54,7 +54,7 @@ Usar `records` genérico evita una migración por cada campo nuevo y encaja con 
 | Paso | Contenido |
 |---|---|
 | 2.1 | **Hecho:** ids deterministas de descuentos y `SyncCodec` (aplanar, reensamblar, diferencias) con tests. |
-| 2.2 | Esquema SQL, RLS y pruebas de las políticas (migraciones versionadas en `supabase/`). |
+| 2.2 | **Hecho:** esquema SQL, RLS y comprobación de políticas en `supabase/`. |
 | 2.3 | Pantallas de cuenta obligatoria: registro, entrada con correo y con Google, recuperar contraseña. |
 | 2.4 | Crear dinámica, invitar y unirse con código. |
 | 2.5 | Motor de sincronización con cola sin conexión. |
