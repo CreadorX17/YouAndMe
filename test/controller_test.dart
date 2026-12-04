@@ -170,4 +170,35 @@ void main() {
     c.completeTask(t);
     expect(c.complianceSeries(pet.id, 2).last, 100);
   });
+
+  test('pet reward suggestions stay pending until the handler sets a cost', () {
+    c.setActiveMember(pet.id);
+    c.addReward(Reward(title: 'Massage'));
+    expect(c.activeRewards, isEmpty);
+    expect(c.rewardProposals.length, 1);
+    c.setActiveMember(c.members.first.id);
+    c.acceptRewardProposal(c.rewardProposals.first, cost: 9);
+    expect(c.activeRewards.single.cost, 9);
+  });
+
+  test('a consequence is applied only if agreed beforehand and never while paused', () {
+    final cons = Consequence(title: 'No dessert', penalty: 3);
+    c.addConsequence(cons);
+    expect(c.applyConsequence(cons, pet.id), ActionError.notAgreed);
+    c.setConsequenceAgreement(cons, pet.id, agree: true);
+    c.setPause('yellow');
+    expect(c.applyConsequence(cons, pet.id), ActionError.pausedYellow);
+    c.resume();
+    expect(c.applyConsequence(cons, pet.id), isNull);
+    expect(c.balance(pet.id), -3);
+  });
+
+  test('pet cannot apply consequences and its suggestions carry no penalty', () {
+    c.setActiveMember(pet.id);
+    final cons = Consequence(title: 'Idea', penalty: 9);
+    c.addConsequence(cons);
+    expect(cons.proposed, isTrue);
+    expect(cons.penalty, 0);
+    expect(c.applyConsequence(cons, pet.id), ActionError.notAllowed);
+  });
 }

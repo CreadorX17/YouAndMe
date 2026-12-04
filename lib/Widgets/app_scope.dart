@@ -26,6 +26,7 @@ String actionErrorText(AppLocalizations l, ActionError e) => switch (e) {
       ActionError.pausedYellow => l.errPausedYellow,
       ActionError.insufficient => l.errInsufficient,
       ActionError.notAllowed => l.errNotAllowed,
+      ActionError.notAgreed => l.errNotAgreed,
     };
 
 String ptsPlus(AppLocalizations l, int n, String unit) => l.ptsPlus(n, unit);

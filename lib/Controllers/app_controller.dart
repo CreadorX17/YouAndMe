@@ -9,7 +9,7 @@ import '../Models/util.dart';
 import '../Services/storage_service.dart';
 
 /// Motivos por los que una acción no se realiza. La UI los traduce.
-enum ActionError { pausedRed, pausedYellow, insufficient, notAllowed }
+enum ActionError { pausedRed, pausedYellow, insufficient, notAllowed, notAgreed }
 
 class LevelInfo {
   const LevelInfo(this.level, this.progress, this.xp, this.xpForNext);
@@ -338,9 +338,84 @@ class AppController extends ChangeNotifier {
   }
 
   // ───────────── recompensas ─────────────
+  /// Quien guía crea premios con su coste. Quien obedece solo los sugiere.
   void addReward(Reward r) {
+    r.authorId = activeMember?.id ?? '';
+    if (!activeIsHandler) r.proposed = true;
     data.rewards.add(r);
     commit();
+  }
+
+  List<Reward> get activeRewards => data.rewards.where((r) => !r.proposed).toList();
+  List<Reward> get rewardProposals => data.rewards.where((r) => r.proposed).toList();
+
+  void acceptRewardProposal(Reward r, {required int cost}) {
+    if (!activeIsHandler) return;
+    r
+      ..proposed = false
+      ..cost = cost;
+    commit();
+  }
+
+  void addRewardNote(Reward r, String text) {
+    final me = activeMember;
+    if (me == null || text.trim().isEmpty) return;
+    r.notes.add(Note(authorId: me.id, text: text.trim()));
+    commit();
+  }
+
+  // ───────────── consecuencias pactadas ─────────────
+  /// Quien guía las crea ya con puntos e intensidad. Quien obedece solo las sugiere (sin descuento).
+  void addConsequence(Consequence c) {
+    c.authorId = activeMember?.id ?? '';
+    if (!activeIsHandler) {
+      c.proposed = true;
+      c.penalty = 0;
+    }
+    data.consequences.add(c);
+    commit();
+  }
+
+  List<Consequence> get consequenceProposals => data.consequences.where((c) => c.proposed).toList();
+
+  void acceptConsequenceProposal(Consequence c, {required int penalty, required int intensity}) {
+    if (!activeIsHandler) return;
+    c
+      ..proposed = false
+      ..penalty = penalty
+      ..intensity = intensity;
+    commit();
+  }
+
+  void deleteConsequence(String id) {
+    data.consequences.removeWhere((c) => c.id == id);
+    commit();
+  }
+
+  void addConsequenceNote(Consequence c, String text) {
+    final me = activeMember;
+    if (me == null || text.trim().isEmpty) return;
+    c.notes.add(Note(authorId: me.id, text: text.trim()));
+    commit();
+  }
+
+  /// Solo cada persona acepta por sí misma una consecuencia (o retira su aceptación).
+  void setConsequenceAgreement(Consequence c, String memberId, {required bool agree}) {
+    agree ? (c.agreedBy.contains(memberId) ? null : c.agreedBy.add(memberId)) : c.agreedBy.remove(memberId);
+    commit();
+  }
+
+  /// Aplica una consecuencia: solo quien guía, solo si la persona la aceptó antes y nunca en pausa.
+  ActionError? applyConsequence(Consequence c, String memberId) {
+    if (!activeIsHandler) return ActionError.notAllowed;
+    final b = blocked(strict: true);
+    if (b != null) return b;
+    if (c.proposed || !c.agreedBy.contains(memberId)) return ActionError.notAgreed;
+    if (c.penalty > 0) {
+      data.ledger.add(LedgerEntry(memberId: memberId, delta: -c.penalty, reason: c.title, kind: 'penalty'));
+    }
+    commit();
+    return null;
   }
 
   void deleteReward(String id) {
