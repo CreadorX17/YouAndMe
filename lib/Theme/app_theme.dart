@@ -117,6 +117,14 @@ abstract final class AppTheme {
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         ),
       ),
+      textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(foregroundColor: tones.accentText)),
+      tabBarTheme: TabBarThemeData(
+        labelColor: tones.accentText,
+        unselectedLabelColor: scheme.onSurfaceVariant,
+        indicatorColor: scheme.primary,
+        dividerColor: scheme.outlineVariant,
+      ),
+      progressIndicatorTheme: ProgressIndicatorThemeData(color: scheme.primary, linearTrackColor: scheme.surfaceContainerHighest),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: scheme.surfaceContainerHigh,
         indicatorColor: scheme.primaryContainer,
