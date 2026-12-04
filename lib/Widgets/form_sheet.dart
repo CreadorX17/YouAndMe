@@ -1,0 +1,251 @@
+import 'package:flutter/material.dart';
+
+import '../Models/util.dart';
+
+class Opt {
+  const Opt(this.value, this.label);
+  final String value, label;
+}
+
+enum FieldKind { text, multiline, number, choice, switcher, chips, tags, date }
+
+class FieldSpec {
+  const FieldSpec(
+    this.key,
+    this.label,
+    this.kind, {
+    this.initial,
+    this.options = const [],
+    this.hint,
+    this.required = false,
+  });
+  final String key, label;
+  final FieldKind kind;
+  final dynamic initial;
+  final List<Opt> options;
+  final String? hint;
+  final bool required;
+}
+
+const deleteKey = '__delete';
+
+/// Hoja de formulario genérica: devuelve los valores, `{deleteKey: true}` o null si se cancela.
+Future<Map<String, dynamic>?> showFormSheet(
+  BuildContext context, {
+  required String title,
+  required List<FieldSpec> fields,
+  String saveLabel = 'Guardar',
+  bool canDelete = false,
+}) {
+  return showModalBottomSheet<Map<String, dynamic>>(
+    context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
+    showDragHandle: true,
+    builder: (_) => _FormSheet(title: title, fields: fields, saveLabel: saveLabel, canDelete: canDelete),
+  );
+}
+
+class _FormSheet extends StatefulWidget {
+  const _FormSheet({required this.title, required this.fields, required this.saveLabel, required this.canDelete});
+  final String title, saveLabel;
+  final List<FieldSpec> fields;
+  final bool canDelete;
+  @override
+  State<_FormSheet> createState() => _FormSheetState();
+}
+
+class _FormSheetState extends State<_FormSheet> {
+  final Map<String, dynamic> values = {};
+  final Map<String, TextEditingController> ctrls = {};
+  String? error;
+
+  @override
+  void initState() {
+    super.initState();
+    for (final f in widget.fields) {
+      switch (f.kind) {
+        case FieldKind.text:
+        case FieldKind.multiline:
+        case FieldKind.number:
+          ctrls[f.key] = TextEditingController(text: f.initial?.toString() ?? '');
+        case FieldKind.tags:
+          ctrls[f.key] = TextEditingController(text: ((f.initial as List?) ?? const []).join(', '));
+        case FieldKind.chips:
+          values[f.key] = List<String>.from((f.initial as List?) ?? const []);
+        case FieldKind.switcher:
+          values[f.key] = (f.initial as bool?) ?? false;
+        case FieldKind.choice:
+          final init = f.initial?.toString();
+          values[f.key] = f.options.any((o) => o.value == init) ? init : (f.required ? null : (init ?? ''));
+          if (values[f.key] == null && f.options.isNotEmpty) values[f.key] = f.options.first.value;
+        case FieldKind.date:
+          values[f.key] = f.initial as DateTime?;
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    for (final c in ctrls.values) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  void _save() {
+    final out = <String, dynamic>{};
+    for (final f in widget.fields) {
+      switch (f.kind) {
+        case FieldKind.text:
+        case FieldKind.multiline:
+          final t = ctrls[f.key]!.text.trim();
+          if (f.required && t.isEmpty) return setState(() => error = 'Falta: ${f.label}');
+          out[f.key] = t;
+        case FieldKind.number:
+          out[f.key] = int.tryParse(ctrls[f.key]!.text.trim()) ?? 0;
+        case FieldKind.tags:
+          out[f.key] = ctrls[f.key]!
+              .text
+              .split(',')
+              .map((e) => e.trim())
+              .where((e) => e.isNotEmpty)
+              .toList();
+        default:
+          out[f.key] = values[f.key];
+      }
+    }
+    Navigator.pop(context, out);
+  }
+
+  Future<void> _pickDate(FieldSpec f) async {
+    final now = DateTime.now();
+    final d = await showDatePicker(
+      context: context,
+      initialDate: (values[f.key] as DateTime?) ?? now,
+      firstDate: DateTime(now.year - 5),
+      lastDate: DateTime(now.year + 5),
+    );
+    if (d != null) setState(() => values[f.key] = d);
+  }
+
+  Widget _field(FieldSpec f) {
+    switch (f.kind) {
+      case FieldKind.text:
+      case FieldKind.multiline:
+      case FieldKind.number:
+      case FieldKind.tags:
+        return TextField(
+          controller: ctrls[f.key],
+          minLines: f.kind == FieldKind.multiline ? 3 : 1,
+          maxLines: f.kind == FieldKind.multiline ? 8 : 1,
+          keyboardType: f.kind == FieldKind.number
+              ? const TextInputType.numberWithOptions(signed: true)
+              : f.kind == FieldKind.multiline
+                  ? TextInputType.multiline
+                  : TextInputType.text,
+          textCapitalization: TextCapitalization.sentences,
+          decoration: InputDecoration(
+            labelText: f.label + (f.required ? ' *' : ''),
+            hintText: f.kind == FieldKind.tags ? (f.hint ?? 'Separadas por comas') : f.hint,
+          ),
+        );
+      case FieldKind.choice:
+        return DropdownButtonFormField<String>(
+          initialValue: values[f.key] as String?,
+          isExpanded: true,
+          decoration: InputDecoration(labelText: f.label),
+          items: [for (final o in f.options) DropdownMenuItem(value: o.value, child: Text(o.label))],
+          onChanged: (v) => setState(() => values[f.key] = v),
+        );
+      case FieldKind.switcher:
+        return SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text(f.label),
+          subtitle: f.hint == null ? null : Text(f.hint!),
+          value: values[f.key] as bool,
+          onChanged: (v) => setState(() => values[f.key] = v),
+        );
+      case FieldKind.chips:
+        final sel = values[f.key] as List<String>;
+        return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(f.label, style: Theme.of(context).textTheme.labelLarge),
+          const SizedBox(height: 6),
+          Wrap(spacing: 8, runSpacing: 4, children: [
+            for (final o in f.options)
+              FilterChip(
+                label: Text(o.label),
+                selected: sel.contains(o.value),
+                onSelected: (on) => setState(() => on ? sel.add(o.value) : sel.remove(o.value)),
+              ),
+          ]),
+        ]);
+      case FieldKind.date:
+        final d = values[f.key] as DateTime?;
+        return ListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text(f.label),
+          subtitle: Text(d == null ? 'Sin fecha' : fmtDate(d)),
+          trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+            if (d != null) IconButton(icon: const Icon(Icons.clear), onPressed: () => setState(() => values[f.key] = null)),
+            const Icon(Icons.calendar_today_outlined),
+          ]),
+          onTap: () => _pickDate(f),
+        );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Text(widget.title, style: Theme.of(context).textTheme.titleLarge),
+          const SizedBox(height: 16),
+          for (final f in widget.fields) ...[_field(f), const SizedBox(height: 12)],
+          if (error != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Text(error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+            ),
+          Row(children: [
+            if (widget.canDelete)
+              TextButton.icon(
+                onPressed: () => Navigator.pop(context, {deleteKey: true}),
+                icon: const Icon(Icons.delete_outline),
+                label: const Text('Eliminar'),
+                style: TextButton.styleFrom(foregroundColor: Theme.of(context).colorScheme.error),
+              ),
+            const Spacer(),
+            TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancelar')),
+            const SizedBox(width: 8),
+            FilledButton(onPressed: _save, child: Text(widget.saveLabel)),
+          ]),
+        ]),
+      ),
+    );
+  }
+}
+
+Future<bool> confirm(BuildContext context, String title, String body, {String ok = 'Confirmar'}) async {
+  final r = await showDialog<bool>(
+    context: context,
+    builder: (c) => AlertDialog(
+      title: Text(title),
+      content: Text(body),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancelar')),
+        FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(ok)),
+      ],
+    ),
+  );
+  return r ?? false;
+}
+
+void toast(BuildContext context, String msg) {
+  ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(content: Text(msg)));
+}
