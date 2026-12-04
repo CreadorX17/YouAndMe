@@ -132,4 +132,18 @@ void main() {
     c.deleteJournal(e);
     expect(c.data.journal, isEmpty);
   });
+
+  test('consent status combines everyone, and any no wins', () {
+    final item = ConsentItem(label: 'Collar', category: 'general');
+    c.addConsentItem(item);
+    expect(c.consentStatus(item.id), 'pending');
+    c.setConsent(c.members.first.id, item.id, 2);
+    expect(c.consentStatus(item.id), 'pending');
+    c.setConsent(pet.id, item.id, 1);
+    expect(c.consentStatus(item.id), 'maybe');
+    c.setConsent(pet.id, item.id, 0);
+    expect(c.consentStatus(item.id), 'no');
+    c.setConsent(pet.id, item.id, 2);
+    expect(c.consentStatus(item.id), 'yes');
+  });
 }

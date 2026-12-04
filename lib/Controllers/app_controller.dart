@@ -478,6 +478,37 @@ class AppController extends ChangeNotifier {
   }
 
 
+  // ───────────── consentimiento ─────────────
+  void addConsentItem(ConsentItem i) {
+    data.consentItems.add(i);
+    commit();
+  }
+
+  void deleteConsentItem(String id) {
+    data.consentItems.removeWhere((i) => i.id == id);
+    for (final a in data.consentAnswers.values) {
+      a.remove(id);
+    }
+    commit();
+  }
+
+  /// 0 no · 1 quizá · 2 sí. Solo cada persona responde por sí misma.
+  void setConsent(String memberId, String itemId, int level) {
+    (data.consentAnswers[memberId] ??= {})[itemId] = level;
+    commit();
+  }
+
+  int? consentOf(String memberId, String itemId) => data.consentAnswers[memberId]?[itemId];
+
+  /// Resultado conjunto: 'no' si alguien dijo no, 'pending' si falta alguien, 'maybe' o 'yes'.
+  String consentStatus(String itemId) {
+    final levels = [for (final m in data.members) consentOf(m.id, itemId)];
+    if (levels.isEmpty) return 'pending';
+    if (levels.contains(0)) return 'no';
+    if (levels.contains(null)) return 'pending';
+    return levels.contains(1) ? 'maybe' : 'yes';
+  }
+
   // ───────────── seguridad de la app ─────────────
   void setPin(String? pin) {
     if (pin == null) {
