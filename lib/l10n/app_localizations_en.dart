@@ -1044,4 +1044,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sugTreats => 'Food treats';
+
+  @override
+  String get rulesTitle => 'Protocols & agreement';
+
+  @override
+  String get rulesIntro =>
+      'Your dynamic\'s agreements. If the text changes, everyone must accept again.';
+
+  @override
+  String get newRule => 'New protocol';
+
+  @override
+  String get editRule => 'Edit protocol';
+
+  @override
+  String get ruleTitleField => 'Title';
+
+  @override
+  String get ruleTextField => 'Agreement text';
+
+  @override
+  String ruleVersion(int n) {
+    return 'Version $n';
+  }
+
+  @override
+  String get ruleAccept => 'Accept';
+
+  @override
+  String get ruleAccepted => 'Accepted';
+
+  @override
+  String ruleWaiting(String names) {
+    return 'Waiting to accept: $names';
+  }
+
+  @override
+  String get ruleEmpty =>
+      'No protocols yet. The handler can write the first one.';
+
+  @override
+  String get ruleHistory => 'Previous versions';
 }

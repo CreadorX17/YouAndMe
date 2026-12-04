@@ -1043,4 +1043,46 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sugTreats => 'Premios con comida';
+
+  @override
+  String get rulesTitle => 'Protocolos y contrato';
+
+  @override
+  String get rulesIntro =>
+      'Acuerdos de vuestra dinámica. Si cambia el texto, hay que volver a aceptarlo.';
+
+  @override
+  String get newRule => 'Nuevo protocolo';
+
+  @override
+  String get editRule => 'Editar protocolo';
+
+  @override
+  String get ruleTitleField => 'Título';
+
+  @override
+  String get ruleTextField => 'Texto del acuerdo';
+
+  @override
+  String ruleVersion(int n) {
+    return 'Versión $n';
+  }
+
+  @override
+  String get ruleAccept => 'Aceptar';
+
+  @override
+  String get ruleAccepted => 'Aceptado';
+
+  @override
+  String ruleWaiting(String names) {
+    return 'Falta aceptar: $names';
+  }
+
+  @override
+  String get ruleEmpty =>
+      'Aún no hay protocolos. Quien guía puede escribir el primero.';
+
+  @override
+  String get ruleHistory => 'Versiones anteriores';
 }
