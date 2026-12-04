@@ -29,8 +29,8 @@ Usar `records` genérico evita una migración por cada campo nuevo y encaja con 
 
 1. **Libro de puntos solo añade.** Ya es así; se fusiona por `id` y el saldo se calcula, nunca se guarda.
 2. **Descuentos automáticos con `id` determinista** (`penalty:{tarea}:{día}`): hoy cada móvil ejecutaría `processMissed` y se duplicarían los descuentos. Con id fijo, el segundo se descarta al fusionar.
-3. **Cumplimientos fuera de la tarea.** Hoy van dentro de `TaskItem`; si el Dom edita la tarea mientras el sub la marca, uno pisaría al otro. Pasan a ser registros propios.
-4. Cada modelo gana `updatedAt` y `deleted`.
+3. **Cumplimientos como registros propios** al sincronizar: dentro de la app siguen en la tarea, pero `SyncCodec` los separa al subir y los reensambla al bajar, así no se pisan si el Dom edita la tarea mientras el sub la marca.
+4. **Sin tocar los modelos:** los cambios se detectan comparando con la última sincronización (`SyncCodec.diff`); la hora y las marcas de borrado las pone el servidor.
 
 ## Seguridad y privacidad
 
@@ -53,7 +53,7 @@ Usar `records` genérico evita una migración por cada campo nuevo y encaja con 
 
 | Paso | Contenido |
 |---|---|
-| 2.1 | Preparar modelos: `updatedAt`, `deleted`, ids deterministas, cumplimientos como registros. Tests. |
+| 2.1 | **Hecho:** ids deterministas de descuentos y `SyncCodec` (aplanar, reensamblar, diferencias) con tests. |
 | 2.2 | Esquema SQL, RLS y pruebas de las políticas (migraciones versionadas en `supabase/`). |
 | 2.3 | Pantallas de cuenta obligatoria: registro, entrada con correo y con Google, recuperar contraseña. |
 | 2.4 | Crear dinámica, invitar y unirse con código. |
