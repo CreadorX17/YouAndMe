@@ -100,7 +100,7 @@ class _ItemCard extends StatelessWidget {
               ButtonSegment(value: 1, label: Text(l.consentMaybe)),
               ButtonSegment(value: 2, label: Text(l.consentYes)),
             ],
-            selected: {if (mine != null) mine},
+            selected: {?mine},
             onSelectionChanged: (s) {
               if (s.isNotEmpty) app.setConsent(memberId, item.id, s.first);
             },
