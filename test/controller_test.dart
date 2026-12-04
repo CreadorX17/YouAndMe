@@ -114,4 +114,22 @@ void main() {
     expect(c.tryUnlock('0000'), isFalse);
     expect(c.tryUnlock('1234'), isTrue);
   });
+
+  test('private journal entries are hidden from the other person', () {
+    final dom = c.members.first;
+    c.addJournal(JournalEntry(authorId: pet.id, title: 'secret', text: 'x'));
+    c.addJournal(JournalEntry(authorId: pet.id, title: 'open', text: 'y', shared: true));
+    expect(c.journalFor(dom.id).map((e) => e.title), ['open']);
+    expect(c.journalFor(pet.id).length, 2);
+  });
+
+  test('only the author can delete a journal entry', () {
+    final e = JournalEntry(authorId: pet.id, title: 't', text: 'x');
+    c.addJournal(e);
+    c.deleteJournal(e); // active member is the handler
+    expect(c.data.journal.length, 1);
+    c.setActiveMember(pet.id);
+    c.deleteJournal(e);
+    expect(c.data.journal, isEmpty);
+  });
 }

@@ -888,4 +888,95 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get needOnePerson => 'At least one person must remain.';
+
+  @override
+  String get diaryTitle => 'Journal';
+
+  @override
+  String get newEntry => 'New note';
+
+  @override
+  String get entryTitleField => 'Title';
+
+  @override
+  String get entryTextField => 'What do you want to remember';
+
+  @override
+  String get entrySharedSwitch => 'Share with the others';
+
+  @override
+  String get entrySharedHint => 'Otherwise only you can see it.';
+
+  @override
+  String get tagPrivate => 'Private';
+
+  @override
+  String get tagShared => 'Shared';
+
+  @override
+  String get diaryEmpty => 'No notes yet.';
+
+  @override
+  String get deleteEntryTitle => 'Delete this note?';
+
+  @override
+  String get checkinTitle => 'Check-in';
+
+  @override
+  String get checkinNew => 'How are you today?';
+
+  @override
+  String get moodLabel => 'Mood';
+
+  @override
+  String get energyLabel => 'Energy';
+
+  @override
+  String get headspaceLabel => 'How you feel inside';
+
+  @override
+  String get needsLabel => 'What you need';
+
+  @override
+  String get noteLabel => 'Anything else';
+
+  @override
+  String get hsCalm => 'Calm';
+
+  @override
+  String get hsPlayful => 'Playful';
+
+  @override
+  String get hsLow => 'Low';
+
+  @override
+  String get hsDeep => 'Deep in role';
+
+  @override
+  String get needCuddles => 'Cuddles';
+
+  @override
+  String get needSpace => 'Space';
+
+  @override
+  String get needTalk => 'Talk';
+
+  @override
+  String get needFood => 'Something to eat';
+
+  @override
+  String get needRest => 'Rest';
+
+  @override
+  String get checkinEmpty => 'No check-ins yet.';
+
+  @override
+  String get checkinSaved => 'Check-in saved';
+
+  @override
+  String get checkinHistory => 'History';
+
+  @override
+  String get lowMoodNote =>
+      'If you\'re not okay today, you can set the traffic light to yellow or red.';
 }

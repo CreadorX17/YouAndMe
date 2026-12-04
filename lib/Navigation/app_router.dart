@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../Controllers/app_controller.dart';
+import '../Screens/checkin_screen.dart';
+import '../Screens/diary_screen.dart';
 import '../Screens/home_screen.dart';
 import '../Screens/more_screen.dart';
 import '../Screens/profiles_screen.dart';
@@ -26,6 +28,8 @@ abstract final class Routes {
   static const settings = '/settings';
   static const safety = '/safety';
   static const profiles = '/profiles';
+  static const diary = '/diary';
+  static const checkin = '/checkin';
   static String soon(String id) => '/soon/$id';
 }
 
@@ -57,6 +61,8 @@ GoRouter buildRouter(AppController app) => GoRouter(
         GoRoute(path: Routes.settings, parentNavigatorKey: _rootKey, builder: (_, _) => const SettingsScreen()),
         GoRoute(path: Routes.safety, parentNavigatorKey: _rootKey, builder: (_, _) => const SafetyScreen()),
         GoRoute(path: Routes.profiles, parentNavigatorKey: _rootKey, builder: (_, _) => const ProfilesScreen()),
+        GoRoute(path: Routes.diary, parentNavigatorKey: _rootKey, builder: (_, _) => const DiaryScreen()),
+        GoRoute(path: Routes.checkin, parentNavigatorKey: _rootKey, builder: (_, _) => const CheckinScreen()),
         GoRoute(
           path: '/soon/:id',
           parentNavigatorKey: _rootKey,

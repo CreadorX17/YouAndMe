@@ -1735,6 +1735,186 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Debe quedar al menos una persona.'**
   String get needOnePerson;
+
+  /// No description provided for @diaryTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Diario'**
+  String get diaryTitle;
+
+  /// No description provided for @newEntry.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva nota'**
+  String get newEntry;
+
+  /// No description provided for @entryTitleField.
+  ///
+  /// In es, this message translates to:
+  /// **'Título'**
+  String get entryTitleField;
+
+  /// No description provided for @entryTextField.
+  ///
+  /// In es, this message translates to:
+  /// **'Qué quieres recordar'**
+  String get entryTextField;
+
+  /// No description provided for @entrySharedSwitch.
+  ///
+  /// In es, this message translates to:
+  /// **'Compartir con las demás personas'**
+  String get entrySharedSwitch;
+
+  /// No description provided for @entrySharedHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Si no, solo la ves tú.'**
+  String get entrySharedHint;
+
+  /// No description provided for @tagPrivate.
+  ///
+  /// In es, this message translates to:
+  /// **'Privada'**
+  String get tagPrivate;
+
+  /// No description provided for @tagShared.
+  ///
+  /// In es, this message translates to:
+  /// **'Compartida'**
+  String get tagShared;
+
+  /// No description provided for @diaryEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no hay notas.'**
+  String get diaryEmpty;
+
+  /// No description provided for @deleteEntryTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Eliminar la nota?'**
+  String get deleteEntryTitle;
+
+  /// No description provided for @checkinTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Check-in'**
+  String get checkinTitle;
+
+  /// No description provided for @checkinNew.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cómo estás hoy?'**
+  String get checkinNew;
+
+  /// No description provided for @moodLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Ánimo'**
+  String get moodLabel;
+
+  /// No description provided for @energyLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Energía'**
+  String get energyLabel;
+
+  /// No description provided for @headspaceLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Cómo te sientes por dentro'**
+  String get headspaceLabel;
+
+  /// No description provided for @needsLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Qué necesitas'**
+  String get needsLabel;
+
+  /// No description provided for @noteLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Algo más'**
+  String get noteLabel;
+
+  /// No description provided for @hsCalm.
+  ///
+  /// In es, this message translates to:
+  /// **'Calma'**
+  String get hsCalm;
+
+  /// No description provided for @hsPlayful.
+  ///
+  /// In es, this message translates to:
+  /// **'Juguetón/a'**
+  String get hsPlayful;
+
+  /// No description provided for @hsLow.
+  ///
+  /// In es, this message translates to:
+  /// **'Bajón'**
+  String get hsLow;
+
+  /// No description provided for @hsDeep.
+  ///
+  /// In es, this message translates to:
+  /// **'Muy dentro del rol'**
+  String get hsDeep;
+
+  /// No description provided for @needCuddles.
+  ///
+  /// In es, this message translates to:
+  /// **'Mimos'**
+  String get needCuddles;
+
+  /// No description provided for @needSpace.
+  ///
+  /// In es, this message translates to:
+  /// **'Espacio'**
+  String get needSpace;
+
+  /// No description provided for @needTalk.
+  ///
+  /// In es, this message translates to:
+  /// **'Hablar'**
+  String get needTalk;
+
+  /// No description provided for @needFood.
+  ///
+  /// In es, this message translates to:
+  /// **'Comer algo'**
+  String get needFood;
+
+  /// No description provided for @needRest.
+  ///
+  /// In es, this message translates to:
+  /// **'Descansar'**
+  String get needRest;
+
+  /// No description provided for @checkinEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no hay check-ins.'**
+  String get checkinEmpty;
+
+  /// No description provided for @checkinSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Check-in guardado'**
+  String get checkinSaved;
+
+  /// No description provided for @checkinHistory.
+  ///
+  /// In es, this message translates to:
+  /// **'Historial'**
+  String get checkinHistory;
+
+  /// No description provided for @lowMoodNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Si hoy no estás bien, puedes poner el semáforo en amarillo o rojo.'**
+  String get lowMoodNote;
 }
 
 class _AppLocalizationsDelegate
