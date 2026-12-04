@@ -6,7 +6,7 @@
 | 1 | Núcleo local: tema, i18n es/en, tareas obligatorias/extra, puntos, entrenamiento, premios, resumen, seguridad | En curso |
 | 2 | Cuentas y sincronización entre dispositivos (Supabase) | Pendiente |
 | 3 | Juego a distancia: órdenes con plazo, permisos, pruebas en foto/vídeo, chat | Pendiente |
-| 4 | Resto de módulos: protocolos, consentimiento, escenas, diario, check-in, accesorios, calendario, perfil | En curso (hechos: protocolos, consentimiento, diario, check-in, perfiles; faltan escenas, accesorios, calendario) |
+| 4 | Resto de módulos: protocolos, consentimiento, escenas, diario, check-in, accesorios, calendario, perfil | Hecho (protocolos, consentimiento, diario, check-in, perfiles, consecuencias, escenas, accesorios, calendario); falta el perfil de mascota con dibujos |
 | 5 | Publicación (PWA para iPhone y PC; tiendas si se decide) | Pendiente |
 
 ## Fase 1 en detalle
