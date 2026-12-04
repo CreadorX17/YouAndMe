@@ -453,6 +453,31 @@ class AppController extends ChangeNotifier {
     return n;
   }
 
+  // ───────────── check-in y diario ─────────────
+  void addCheckIn(CheckIn c) {
+    data.checkIns.add(c);
+    commit();
+  }
+
+  List<CheckIn> checkInsOf(String memberId) =>
+      data.checkIns.where((c) => c.memberId == memberId).toList()..sort((a, b) => b.at.compareTo(a.at));
+
+  /// Las notas privadas solo las ve quien las escribió; las compartidas, todas las personas.
+  List<JournalEntry> journalFor(String viewerId) =>
+      data.journal.where((e) => e.authorId == viewerId || e.shared).toList()..sort((a, b) => b.at.compareTo(a.at));
+
+  void addJournal(JournalEntry e) {
+    data.journal.add(e);
+    commit();
+  }
+
+  void deleteJournal(JournalEntry e) {
+    if (e.authorId != activeMember?.id) return;
+    data.journal.removeWhere((x) => x.id == e.id);
+    commit();
+  }
+
+
   // ───────────── seguridad de la app ─────────────
   void setPin(String? pin) {
     if (pin == null) {
