@@ -162,4 +162,12 @@ void main() {
     c.setActiveMember(pet.id);
     expect(c.addRule(Rule(title: 'x', text: 'y')), ActionError.notAllowed);
   });
+
+  test('compliance ignores today until everything due is done', () {
+    final t = TaskItem(title: 'x', assigneeId: pet.id, createdAt: DateTime.now().subtract(const Duration(days: 3)));
+    c.data.tasks.add(t);
+    expect(c.complianceSeries(pet.id, 2).last, isNull);
+    c.completeTask(t);
+    expect(c.complianceSeries(pet.id, 2).last, 100);
+  });
 }
