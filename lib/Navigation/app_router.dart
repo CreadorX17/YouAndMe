@@ -2,16 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../Controllers/app_controller.dart';
+import '../Screens/calendar_screen.dart';
 import '../Screens/checkin_screen.dart';
 import '../Screens/consent_screen.dart';
 import '../Screens/consequences_screen.dart';
 import '../Screens/diary_screen.dart';
+import '../Screens/gear_screen.dart';
 import '../Screens/home_screen.dart';
 import '../Screens/more_screen.dart';
 import '../Screens/profiles_screen.dart';
 import '../Screens/rewards_screen.dart';
 import '../Screens/rules_screen.dart';
 import '../Screens/safety_screen.dart';
+import '../Screens/scenes_screen.dart';
 import '../Screens/setup_screen.dart';
 import '../Screens/settings_screen.dart';
 import '../Screens/soon_screen.dart';
@@ -33,6 +36,9 @@ abstract final class Routes {
   static const profiles = '/profiles';
   static const diary = '/diary';
   static const consent = '/consent';
+  static const gear = '/gear';
+  static const scenes = '/scenes';
+  static const calendar = '/calendar';
   static const consequences = '/consequences';
   static const rules = '/rules';
   static const checkin = '/checkin';
@@ -71,6 +77,9 @@ GoRouter buildRouter(AppController app) => GoRouter(
         GoRoute(path: Routes.consent, parentNavigatorKey: _rootKey, builder: (_, _) => const ConsentScreen()),
         GoRoute(path: Routes.rules, parentNavigatorKey: _rootKey, builder: (_, _) => const RulesScreen()),
         GoRoute(path: Routes.consequences, parentNavigatorKey: _rootKey, builder: (_, _) => const ConsequencesScreen()),
+        GoRoute(path: Routes.gear, parentNavigatorKey: _rootKey, builder: (_, _) => const GearScreen()),
+        GoRoute(path: Routes.scenes, parentNavigatorKey: _rootKey, builder: (_, _) => const ScenesScreen()),
+        GoRoute(path: Routes.calendar, parentNavigatorKey: _rootKey, builder: (_, _) => const CalendarScreen()),
         GoRoute(path: Routes.checkin, parentNavigatorKey: _rootKey, builder: (_, _) => const CheckinScreen()),
         GoRoute(
           path: '/soon/:id',

@@ -2557,6 +2557,288 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Perder un pequeño privilegio por un día'**
   String get tipCons10;
+
+  /// No description provided for @gearTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Accesorios'**
+  String get gearTitle;
+
+  /// No description provided for @newGear.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo accesorio'**
+  String get newGear;
+
+  /// No description provided for @editGear.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar accesorio'**
+  String get editGear;
+
+  /// No description provided for @gearName.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre'**
+  String get gearName;
+
+  /// No description provided for @gearType.
+  ///
+  /// In es, this message translates to:
+  /// **'Tipo'**
+  String get gearType;
+
+  /// No description provided for @gearNotes.
+  ///
+  /// In es, this message translates to:
+  /// **'Notas'**
+  String get gearNotes;
+
+  /// No description provided for @gearOwner.
+  ///
+  /// In es, this message translates to:
+  /// **'De quién es'**
+  String get gearOwner;
+
+  /// No description provided for @gearNobody.
+  ///
+  /// In es, this message translates to:
+  /// **'De nadie en concreto'**
+  String get gearNobody;
+
+  /// No description provided for @gearNeverCleaned.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin limpiar aún'**
+  String get gearNeverCleaned;
+
+  /// No description provided for @gearMarkCleaned.
+  ///
+  /// In es, this message translates to:
+  /// **'Marcar limpio'**
+  String get gearMarkCleaned;
+
+  /// No description provided for @gearNeedsCleaning.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca limpiar'**
+  String get gearNeedsCleaning;
+
+  /// No description provided for @gearClean.
+  ///
+  /// In es, this message translates to:
+  /// **'Limpio'**
+  String get gearClean;
+
+  /// No description provided for @gearEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no hay accesorios.'**
+  String get gearEmpty;
+
+  /// No description provided for @gearFavorite.
+  ///
+  /// In es, this message translates to:
+  /// **'Favorito'**
+  String get gearFavorite;
+
+  /// No description provided for @gtCollar.
+  ///
+  /// In es, this message translates to:
+  /// **'Collar'**
+  String get gtCollar;
+
+  /// No description provided for @gtLeash.
+  ///
+  /// In es, this message translates to:
+  /// **'Correa'**
+  String get gtLeash;
+
+  /// No description provided for @gtEars.
+  ///
+  /// In es, this message translates to:
+  /// **'Orejas'**
+  String get gtEars;
+
+  /// No description provided for @gtTail.
+  ///
+  /// In es, this message translates to:
+  /// **'Cola'**
+  String get gtTail;
+
+  /// No description provided for @gtMask.
+  ///
+  /// In es, this message translates to:
+  /// **'Máscara'**
+  String get gtMask;
+
+  /// No description provided for @gtBed.
+  ///
+  /// In es, this message translates to:
+  /// **'Cama'**
+  String get gtBed;
+
+  /// No description provided for @gtToy.
+  ///
+  /// In es, this message translates to:
+  /// **'Juguete'**
+  String get gtToy;
+
+  /// No description provided for @gtBowl.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuenco'**
+  String get gtBowl;
+
+  /// No description provided for @gtOther.
+  ///
+  /// In es, this message translates to:
+  /// **'Otro'**
+  String get gtOther;
+
+  /// No description provided for @scenesTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Escenas'**
+  String get scenesTitle;
+
+  /// No description provided for @newScene.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva escena'**
+  String get newScene;
+
+  /// No description provided for @editScene.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar escena'**
+  String get editScene;
+
+  /// No description provided for @sceneTitleField.
+  ///
+  /// In es, this message translates to:
+  /// **'Título'**
+  String get sceneTitleField;
+
+  /// No description provided for @sceneDateField.
+  ///
+  /// In es, this message translates to:
+  /// **'Fecha'**
+  String get sceneDateField;
+
+  /// No description provided for @sceneParticipants.
+  ///
+  /// In es, this message translates to:
+  /// **'Quién participa'**
+  String get sceneParticipants;
+
+  /// No description provided for @scenePlanField.
+  ///
+  /// In es, this message translates to:
+  /// **'Plan'**
+  String get scenePlanField;
+
+  /// No description provided for @sceneAftercareField.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuidados posteriores previstos'**
+  String get sceneAftercareField;
+
+  /// No description provided for @statusPlanned.
+  ///
+  /// In es, this message translates to:
+  /// **'Planificada'**
+  String get statusPlanned;
+
+  /// No description provided for @statusDone.
+  ///
+  /// In es, this message translates to:
+  /// **'Hecha'**
+  String get statusDone;
+
+  /// No description provided for @statusCancelled.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelada'**
+  String get statusCancelled;
+
+  /// No description provided for @sceneMarkDone.
+  ///
+  /// In es, this message translates to:
+  /// **'Marcar como hecha'**
+  String get sceneMarkDone;
+
+  /// No description provided for @sceneRatingField.
+  ///
+  /// In es, this message translates to:
+  /// **'Valoración (0 a 5)'**
+  String get sceneRatingField;
+
+  /// No description provided for @sceneLogField.
+  ///
+  /// In es, this message translates to:
+  /// **'Cómo fue'**
+  String get sceneLogField;
+
+  /// No description provided for @sceneAftercareDone.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuidados posteriores hechos'**
+  String get sceneAftercareDone;
+
+  /// No description provided for @sceneEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no hay escenas.'**
+  String get sceneEmpty;
+
+  /// No description provided for @sceneUpcoming.
+  ///
+  /// In es, this message translates to:
+  /// **'Próximas'**
+  String get sceneUpcoming;
+
+  /// No description provided for @scenePast.
+  ///
+  /// In es, this message translates to:
+  /// **'Pasadas'**
+  String get scenePast;
+
+  /// No description provided for @sceneCancel.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelar escena'**
+  String get sceneCancel;
+
+  /// No description provided for @sceneSafetyNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Antes de empezar, repasad el consentimiento y la palabra de seguridad.'**
+  String get sceneSafetyNote;
+
+  /// No description provided for @calendarTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Calendario'**
+  String get calendarTitle;
+
+  /// No description provided for @calendarNoEvents.
+  ///
+  /// In es, this message translates to:
+  /// **'Nada para este día.'**
+  String get calendarNoEvents;
+
+  /// No description provided for @calendarScenes.
+  ///
+  /// In es, this message translates to:
+  /// **'Escenas'**
+  String get calendarScenes;
+
+  /// No description provided for @calendarTasks.
+  ///
+  /// In es, this message translates to:
+  /// **'Tareas puntuales'**
+  String get calendarTasks;
 }
 
 class _AppLocalizationsDelegate

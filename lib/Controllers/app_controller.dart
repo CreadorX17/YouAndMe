@@ -625,6 +625,83 @@ class AppController extends ChangeNotifier {
 
   List<Rule> pendingRulesFor(String memberId) => data.rules.where((r) => !r.acceptedBy.contains(memberId)).toList();
 
+  // ───────────── accesorios ─────────────
+  static const int cleanEveryDays = 14;
+
+  void addGear(GearItem g) {
+    data.gear.add(g);
+    commit();
+  }
+
+  void deleteGear(String id) {
+    data.gear.removeWhere((g) => g.id == id);
+    commit();
+  }
+
+  void markCleaned(GearItem g, {DateTime? now}) {
+    g.lastCleaned = now ?? DateTime.now();
+    commit();
+  }
+
+  bool needsCleaning(GearItem g, {DateTime? now}) {
+    final last = g.lastCleaned;
+    if (last == null) return true;
+    return dateOnly(now ?? DateTime.now()).difference(dateOnly(last)).inDays >= cleanEveryDays;
+  }
+
+  // ───────────── escenas ─────────────
+  void addScene(Scene s) {
+    data.scenes.add(s);
+    commit();
+  }
+
+  void deleteScene(String id) {
+    data.scenes.removeWhere((s) => s.id == id);
+    commit();
+  }
+
+  /// Marca la escena como hecha con su valoración y cómo fue. No se puede con la pausa roja.
+  ActionError? completeScene(Scene s, {required int rating, String log = ''}) {
+    if (isRed) return ActionError.pausedRed;
+    s
+      ..status = 'done'
+      ..rating = rating.clamp(0, 5)
+      ..log = log;
+    commit();
+    return null;
+  }
+
+  void cancelScene(Scene s) {
+    s.status = 'cancelled';
+    commit();
+  }
+
+  void setAftercareDone(Scene s, bool done) {
+    s.aftercareDone = done;
+    commit();
+  }
+
+  /// Escenas ordenadas por fecha: próximas (planificadas desde hoy) y pasadas.
+  List<Scene> upcomingScenes({DateTime? now}) {
+    final today = dateOnly(now ?? DateTime.now());
+    return data.scenes.where((s) => s.status == 'planned' && !dateOnly(s.date).isBefore(today)).toList()
+      ..sort((a, b) => a.date.compareTo(b.date));
+  }
+
+  List<Scene> pastScenes({DateTime? now}) {
+    final today = dateOnly(now ?? DateTime.now());
+    return data.scenes.where((s) => s.status != 'planned' || dateOnly(s.date).isBefore(today)).toList()
+      ..sort((a, b) => b.date.compareTo(a.date));
+  }
+
+  // ───────────── calendario ─────────────
+  List<Scene> scenesOn(DateTime d) =>
+      data.scenes.where((s) => s.status != 'cancelled' && dayKey(s.date) == dayKey(d)).toList();
+
+  /// Tareas puntuales (de una sola vez) con fecha ese día.
+  List<TaskItem> onceTasksOn(DateTime d) =>
+      data.tasks.where((t) => !t.proposed && t.recurrence == 'once' && t.dueDay != null && dayKey(t.dueDay!) == dayKey(d)).toList();
+
   // ───────────── seguridad de la app ─────────────
   void setPin(String? pin) {
     if (pin == null) {
