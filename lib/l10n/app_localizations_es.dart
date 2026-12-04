@@ -888,4 +888,95 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get needOnePerson => 'Debe quedar al menos una persona.';
+
+  @override
+  String get diaryTitle => 'Diario';
+
+  @override
+  String get newEntry => 'Nueva nota';
+
+  @override
+  String get entryTitleField => 'Título';
+
+  @override
+  String get entryTextField => 'Qué quieres recordar';
+
+  @override
+  String get entrySharedSwitch => 'Compartir con las demás personas';
+
+  @override
+  String get entrySharedHint => 'Si no, solo la ves tú.';
+
+  @override
+  String get tagPrivate => 'Privada';
+
+  @override
+  String get tagShared => 'Compartida';
+
+  @override
+  String get diaryEmpty => 'Aún no hay notas.';
+
+  @override
+  String get deleteEntryTitle => '¿Eliminar la nota?';
+
+  @override
+  String get checkinTitle => 'Check-in';
+
+  @override
+  String get checkinNew => '¿Cómo estás hoy?';
+
+  @override
+  String get moodLabel => 'Ánimo';
+
+  @override
+  String get energyLabel => 'Energía';
+
+  @override
+  String get headspaceLabel => 'Cómo te sientes por dentro';
+
+  @override
+  String get needsLabel => 'Qué necesitas';
+
+  @override
+  String get noteLabel => 'Algo más';
+
+  @override
+  String get hsCalm => 'Calma';
+
+  @override
+  String get hsPlayful => 'Juguetón/a';
+
+  @override
+  String get hsLow => 'Bajón';
+
+  @override
+  String get hsDeep => 'Muy dentro del rol';
+
+  @override
+  String get needCuddles => 'Mimos';
+
+  @override
+  String get needSpace => 'Espacio';
+
+  @override
+  String get needTalk => 'Hablar';
+
+  @override
+  String get needFood => 'Comer algo';
+
+  @override
+  String get needRest => 'Descansar';
+
+  @override
+  String get checkinEmpty => 'Aún no hay check-ins.';
+
+  @override
+  String get checkinSaved => 'Check-in guardado';
+
+  @override
+  String get checkinHistory => 'Historial';
+
+  @override
+  String get lowMoodNote =>
+      'Si hoy no estás bien, puedes poner el semáforo en amarillo o rojo.';
 }
