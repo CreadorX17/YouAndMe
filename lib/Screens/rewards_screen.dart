@@ -5,6 +5,7 @@ import '../Models/util.dart';
 import '../Theme/app_theme.dart';
 import '../Widgets/app_scope.dart';
 import '../Widgets/form_sheet.dart';
+import '../Widgets/notes_sheet.dart';
 import '../Widgets/star_badge.dart';
 import '../l10n/l10n_x.dart';
 
@@ -16,29 +17,49 @@ class RewardsScreen extends StatelessWidget {
     final l = context.l;
     final app = context.app;
     final pet = app.focusPet;
+    final handler = app.activeIsHandler;
     return DefaultTabController(
-      length: 2,
+      length: 4,
       child: Scaffold(
-        appBar: AppBar(title: Text(l.rewardsTitle), bottom: TabBar(tabs: [Tab(text: l.tabRewards), Tab(text: l.tabLedger)])),
-        floatingActionButton: app.activeIsHandler
-            ? FloatingActionButton.extended(onPressed: () => _add(context), icon: const Icon(Icons.add_rounded), label: Text(l.newReward))
-            : null,
+        appBar: AppBar(
+          title: Text(l.rewardsTitle),
+          bottom: TabBar(isScrollable: true, tabAlignment: TabAlignment.start, tabs: [
+            Tab(text: l.tabRewards),
+            Tab(text: l.tabIdeas),
+            Tab(text: l.tabSuggestions),
+            Tab(text: l.tabLedger),
+          ]),
+        ),
+        floatingActionButton: FloatingActionButton.extended(
+          onPressed: () => addReward(context),
+          icon: const Icon(Icons.add_rounded),
+          label: Text(handler ? l.newReward : l.suggestReward),
+        ),
         body: pet == null
             ? Center(child: Text(l.homeNoPets))
-            : TabBarView(children: [_Rewards(petId: pet.id), _Ledger(petId: pet.id)]),
+            : TabBarView(children: [
+                _Rewards(petId: pet.id),
+                const _Ideas(),
+                const _Suggestions(),
+                _Ledger(petId: pet.id),
+              ]),
       ),
     );
   }
+}
 
-  Future<void> _add(BuildContext context) async {
-    final l = context.l;
-    final r = await showFormSheet(context, title: l.newReward, fields: [
-      FieldSpec('title', l.rewardTitleField, FieldKind.text, required: true),
-      FieldSpec('cost', l.rewardCostField, FieldKind.number, initial: 5),
-    ]);
-    if (r == null || !context.mounted) return;
-    context.appRead.addReward(Reward(title: r['title'] as String, cost: (r['cost'] as int).clamp(1, 9999)));
-  }
+/// Crea un premio (Dom) o lo sugiere (sub). [title] precarga una idea.
+Future<void> addReward(BuildContext context, {String title = ''}) async {
+  final l = context.l;
+  final app = context.appRead;
+  final handler = app.activeIsHandler;
+  final r = await showFormSheet(context, title: handler ? l.newReward : l.suggestReward, fields: [
+    FieldSpec('title', l.rewardTitleField, FieldKind.text, initial: title, required: true),
+    if (handler) FieldSpec('cost', l.rewardCostField, FieldKind.number, initial: 5),
+  ]);
+  if (r == null || !context.mounted) return;
+  app.addReward(Reward(title: r['title'] as String, cost: handler ? (r['cost'] as int).clamp(1, 9999) : 5));
+  if (!handler) toast(context, l.rewardSuggested);
 }
 
 class _Rewards extends StatelessWidget {
@@ -51,7 +72,8 @@ class _Rewards extends StatelessWidget {
     final app = context.app;
     final bal = app.balance(petId);
     final unit = context.unit;
-    if (app.data.rewards.isEmpty) return Center(child: Text(l.rewardsEmpty));
+    final rewards = app.activeRewards;
+    if (rewards.isEmpty) return Center(child: Text(l.rewardsEmpty));
     return ListView(padding: const EdgeInsets.only(bottom: 96), children: [
       Padding(
         padding: const EdgeInsets.all(16),
@@ -61,12 +83,15 @@ class _Rewards extends StatelessWidget {
           Text(l.ptsAmount(bal, unit), style: context.text.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
         ]),
       ),
-      for (final r in app.data.rewards)
+      for (final r in rewards)
         Card(
           child: ListTile(
             leading: Text(r.emoji, style: const TextStyle(fontSize: 28)),
             title: Text(r.title, style: const TextStyle(fontWeight: FontWeight.w800)),
-            subtitle: Text(bal >= r.cost ? l.ptsAmount(r.cost, unit) : '${l.ptsAmount(r.cost, unit)} · ${l.missingPoints(r.cost - bal)}'),
+            subtitle: Text(
+              '${bal >= r.cost ? l.ptsAmount(r.cost, unit) : '${l.ptsAmount(r.cost, unit)} · ${l.missingPoints(r.cost - bal)}'}'
+              '${r.notes.isEmpty ? '' : ' · 💬 ${r.notes.length}'}',
+            ),
             trailing: FilledButton(
               onPressed: bal < r.cost
                   ? null
@@ -76,6 +101,60 @@ class _Rewards extends StatelessWidget {
                     },
               child: Text(l.redeem),
             ),
+            onTap: () => showNotesSheet(context,
+                title: r.title, notes: () => r.notes, onAdd: (t) => context.appRead.addRewardNote(r, t)),
+            onLongPress: app.activeIsHandler ? () => app.deleteReward(r.id) : null,
+          ),
+        ),
+    ]);
+  }
+}
+
+class _Ideas extends StatelessWidget {
+  const _Ideas();
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final tips = rewardTips(l);
+    return ListView(padding: const EdgeInsets.only(bottom: 96), children: [
+      Padding(padding: const EdgeInsets.fromLTRB(20, 12, 20, 8), child: Text(l.ideasIntro)),
+      for (final t in tips)
+        Card(
+          child: ListTile(
+            title: Text(t),
+            trailing: TextButton(onPressed: () => addReward(context, title: t), child: Text(l.addIdea)),
+          ),
+        ),
+    ]);
+  }
+}
+
+class _Suggestions extends StatelessWidget {
+  const _Suggestions();
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final app = context.app;
+    final list = app.rewardProposals;
+    if (list.isEmpty) return Center(child: Text(l.homeNothingToday));
+    return ListView(padding: const EdgeInsets.only(bottom: 96), children: [
+      for (final r in list)
+        Card(
+          child: ListTile(
+            title: Text(r.title, style: const TextStyle(fontWeight: FontWeight.w800)),
+            subtitle: Text(l.proposalFrom(app.nameOf(r.authorId))),
+            trailing: app.activeIsHandler
+                ? FilledButton(
+                    onPressed: () async {
+                      final res = await showFormSheet(context, title: r.title, fields: [
+                        FieldSpec('cost', l.rewardCostField, FieldKind.number, initial: 5),
+                      ]);
+                      if (res != null) app.acceptRewardProposal(r, cost: (res['cost'] as int).clamp(1, 9999));
+                    },
+                    child: Text(l.accept))
+                : null,
+            onTap: () => showNotesSheet(context,
+                title: r.title, notes: () => r.notes, onAdd: (t) => context.appRead.addRewardNote(r, t)),
             onLongPress: app.activeIsHandler ? () => app.deleteReward(r.id) : null,
           ),
         ),
