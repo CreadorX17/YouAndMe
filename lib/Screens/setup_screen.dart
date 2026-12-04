@@ -1,12 +1,63 @@
 import 'package:flutter/material.dart';
 
-import '../Models/member.dart';
 import '../Models/entities.dart';
+import '../Models/member.dart';
 import '../Models/presets.dart';
 import '../Theme/app_theme.dart';
 import '../Widgets/app_scope.dart';
 import '../Widgets/star_badge.dart';
 import '../l10n/l10n_x.dart';
+
+const _custom = '__custom';
+
+/// Respuestas de una persona durante la configuración inicial.
+class _Draft {
+  _Draft({required this.isDom});
+  final name = TextEditingController();
+  final nickname = TextEditingController();
+  final customDom = TextEditingController();
+  final customPet = TextEditingController();
+  bool isDom;
+  String domTitle = 'dominant';
+  bool isPet = false;
+  String petKind = 'puppy';
+
+  void dispose() {
+    name.dispose();
+    nickname.dispose();
+    customDom.dispose();
+    customPet.dispose();
+  }
+
+  Member toMember(int index, String fallbackName) {
+    final n = name.text.trim().isEmpty ? fallbackName : name.text.trim();
+    if (isDom) {
+      final t = domTitle == _custom ? customDom.text.trim() : domTitle;
+      return Member(
+        name: n,
+        role: MemberRole.handler,
+        title: t.isEmpty ? 'dominant' : t,
+        petName: nickname.text.trim(),
+        emoji: '🌙',
+        color: memberColors[index % memberColors.length],
+      );
+    }
+    var kind = '';
+    if (isPet) {
+      kind = petKind == _custom ? customPet.text.trim() : petKind;
+      if (kind.isEmpty) kind = 'puppy';
+    }
+    return Member(
+      name: n,
+      role: MemberRole.pet,
+      title: 'sub',
+      species: kind,
+      petName: nickname.text.trim(),
+      emoji: isPet ? '🐾' : '💜',
+      color: memberColors[index % memberColors.length],
+    );
+  }
+}
 
 /// Configuración inicial: idioma, nombre de la dinámica y las dos primeras personas.
 class SetupScreen extends StatefulWidget {
@@ -17,10 +68,8 @@ class SetupScreen extends StatefulWidget {
 
 class _SetupScreenState extends State<SetupScreen> {
   final dynamicCtl = TextEditingController();
-  final youCtl = TextEditingController();
-  final partnerCtl = TextEditingController();
-  MemberRole youRole = MemberRole.handler;
-  MemberRole partnerRole = MemberRole.pet;
+  final you = _Draft(isDom: true);
+  final partner = _Draft(isDom: false);
   late String locale = _initialLocale();
 
   String _initialLocale() {
@@ -31,8 +80,8 @@ class _SetupScreenState extends State<SetupScreen> {
   @override
   void dispose() {
     dynamicCtl.dispose();
-    youCtl.dispose();
-    partnerCtl.dispose();
+    you.dispose();
+    partner.dispose();
     super.dispose();
   }
 
@@ -43,14 +92,9 @@ class _SetupScreenState extends State<SetupScreen> {
 
   void _start() {
     final l = context.l;
-    final you = youCtl.text.trim().isEmpty ? l.setupYou : youCtl.text.trim();
-    final partner = partnerCtl.text.trim().isEmpty ? l.setupPartner : partnerCtl.text.trim();
     context.appRead.completeSetup(
       dynamicName: dynamicCtl.text.trim().isEmpty ? l.setupDynamicDefault : dynamicCtl.text,
-      people: [
-        Member(name: you, role: youRole, color: memberColors[0], emoji: _emoji(youRole)),
-        Member(name: partner, role: partnerRole, color: memberColors[1], emoji: _emoji(partnerRole)),
-      ],
+      people: [you.toMember(0, l.setupYou), partner.toMember(1, l.setupPartner)],
       starterRewards: [
         Reward(title: l.rewardFavTreat, emoji: '🍪', cost: 5),
         Reward(title: l.rewardCuddle, emoji: '🫶', cost: 8),
@@ -64,13 +108,6 @@ class _SetupScreenState extends State<SetupScreen> {
     );
   }
 
-  String _emoji(MemberRole r) => switch (r) {
-        MemberRole.handler => '🌙',
-        MemberRole.pet => '🐾',
-        MemberRole.switcher => '🔄',
-        MemberRole.other => '✨',
-      };
-
   @override
   Widget build(BuildContext context) {
     final l = context.l;
@@ -82,7 +119,9 @@ class _SetupScreenState extends State<SetupScreen> {
             child: ListView(padding: const EdgeInsets.all(24), children: [
               const Center(child: StarBadge(size: 84)),
               const SizedBox(height: 16),
-              Text(l.setupTitle, textAlign: TextAlign.center, style: context.text.headlineMedium?.copyWith(fontWeight: FontWeight.w800)),
+              Text(l.setupTitle,
+                  textAlign: TextAlign.center,
+                  style: context.text.headlineMedium?.copyWith(fontWeight: FontWeight.w800)),
               const SizedBox(height: 8),
               Text(l.setupSubtitle, textAlign: TextAlign.center, style: context.text.bodyMedium),
               const SizedBox(height: 24),
@@ -97,21 +136,16 @@ class _SetupScreenState extends State<SetupScreen> {
                 onSelectionChanged: (s) => _setLocale(s.first),
               ),
               const SizedBox(height: 16),
-              TextField(controller: dynamicCtl, decoration: InputDecoration(labelText: l.setupDynamicName, hintText: l.setupDynamicDefault)),
+              TextField(
+                controller: dynamicCtl,
+                decoration: InputDecoration(labelText: l.setupDynamicName, hintText: l.setupDynamicDefault),
+              ),
               const SizedBox(height: 16),
-              _PersonCard(
-                title: l.setupYou,
-                ctl: youCtl,
-                role: youRole,
-                onRole: (r) => setState(() => youRole = r),
-              ),
-              _PersonCard(
-                title: l.setupPartner,
-                ctl: partnerCtl,
-                role: partnerRole,
-                onRole: (r) => setState(() => partnerRole = r),
-              ),
+              _PersonCard(title: l.setupYou, draft: you, onChanged: () => setState(() {})),
+              _PersonCard(title: l.setupPartner, draft: partner, onChanged: () => setState(() {})),
               const SizedBox(height: 8),
+              Text(l.setupMorePeople, textAlign: TextAlign.center, style: context.text.bodySmall),
+              const SizedBox(height: 4),
               Text(l.setupPrivacy, textAlign: TextAlign.center, style: context.text.bodySmall),
               const SizedBox(height: 16),
               FilledButton(onPressed: _start, child: Text(l.setupStart)),
@@ -124,21 +158,32 @@ class _SetupScreenState extends State<SetupScreen> {
 }
 
 class _PersonCard extends StatelessWidget {
-  const _PersonCard({required this.title, required this.ctl, required this.role, required this.onRole});
+  const _PersonCard({required this.title, required this.draft, required this.onChanged});
   final String title;
-  final TextEditingController ctl;
-  final MemberRole role;
-  final ValueChanged<MemberRole> onRole;
+  final _Draft draft;
+  final VoidCallback onChanged;
 
   @override
   Widget build(BuildContext context) {
     final l = context.l;
-    final labels = {
-      MemberRole.handler: l.roleHandler,
-      MemberRole.pet: l.rolePet,
-      MemberRole.switcher: l.roleSwitch,
-      MemberRole.other: l.roleOther,
-    };
+    final d = draft;
+
+    Widget question(String q) => Padding(
+          padding: const EdgeInsets.only(top: 14, bottom: 6),
+          child: Text(q, style: context.text.labelLarge),
+        );
+
+    Widget chips(List<String> ids, String selected, ValueChanged<String> onPick) => Wrap(spacing: 8, runSpacing: 4, children: [
+          for (final id in ids)
+            ChoiceChip(
+                label: Text(id == _custom ? l.titleCustom : titleLabel(l, id)),
+                selected: selected == id,
+                onSelected: (_) {
+                  onPick(id);
+                  onChanged();
+                }),
+        ]);
+
     return Card(
       margin: const EdgeInsets.symmetric(vertical: 6),
       child: Padding(
@@ -146,12 +191,54 @@ class _PersonCard extends StatelessWidget {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(title, style: context.text.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
           const SizedBox(height: 10),
-          TextField(controller: ctl, decoration: InputDecoration(labelText: l.setupName)),
-          const SizedBox(height: 10),
-          Wrap(spacing: 8, runSpacing: 4, children: [
-            for (final e in labels.entries)
-              ChoiceChip(label: Text(e.value), selected: role == e.key, onSelected: (_) => onRole(e.key)),
-          ]),
+          TextField(controller: d.name, decoration: InputDecoration(labelText: l.setupName)),
+          question(l.setupAreYou),
+          SegmentedButton<bool>(
+            showSelectedIcon: false,
+            segments: [
+              ButtonSegment(value: true, label: Text(l.roleDom)),
+              ButtonSegment(value: false, label: Text(l.roleSub)),
+            ],
+            selected: {d.isDom},
+            onSelectionChanged: (s) {
+              d.isDom = s.first;
+              onChanged();
+            },
+          ),
+          if (d.isDom) ...[
+            question(l.setupDomTitleQ),
+            chips([...domTitleIds, _custom], d.domTitle, (id) => d.domTitle = id),
+            if (d.domTitle == _custom)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: TextField(controller: d.customDom, decoration: InputDecoration(labelText: l.titleCustomField)),
+              ),
+          ] else ...[
+            question(l.setupSubKindQ),
+            SegmentedButton<bool>(
+              showSelectedIcon: false,
+              segments: [
+                ButtonSegment(value: false, label: Text(l.subOnly)),
+                ButtonSegment(value: true, label: Text(l.subPet)),
+              ],
+              selected: {d.isPet},
+              onSelectionChanged: (s) {
+                d.isPet = s.first;
+                onChanged();
+              },
+            ),
+            if (d.isPet) ...[
+              question(l.setupPetKindQ),
+              chips([...petKindIds, _custom], d.petKind, (id) => d.petKind = id),
+              if (d.petKind == _custom)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: TextField(controller: d.customPet, decoration: InputDecoration(labelText: l.titleCustomField)),
+                ),
+            ],
+          ],
+          const SizedBox(height: 12),
+          TextField(controller: d.nickname, decoration: InputDecoration(labelText: l.setupNickname)),
         ]),
       ),
     );
