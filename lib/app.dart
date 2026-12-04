@@ -4,21 +4,23 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import 'Controllers/app_controller.dart';
+import 'Controllers/auth_controller.dart';
 import 'Navigation/app_router.dart';
 import 'Screens/lock_screen.dart';
 import 'Theme/app_theme.dart';
 import 'l10n/app_localizations.dart';
 
 class YouAndMeApp extends StatefulWidget {
-  const YouAndMeApp({super.key, required this.controller});
+  const YouAndMeApp({super.key, required this.controller, required this.auth});
   final AppController controller;
+  final AuthController auth;
 
   @override
   State<YouAndMeApp> createState() => _YouAndMeAppState();
 }
 
 class _YouAndMeAppState extends State<YouAndMeApp> with WidgetsBindingObserver {
-  late final GoRouter _router = buildRouter(widget.controller);
+  late final GoRouter _router = buildRouter(widget.controller, widget.auth);
 
   @override
   void initState() {
@@ -42,8 +44,11 @@ class _YouAndMeAppState extends State<YouAndMeApp> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider.value(
-      value: widget.controller,
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider.value(value: widget.controller),
+        ChangeNotifierProvider.value(value: widget.auth),
+      ],
       child: Consumer<AppController>(builder: (context, c, _) {
         final seed = c.settings.seed;
         final code = c.localeCode;
