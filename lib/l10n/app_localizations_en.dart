@@ -1171,4 +1171,166 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get personTitle => 'Title (Master, Daddy, Puppy…)';
+
+  @override
+  String get errNotAgreed => 'This consequence hasn\'t been agreed in advance.';
+
+  @override
+  String get tabIdeas => 'Ideas';
+
+  @override
+  String get ideasIntro =>
+      'Ideas to inspire you. Tap one to add it and adjust it to your taste.';
+
+  @override
+  String get addIdea => 'Add';
+
+  @override
+  String get suggestReward => 'Suggest a reward';
+
+  @override
+  String get rewardSuggested => 'Suggestion sent';
+
+  @override
+  String get tabSuggestions => 'Suggestions';
+
+  @override
+  String get notesTitle => 'Comments';
+
+  @override
+  String get addNote => 'Add comment';
+
+  @override
+  String get noteField => 'Comment';
+
+  @override
+  String get noNotes => 'No comments yet.';
+
+  @override
+  String get modConsequences => 'Consequences';
+
+  @override
+  String get consIntro =>
+      'Corrections agreed in advance. They only apply if the person accepted them, and never during a pause.';
+
+  @override
+  String get newConsequence => 'New consequence';
+
+  @override
+  String get suggestConsequence => 'Suggest a consequence';
+
+  @override
+  String get consTitleField => 'What it involves';
+
+  @override
+  String get consDescField => 'Details';
+
+  @override
+  String get consPenaltyField => 'Point deduction (0 = none)';
+
+  @override
+  String get consIntensityField => 'Intensity';
+
+  @override
+  String get intensity1 => 'Mild';
+
+  @override
+  String get intensity2 => 'Medium';
+
+  @override
+  String get intensity3 => 'Strong';
+
+  @override
+  String get consAgree => 'Agree in advance';
+
+  @override
+  String get consRevoke => 'Withdraw agreement';
+
+  @override
+  String get consWaiting => 'Not agreed yet';
+
+  @override
+  String get consApply => 'Apply';
+
+  @override
+  String get consApplied => 'Consequence applied';
+
+  @override
+  String get consApplyConfirmTitle => 'Apply this consequence?';
+
+  @override
+  String get consApplyConfirmBody =>
+      'Confirm you are both okay and in agreement right now.';
+
+  @override
+  String get consEmpty =>
+      'No consequences yet. The handler can create the first one or pick an idea.';
+
+  @override
+  String get tabAgreed => 'Agreed';
+
+  @override
+  String consSuggested(String name) {
+    return 'Suggested by $name';
+  }
+
+  @override
+  String get tipReward01 => '15-minute massage or cuddles';
+
+  @override
+  String get tipCons01 => 'No dessert tonight';
+
+  @override
+  String get tipReward02 => 'Choose dinner';
+
+  @override
+  String get tipCons02 => 'Bedtime 30 minutes earlier';
+
+  @override
+  String get tipReward03 => 'A day without mandatory tasks';
+
+  @override
+  String get tipCons03 => 'One extra household chore';
+
+  @override
+  String get tipReward04 => 'Movie night of their choice';
+
+  @override
+  String get tipCons04 => 'Write a reflection sentence';
+
+  @override
+  String get tipReward05 => 'Special walk somewhere new';
+
+  @override
+  String get tipCons05 => 'A quiet 5-minute break';
+
+  @override
+  String get tipReward06 => 'Their favorite treat';
+
+  @override
+  String get tipCons06 => 'No choosing the movie';
+
+  @override
+  String get tipReward07 => 'Brushing and relax session';
+
+  @override
+  String get tipCons07 => 'A day without their favorite game';
+
+  @override
+  String get tipReward08 => 'A small gift or new toy';
+
+  @override
+  String get tipCons08 => 'A talk about what happened';
+
+  @override
+  String get tipReward09 => 'Breakfast in bed';
+
+  @override
+  String get tipCons09 => 'No cuddles until tonight';
+
+  @override
+  String get tipReward10 => 'Choose the music of the day';
+
+  @override
+  String get tipCons10 => 'Lose a small privilege for a day';
 }

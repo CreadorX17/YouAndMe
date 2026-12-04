@@ -2245,6 +2245,318 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Título (Master, Daddy, Puppy…)'**
   String get personTitle;
+
+  /// No description provided for @errNotAgreed.
+  ///
+  /// In es, this message translates to:
+  /// **'Esta consecuencia no está aceptada de antemano.'**
+  String get errNotAgreed;
+
+  /// No description provided for @tabIdeas.
+  ///
+  /// In es, this message translates to:
+  /// **'Ideas'**
+  String get tabIdeas;
+
+  /// No description provided for @ideasIntro.
+  ///
+  /// In es, this message translates to:
+  /// **'Ideas para inspiraros. Tocad una para añadirla y ajustadla a vuestro gusto.'**
+  String get ideasIntro;
+
+  /// No description provided for @addIdea.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir'**
+  String get addIdea;
+
+  /// No description provided for @suggestReward.
+  ///
+  /// In es, this message translates to:
+  /// **'Sugerir premio'**
+  String get suggestReward;
+
+  /// No description provided for @rewardSuggested.
+  ///
+  /// In es, this message translates to:
+  /// **'Sugerencia enviada'**
+  String get rewardSuggested;
+
+  /// No description provided for @tabSuggestions.
+  ///
+  /// In es, this message translates to:
+  /// **'Sugerencias'**
+  String get tabSuggestions;
+
+  /// No description provided for @notesTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Comentarios'**
+  String get notesTitle;
+
+  /// No description provided for @addNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir comentario'**
+  String get addNote;
+
+  /// No description provided for @noteField.
+  ///
+  /// In es, this message translates to:
+  /// **'Comentario'**
+  String get noteField;
+
+  /// No description provided for @noNotes.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin comentarios aún.'**
+  String get noNotes;
+
+  /// No description provided for @modConsequences.
+  ///
+  /// In es, this message translates to:
+  /// **'Consecuencias'**
+  String get modConsequences;
+
+  /// No description provided for @consIntro.
+  ///
+  /// In es, this message translates to:
+  /// **'Correcciones pactadas de antemano. Solo se aplican si la persona las aceptó, y nunca durante una pausa.'**
+  String get consIntro;
+
+  /// No description provided for @newConsequence.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva consecuencia'**
+  String get newConsequence;
+
+  /// No description provided for @suggestConsequence.
+  ///
+  /// In es, this message translates to:
+  /// **'Sugerir consecuencia'**
+  String get suggestConsequence;
+
+  /// No description provided for @consTitleField.
+  ///
+  /// In es, this message translates to:
+  /// **'En qué consiste'**
+  String get consTitleField;
+
+  /// No description provided for @consDescField.
+  ///
+  /// In es, this message translates to:
+  /// **'Detalles'**
+  String get consDescField;
+
+  /// No description provided for @consPenaltyField.
+  ///
+  /// In es, this message translates to:
+  /// **'Descuento de puntos (0 = ninguno)'**
+  String get consPenaltyField;
+
+  /// No description provided for @consIntensityField.
+  ///
+  /// In es, this message translates to:
+  /// **'Intensidad'**
+  String get consIntensityField;
+
+  /// No description provided for @intensity1.
+  ///
+  /// In es, this message translates to:
+  /// **'Suave'**
+  String get intensity1;
+
+  /// No description provided for @intensity2.
+  ///
+  /// In es, this message translates to:
+  /// **'Media'**
+  String get intensity2;
+
+  /// No description provided for @intensity3.
+  ///
+  /// In es, this message translates to:
+  /// **'Fuerte'**
+  String get intensity3;
+
+  /// No description provided for @consAgree.
+  ///
+  /// In es, this message translates to:
+  /// **'Aceptar de antemano'**
+  String get consAgree;
+
+  /// No description provided for @consRevoke.
+  ///
+  /// In es, this message translates to:
+  /// **'Retirar aceptación'**
+  String get consRevoke;
+
+  /// No description provided for @consWaiting.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin aceptar aún'**
+  String get consWaiting;
+
+  /// No description provided for @consApply.
+  ///
+  /// In es, this message translates to:
+  /// **'Aplicar'**
+  String get consApply;
+
+  /// No description provided for @consApplied.
+  ///
+  /// In es, this message translates to:
+  /// **'Consecuencia aplicada'**
+  String get consApplied;
+
+  /// No description provided for @consApplyConfirmTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Aplicar esta consecuencia?'**
+  String get consApplyConfirmTitle;
+
+  /// No description provided for @consApplyConfirmBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Confirmad que ahora ambos estáis bien y de acuerdo.'**
+  String get consApplyConfirmBody;
+
+  /// No description provided for @consEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no hay consecuencias. Quien guía puede crear la primera o elegir una idea.'**
+  String get consEmpty;
+
+  /// No description provided for @tabAgreed.
+  ///
+  /// In es, this message translates to:
+  /// **'Pactadas'**
+  String get tabAgreed;
+
+  /// No description provided for @consSuggested.
+  ///
+  /// In es, this message translates to:
+  /// **'Sugerida por {name}'**
+  String consSuggested(String name);
+
+  /// No description provided for @tipReward01.
+  ///
+  /// In es, this message translates to:
+  /// **'Masaje o mimos de 15 minutos'**
+  String get tipReward01;
+
+  /// No description provided for @tipCons01.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin postre esta noche'**
+  String get tipCons01;
+
+  /// No description provided for @tipReward02.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir la cena'**
+  String get tipReward02;
+
+  /// No description provided for @tipCons02.
+  ///
+  /// In es, this message translates to:
+  /// **'Acostarse 30 minutos antes'**
+  String get tipCons02;
+
+  /// No description provided for @tipReward03.
+  ///
+  /// In es, this message translates to:
+  /// **'Día sin tareas obligatorias'**
+  String get tipReward03;
+
+  /// No description provided for @tipCons03.
+  ///
+  /// In es, this message translates to:
+  /// **'Una tarea extra de la casa'**
+  String get tipCons03;
+
+  /// No description provided for @tipReward04.
+  ///
+  /// In es, this message translates to:
+  /// **'Noche de película a su elección'**
+  String get tipReward04;
+
+  /// No description provided for @tipCons04.
+  ///
+  /// In es, this message translates to:
+  /// **'Escribir una frase de reflexión'**
+  String get tipCons04;
+
+  /// No description provided for @tipReward05.
+  ///
+  /// In es, this message translates to:
+  /// **'Paseo especial por un lugar nuevo'**
+  String get tipReward05;
+
+  /// No description provided for @tipCons05.
+  ///
+  /// In es, this message translates to:
+  /// **'Pausa tranquila de 5 minutos'**
+  String get tipCons05;
+
+  /// No description provided for @tipReward06.
+  ///
+  /// In es, this message translates to:
+  /// **'Su premio favorito'**
+  String get tipReward06;
+
+  /// No description provided for @tipCons06.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin elegir la película'**
+  String get tipCons06;
+
+  /// No description provided for @tipReward07.
+  ///
+  /// In es, this message translates to:
+  /// **'Sesión de cepillado y relax'**
+  String get tipReward07;
+
+  /// No description provided for @tipCons07.
+  ///
+  /// In es, this message translates to:
+  /// **'Un día sin su juego favorito'**
+  String get tipCons07;
+
+  /// No description provided for @tipReward08.
+  ///
+  /// In es, this message translates to:
+  /// **'Un detalle o juguete nuevo'**
+  String get tipReward08;
+
+  /// No description provided for @tipCons08.
+  ///
+  /// In es, this message translates to:
+  /// **'Conversación sobre lo ocurrido'**
+  String get tipCons08;
+
+  /// No description provided for @tipReward09.
+  ///
+  /// In es, this message translates to:
+  /// **'Desayuno en la cama'**
+  String get tipReward09;
+
+  /// No description provided for @tipCons09.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin mimos hasta la noche'**
+  String get tipCons09;
+
+  /// No description provided for @tipReward10.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir la música del día'**
+  String get tipReward10;
+
+  /// No description provided for @tipCons10.
+  ///
+  /// In es, this message translates to:
+  /// **'Perder un pequeño privilegio por un día'**
+  String get tipCons10;
 }
 
 class _AppLocalizationsDelegate
