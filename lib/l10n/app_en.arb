@@ -349,5 +349,27 @@
         "type": "String"
       }
     }
-  }
+  },
+  "roleDom": "Dom",
+  "roleSub": "Sub",
+  "setupAreYou": "Are you a Dom or a sub?",
+  "setupDomTitleQ": "What do you like to be called?",
+  "titleMaster": "Master",
+  "titleMistress": "Mistress",
+  "titleDominant": "Dominant",
+  "titleDominatrix": "Dominatrix",
+  "titleDaddy": "Daddy",
+  "titleMommy": "Mommy",
+  "titleCustom": "Other…",
+  "titleCustomField": "Your term",
+  "setupSubKindQ": "Just a sub, or a pet?",
+  "subOnly": "Just a sub",
+  "subPet": "Pet",
+  "setupPetKindQ": "Which pet?",
+  "petPuppy": "Puppy",
+  "petBunny": "Bunny",
+  "petKitty": "Kitty",
+  "setupNickname": "Role name (optional)",
+  "setupMorePeople": "You can add more people later in People & profiles.",
+  "personTitle": "Title (Master, Daddy, Puppy…)"
 }

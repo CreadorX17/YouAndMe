@@ -544,5 +544,27 @@
         "type": "String"
       }
     }
-  }
+  },
+  "roleDom": "Dom",
+  "roleSub": "Sub",
+  "setupAreYou": "¿Eres Dom o sub?",
+  "setupDomTitleQ": "¿Cómo te gusta que te llamen?",
+  "titleMaster": "Master",
+  "titleMistress": "Mistress",
+  "titleDominant": "Dominant",
+  "titleDominatrix": "Dominatrix",
+  "titleDaddy": "Daddy",
+  "titleMommy": "Mommy",
+  "titleCustom": "Otro…",
+  "titleCustomField": "Tu término",
+  "setupSubKindQ": "¿Solo sub o mascota?",
+  "subOnly": "Solo sub",
+  "subPet": "Mascota",
+  "setupPetKindQ": "¿Qué mascota?",
+  "petPuppy": "Puppy",
+  "petBunny": "Bunny",
+  "petKitty": "Kitty",
+  "setupNickname": "Nombre en el rol (opcional)",
+  "setupMorePeople": "Más adelante podéis añadir más personas en Personas y perfiles.",
+  "personTitle": "Título (Master, Daddy, Puppy…)"
 }
