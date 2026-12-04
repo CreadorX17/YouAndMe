@@ -420,6 +420,8 @@ class AppController extends ChangeNotifier {
           final due = tasks.where((t) => !dateOnly(t.createdAt).isAfter(d) && t.isDueOn(d)).toList();
           if (due.isEmpty) return null;
           final done = due.where((t) => t.completionOn(d) != null).length;
+          // hoy todavía no ha terminado: no cuenta como fallo hasta cumplirlo todo
+          if (i == 0 && done < due.length) return null;
           return done * 100 / due.length;
         }(),
     ];
