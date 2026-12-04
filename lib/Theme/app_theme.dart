@@ -117,6 +117,13 @@ abstract final class AppTheme {
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         ),
       ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: tones.accentText,
+          side: BorderSide(color: scheme.outline),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        ),
+      ),
       textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(foregroundColor: tones.accentText)),
       tabBarTheme: TabBarThemeData(
         labelColor: tones.accentText,
