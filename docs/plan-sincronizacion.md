@@ -4,7 +4,7 @@ Objetivo: que cada persona use su móvil (o el navegador en PC) y vean los mismo
 
 ## Servicio: Supabase
 
-- **Auth** con correo y contraseña. **Postgres** con seguridad por filas (RLS). **Realtime** para cambios en vivo. **Storage** para fotos y vídeos de prueba (fase 3).
+- **Auth** con correo y contraseña **y con Google** (inicio de sesión social). **Postgres** con seguridad por filas (RLS). **Realtime** para cambios en vivo. **Storage** para fotos y vídeos de prueba (fase 3).
 - Plan **gratuito** de la organización actual: sin coste. Límites relevantes: 500 MB de base de datos, 1 GB de archivos y la pausa automática del proyecto tras una semana sin actividad (con uso diario no ocurre; si pasa, se reactiva con un clic).
 - Solo la clave pública (anon/publishable) va en la app. La clave de servicio no sale nunca del servidor.
 
@@ -36,11 +36,18 @@ Usar `records` genérico evita una migración por cada campo nuevo y encaja con 
 
 - RLS en todas las tablas: solo ven y escriben las personas de esa dinámica.
 - Permisos en el servidor, no solo en la app: el sub solo puede **insertar propuestas** (tareas, premios, consecuencias); el resto solo lo escribe quien guía. Las consecuencias solo se aplican si la persona las aceptó (ya lo comprueba la app; se repite en el servidor).
-- **Diario privado:** las notas no compartidas **no se suben** (se quedan en el dispositivo) hasta que decidamos cifrarlas de extremo a extremo.
+- **Diario compartido:** las notas se sincronizan y las ven las personas de la dinámica (decisión de la pareja). Seguirá existiendo la opción de marcar una nota como privada: esa solo la lee su autora, protegida por RLS en el servidor.
 - El PIN y la huella nunca salen del dispositivo. La sesión se guarda en el almacén seguro del sistema.
 - Invitaciones: código aleatorio de un solo uso, caduca en 48 h, se canjea con una función del servidor.
 - Derechos: **exportar** todos mis datos y **borrar la cuenta** (borra también sus datos de la dinámica).
 - Solo mayores de 18 años (aviso ya presente en la configuración inicial).
+- **La cuenta es obligatoria:** no hay modo local sin cuenta. Los datos que ya existan en un dispositivo se suben a la dinámica al crear la cuenta por primera vez.
+
+## Inicio de sesión con Google
+
+- Se activa en Supabase como proveedor. Requiere que tú crees en Google Cloud Console un cliente OAuth (web y Android) y me pases solo los identificadores públicos; el secreto se pega en el panel de Supabase, nunca en el código.
+- Android: inicio nativo con Google (más fluido). Web, PC y iPhone (PWA): redirección OAuth.
+- Quien entre con Google también puede poner una contraseña después. El correo de Google se usa solo como identificador.
 
 ## Fases y commits previstos
 
@@ -48,7 +55,7 @@ Usar `records` genérico evita una migración por cada campo nuevo y encaja con 
 |---|---|
 | 2.1 | Preparar modelos: `updatedAt`, `deleted`, ids deterministas, cumplimientos como registros. Tests. |
 | 2.2 | Esquema SQL, RLS y pruebas de las políticas (migraciones versionadas en `supabase/`). |
-| 2.3 | Pantallas de cuenta: registro, entrada, recuperar contraseña. Modo sin cuenta sigue disponible. |
+| 2.3 | Pantallas de cuenta obligatoria: registro, entrada con correo y con Google, recuperar contraseña. |
 | 2.4 | Crear dinámica, invitar y unirse con código. |
 | 2.5 | Motor de sincronización con cola sin conexión. |
 | 2.6 | Realtime y estado de conexión en la interfaz. |
@@ -60,9 +67,10 @@ Usar `records` genérico evita una migración por cada campo nuevo y encaja con 
 1. Crear el proyecto de Supabase en la organización actual, plan gratuito (**sí**).
 2. Región del servidor (la más cercana a vosotras).
 3. Confirmación del correo al registrarse (**activada**).
-4. Diario privado: solo local por ahora (**sí**) o cifrado y sincronizado.
+4. ~~Diario privado~~ **Resuelto:** el diario se sincroniza y es compartido.
 5. Una cuenta puede estar en una o en varias dinámicas (**una**, por simplicidad).
-6. Seguir permitiendo usar la app sin cuenta, solo en local (**sí**).
+6. ~~Modo sin cuenta~~ **Resuelto:** la cuenta es obligatoria, con correo o Google.
+7. Crear el cliente OAuth de Google en Google Cloud Console (lo haces tú; te guío paso a paso).
 
 ## Requisitos técnicos
 
