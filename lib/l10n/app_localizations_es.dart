@@ -234,7 +234,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String homeStreak(int n) {
-    return 'Racha de $n días';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Racha de $n días',
+      one: 'Racha de 1 día',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -258,12 +264,24 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String homePendingReviews(int n) {
-    return '$n por revisar';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n por revisar',
+      one: '1 por revisar',
+    );
+    return '$_temp0';
   }
 
   @override
   String homeProposals(int n) {
-    return '$n propuestas';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n propuestas',
+      one: '1 propuesta',
+    );
+    return '$_temp0';
   }
 
   @override
