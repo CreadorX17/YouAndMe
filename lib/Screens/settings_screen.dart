@@ -1,0 +1,174 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import '../Models/presets.dart';
+import '../Theme/app_theme.dart';
+import '../Widgets/app_scope.dart';
+import '../Widgets/form_sheet.dart';
+import '../Widgets/pin_pad.dart';
+import '../l10n/app_localizations.dart';
+import '../l10n/l10n_x.dart';
+
+class SettingsScreen extends StatelessWidget {
+  const SettingsScreen({super.key});
+
+  String _paletteName(AppLocalizations l, String id) => switch (id) {
+        'lavender' => l.palette_lavender,
+        'rose' => l.palette_rose,
+        'mint' => l.palette_mint,
+        'peach' => l.palette_peach,
+        'sky' => l.palette_sky,
+        _ => l.palette_butter,
+      };
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final app = context.app;
+    final s = app.settings;
+    Widget title(String t) => Padding(
+          padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
+          child: Text(t, style: context.text.titleSmall?.copyWith(fontWeight: FontWeight.w800, color: context.tones.accentText)),
+        );
+
+    return Scaffold(
+      appBar: AppBar(title: Text(l.settingsTitle)),
+      body: ListView(children: [
+        title(l.language),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: SegmentedButton<String>(
+            segments: [
+              ButtonSegment(value: 'es', label: Text(l.langEs)),
+              ButtonSegment(value: 'en', label: Text(l.langEn)),
+            ],
+            selected: {s.locale.isEmpty ? Localizations.localeOf(context).languageCode : s.locale},
+            onSelectionChanged: (v) => app.setLocale(v.first),
+          ),
+        ),
+        title(l.appearance),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Text(l.paletteTitle, style: context.text.bodySmall),
+        ),
+        Padding(
+          padding: const EdgeInsets.all(16),
+          child: Wrap(spacing: 12, runSpacing: 12, children: [
+            for (final p in palettes)
+              Semantics(
+                button: true,
+                selected: s.seed == p.seed,
+                label: _paletteName(l, p.id),
+                child: InkResponse(
+                  onTap: () => app.setSeed(p.seed),
+                  child: Container(
+                    width: 48,
+                    height: 48,
+                    decoration: BoxDecoration(
+                      color: Color(p.seed),
+                      shape: BoxShape.circle,
+                      border: Border.all(color: s.seed == p.seed ? context.scheme.onSurface : Colors.transparent, width: 3),
+                    ),
+                    child: s.seed == p.seed ? Icon(Icons.check_rounded, color: context.scheme.onPrimary) : null,
+                  ),
+                ),
+              ),
+          ]),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: SegmentedButton<String>(
+            segments: [
+              ButtonSegment(value: 'system', label: Text(l.themeSystem)),
+              ButtonSegment(value: 'light', label: Text(l.themeLight)),
+              ButtonSegment(value: 'dark', label: Text(l.themeDark)),
+            ],
+            selected: {s.themeMode},
+            onSelectionChanged: (v) => app.setThemeMode(v.first),
+          ),
+        ),
+        title(l.security),
+        ListTile(
+          leading: const Icon(Icons.lock_outline_rounded),
+          title: Text(l.pinTitle),
+          subtitle: Text(s.pinHash == null ? l.pinOff : l.pinOn),
+          trailing: s.pinHash == null ? null : TextButton(onPressed: () => app.setPin(null), child: Text(l.pinRemove)),
+          onTap: () => _setPin(context),
+        ),
+        ListTile(
+          leading: const Icon(Icons.record_voice_over_outlined),
+          title: Text('${l.safewordRed} / ${l.safewordYellow}'),
+          subtitle: Text('${s.safeword} · ${s.safewordYellow}'),
+          onTap: () => _safewords(context),
+        ),
+        title(l.vocabulary),
+        ListTile(
+          leading: const Icon(Icons.edit_note_rounded),
+          title: Text(l.vocabulary),
+          subtitle: Text(l.vocabularyHint),
+          onTap: () => _vocabulary(context),
+        ),
+        title(l.data),
+        ListTile(
+          leading: const Icon(Icons.copy_rounded),
+          title: Text(l.exportData),
+          subtitle: Text(l.exportHint),
+          onTap: () async {
+            await Clipboard.setData(ClipboardData(text: app.exportJson()));
+            if (context.mounted) toast(context, l.copied);
+          },
+        ),
+        const SizedBox(height: 24),
+      ]),
+    );
+  }
+
+  Future<void> _setPin(BuildContext context) async {
+    final l = context.l;
+    final app = context.appRead;
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (ctx) => Padding(
+        padding: const EdgeInsets.only(bottom: 24),
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          Text(l.pinSetTitle, style: Theme.of(ctx).textTheme.titleMedium),
+          const SizedBox(height: 12),
+          PinPad(onSubmit: (pin) {
+            app.setPin(pin);
+            Navigator.pop(ctx);
+          }),
+        ]),
+      ),
+    );
+  }
+
+  Future<void> _safewords(BuildContext context) async {
+    final l = context.l;
+    final app = context.appRead;
+    final r = await showFormSheet(context, title: l.safewordRed, fields: [
+      FieldSpec('red', l.safewordRed, FieldKind.text, initial: app.settings.safeword),
+      FieldSpec('yellow', l.safewordYellow, FieldKind.text, initial: app.settings.safewordYellow),
+    ]);
+    if (r != null) app.setSafewords(red: r['red'] as String, yellow: r['yellow'] as String);
+  }
+
+  Future<void> _vocabulary(BuildContext context) async {
+    final l = context.l;
+    final app = context.appRead;
+    final t = app.settings.terms;
+    final r = await showFormSheet(context, title: l.vocabulary, fields: [
+      FieldSpec('dyn', l.dynamicNameLabel, FieldKind.text, initial: app.settings.dynamicName),
+      FieldSpec('points', l.pointsLabel, FieldKind.text, initial: t['points'], hint: l.pointsAbbr),
+      FieldSpec('handler', l.handlerLabel, FieldKind.text, initial: t['handler'], hint: l.roleHandler),
+      FieldSpec('pet', l.petLabel, FieldKind.text, initial: t['pet'], hint: l.rolePet),
+    ]);
+    if (r == null) return;
+    app.rename(
+        dynamicName: r['dyn'] as String,
+        points: r['points'] as String,
+        handler: r['handler'] as String,
+        pet: r['pet'] as String);
+  }
+}
