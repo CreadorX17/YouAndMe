@@ -1333,4 +1333,146 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tipCons10 => 'Lose a small privilege for a day';
+
+  @override
+  String get gearTitle => 'Gear';
+
+  @override
+  String get newGear => 'New gear';
+
+  @override
+  String get editGear => 'Edit gear';
+
+  @override
+  String get gearName => 'Name';
+
+  @override
+  String get gearType => 'Type';
+
+  @override
+  String get gearNotes => 'Notes';
+
+  @override
+  String get gearOwner => 'Whose it is';
+
+  @override
+  String get gearNobody => 'Nobody in particular';
+
+  @override
+  String get gearNeverCleaned => 'Not cleaned yet';
+
+  @override
+  String get gearMarkCleaned => 'Mark clean';
+
+  @override
+  String get gearNeedsCleaning => 'Needs cleaning';
+
+  @override
+  String get gearClean => 'Clean';
+
+  @override
+  String get gearEmpty => 'No gear yet.';
+
+  @override
+  String get gearFavorite => 'Favorite';
+
+  @override
+  String get gtCollar => 'Collar';
+
+  @override
+  String get gtLeash => 'Leash';
+
+  @override
+  String get gtEars => 'Ears';
+
+  @override
+  String get gtTail => 'Tail';
+
+  @override
+  String get gtMask => 'Mask';
+
+  @override
+  String get gtBed => 'Bed';
+
+  @override
+  String get gtToy => 'Toy';
+
+  @override
+  String get gtBowl => 'Bowl';
+
+  @override
+  String get gtOther => 'Other';
+
+  @override
+  String get scenesTitle => 'Scenes';
+
+  @override
+  String get newScene => 'New scene';
+
+  @override
+  String get editScene => 'Edit scene';
+
+  @override
+  String get sceneTitleField => 'Title';
+
+  @override
+  String get sceneDateField => 'Date';
+
+  @override
+  String get sceneParticipants => 'Who takes part';
+
+  @override
+  String get scenePlanField => 'Plan';
+
+  @override
+  String get sceneAftercareField => 'Planned aftercare';
+
+  @override
+  String get statusPlanned => 'Planned';
+
+  @override
+  String get statusDone => 'Done';
+
+  @override
+  String get statusCancelled => 'Cancelled';
+
+  @override
+  String get sceneMarkDone => 'Mark as done';
+
+  @override
+  String get sceneRatingField => 'Rating (0 to 5)';
+
+  @override
+  String get sceneLogField => 'How it went';
+
+  @override
+  String get sceneAftercareDone => 'Aftercare done';
+
+  @override
+  String get sceneEmpty => 'No scenes yet.';
+
+  @override
+  String get sceneUpcoming => 'Upcoming';
+
+  @override
+  String get scenePast => 'Past';
+
+  @override
+  String get sceneCancel => 'Cancel scene';
+
+  @override
+  String get sceneSafetyNote =>
+      'Before starting, review consent and your safeword.';
+
+  @override
+  String get calendarTitle => 'Calendar';
+
+  @override
+  String get calendarNoEvents => 'Nothing for this day.';
+
+  @override
+  String get calendarScenes => 'Scenes';
+
+  @override
+  String get calendarTasks => 'One-off tasks';
 }

@@ -1332,4 +1332,146 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tipCons10 => 'Perder un pequeño privilegio por un día';
+
+  @override
+  String get gearTitle => 'Accesorios';
+
+  @override
+  String get newGear => 'Nuevo accesorio';
+
+  @override
+  String get editGear => 'Editar accesorio';
+
+  @override
+  String get gearName => 'Nombre';
+
+  @override
+  String get gearType => 'Tipo';
+
+  @override
+  String get gearNotes => 'Notas';
+
+  @override
+  String get gearOwner => 'De quién es';
+
+  @override
+  String get gearNobody => 'De nadie en concreto';
+
+  @override
+  String get gearNeverCleaned => 'Sin limpiar aún';
+
+  @override
+  String get gearMarkCleaned => 'Marcar limpio';
+
+  @override
+  String get gearNeedsCleaning => 'Toca limpiar';
+
+  @override
+  String get gearClean => 'Limpio';
+
+  @override
+  String get gearEmpty => 'Aún no hay accesorios.';
+
+  @override
+  String get gearFavorite => 'Favorito';
+
+  @override
+  String get gtCollar => 'Collar';
+
+  @override
+  String get gtLeash => 'Correa';
+
+  @override
+  String get gtEars => 'Orejas';
+
+  @override
+  String get gtTail => 'Cola';
+
+  @override
+  String get gtMask => 'Máscara';
+
+  @override
+  String get gtBed => 'Cama';
+
+  @override
+  String get gtToy => 'Juguete';
+
+  @override
+  String get gtBowl => 'Cuenco';
+
+  @override
+  String get gtOther => 'Otro';
+
+  @override
+  String get scenesTitle => 'Escenas';
+
+  @override
+  String get newScene => 'Nueva escena';
+
+  @override
+  String get editScene => 'Editar escena';
+
+  @override
+  String get sceneTitleField => 'Título';
+
+  @override
+  String get sceneDateField => 'Fecha';
+
+  @override
+  String get sceneParticipants => 'Quién participa';
+
+  @override
+  String get scenePlanField => 'Plan';
+
+  @override
+  String get sceneAftercareField => 'Cuidados posteriores previstos';
+
+  @override
+  String get statusPlanned => 'Planificada';
+
+  @override
+  String get statusDone => 'Hecha';
+
+  @override
+  String get statusCancelled => 'Cancelada';
+
+  @override
+  String get sceneMarkDone => 'Marcar como hecha';
+
+  @override
+  String get sceneRatingField => 'Valoración (0 a 5)';
+
+  @override
+  String get sceneLogField => 'Cómo fue';
+
+  @override
+  String get sceneAftercareDone => 'Cuidados posteriores hechos';
+
+  @override
+  String get sceneEmpty => 'Aún no hay escenas.';
+
+  @override
+  String get sceneUpcoming => 'Próximas';
+
+  @override
+  String get scenePast => 'Pasadas';
+
+  @override
+  String get sceneCancel => 'Cancelar escena';
+
+  @override
+  String get sceneSafetyNote =>
+      'Antes de empezar, repasad el consentimiento y la palabra de seguridad.';
+
+  @override
+  String get calendarTitle => 'Calendario';
+
+  @override
+  String get calendarNoEvents => 'Nada para este día.';
+
+  @override
+  String get calendarScenes => 'Escenas';
+
+  @override
+  String get calendarTasks => 'Tareas puntuales';
 }

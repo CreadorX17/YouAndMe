@@ -83,3 +83,18 @@ List<String> consequenceTips(AppLocalizations l) => [
       l.tipCons01, l.tipCons02, l.tipCons03, l.tipCons04, l.tipCons05,
       l.tipCons06, l.tipCons07, l.tipCons08, l.tipCons09, l.tipCons10,
     ];
+
+const List<String> gearTypeIds = ['collar', 'leash', 'ears', 'tail', 'mask', 'bed', 'toy', 'bowl', 'other'];
+
+String gearTypeLabel(AppLocalizations l, String id) => switch (id) {
+      'collar' => l.gtCollar,
+      'leash' => l.gtLeash,
+      'ears' => l.gtEars,
+      'tail' => l.gtTail,
+      'mask' => l.gtMask,
+      'bed' => l.gtBed,
+      'toy' => l.gtToy,
+      'bowl' => l.gtBowl,
+      'other' || 'Otro' => l.gtOther,
+      _ => id,
+    };
