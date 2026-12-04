@@ -1,0 +1,1664 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('es'),
+  ];
+
+  /// No description provided for @appName.
+  ///
+  /// In es, this message translates to:
+  /// **'YouAndMe'**
+  String get appName;
+
+  /// No description provided for @cancel.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelar'**
+  String get cancel;
+
+  /// No description provided for @save.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar'**
+  String get save;
+
+  /// No description provided for @delete.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar'**
+  String get delete;
+
+  /// No description provided for @confirm.
+  ///
+  /// In es, this message translates to:
+  /// **'Confirmar'**
+  String get confirm;
+
+  /// No description provided for @continueLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Continuar'**
+  String get continueLabel;
+
+  /// No description provided for @back.
+  ///
+  /// In es, this message translates to:
+  /// **'Volver'**
+  String get back;
+
+  /// No description provided for @add.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir'**
+  String get add;
+
+  /// No description provided for @edit.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar'**
+  String get edit;
+
+  /// No description provided for @close.
+  ///
+  /// In es, this message translates to:
+  /// **'Cerrar'**
+  String get close;
+
+  /// No description provided for @yes.
+  ///
+  /// In es, this message translates to:
+  /// **'Sí'**
+  String get yes;
+
+  /// No description provided for @none.
+  ///
+  /// In es, this message translates to:
+  /// **'Ninguno'**
+  String get none;
+
+  /// No description provided for @missingField.
+  ///
+  /// In es, this message translates to:
+  /// **'Falta: {field}'**
+  String missingField(String field);
+
+  /// No description provided for @copied.
+  ///
+  /// In es, this message translates to:
+  /// **'Copiado al portapapeles'**
+  String get copied;
+
+  /// No description provided for @navHome.
+  ///
+  /// In es, this message translates to:
+  /// **'Inicio'**
+  String get navHome;
+
+  /// No description provided for @navTasks.
+  ///
+  /// In es, this message translates to:
+  /// **'Tareas'**
+  String get navTasks;
+
+  /// No description provided for @navTrain.
+  ///
+  /// In es, this message translates to:
+  /// **'Entrenar'**
+  String get navTrain;
+
+  /// No description provided for @navMore.
+  ///
+  /// In es, this message translates to:
+  /// **'Más'**
+  String get navMore;
+
+  /// No description provided for @pointsName.
+  ///
+  /// In es, this message translates to:
+  /// **'Good puppy points'**
+  String get pointsName;
+
+  /// No description provided for @pointsAbbr.
+  ///
+  /// In es, this message translates to:
+  /// **'GPP'**
+  String get pointsAbbr;
+
+  /// No description provided for @ptsPlus.
+  ///
+  /// In es, this message translates to:
+  /// **'+{n} {unit}'**
+  String ptsPlus(int n, String unit);
+
+  /// No description provided for @ptsMinus.
+  ///
+  /// In es, this message translates to:
+  /// **'−{n} {unit}'**
+  String ptsMinus(int n, String unit);
+
+  /// No description provided for @ptsAmount.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} {unit}'**
+  String ptsAmount(int n, String unit);
+
+  /// No description provided for @semPoints.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} {name}'**
+  String semPoints(String n, String name);
+
+  /// No description provided for @roleHandler.
+  ///
+  /// In es, this message translates to:
+  /// **'Handler'**
+  String get roleHandler;
+
+  /// No description provided for @rolePet.
+  ///
+  /// In es, this message translates to:
+  /// **'Pup'**
+  String get rolePet;
+
+  /// No description provided for @roleSwitch.
+  ///
+  /// In es, this message translates to:
+  /// **'Switch'**
+  String get roleSwitch;
+
+  /// No description provided for @roleOther.
+  ///
+  /// In es, this message translates to:
+  /// **'Otro'**
+  String get roleOther;
+
+  /// No description provided for @errPausedRed.
+  ///
+  /// In es, this message translates to:
+  /// **'La dinámica está en pausa roja. Primero, cuidaros.'**
+  String get errPausedRed;
+
+  /// No description provided for @errPausedYellow.
+  ///
+  /// In es, this message translates to:
+  /// **'La dinámica está en pausa amarilla. Hablad antes de continuar.'**
+  String get errPausedYellow;
+
+  /// No description provided for @errInsufficient.
+  ///
+  /// In es, this message translates to:
+  /// **'No alcanzan los puntos.'**
+  String get errInsufficient;
+
+  /// No description provided for @errNotAllowed.
+  ///
+  /// In es, this message translates to:
+  /// **'Esta acción corresponde a quien guía.'**
+  String get errNotAllowed;
+
+  /// No description provided for @trafficLight.
+  ///
+  /// In es, this message translates to:
+  /// **'Semáforo'**
+  String get trafficLight;
+
+  /// No description provided for @lightGreen.
+  ///
+  /// In es, this message translates to:
+  /// **'Verde · todo bien'**
+  String get lightGreen;
+
+  /// No description provided for @lightYellow.
+  ///
+  /// In es, this message translates to:
+  /// **'Amarillo · bajemos el ritmo'**
+  String get lightYellow;
+
+  /// No description provided for @lightRed.
+  ///
+  /// In es, this message translates to:
+  /// **'Rojo · paramos todo'**
+  String get lightRed;
+
+  /// No description provided for @lightYellowDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Se detienen correcciones y descuentos.'**
+  String get lightYellowDesc;
+
+  /// No description provided for @lightRedDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Se pausan tareas, canjes y entrenamiento. Primero, el cuidado.'**
+  String get lightRedDesc;
+
+  /// No description provided for @pauseBannerYellow.
+  ///
+  /// In es, this message translates to:
+  /// **'Pausa amarilla de {name}'**
+  String pauseBannerYellow(String name);
+
+  /// No description provided for @pauseBannerRed.
+  ///
+  /// In es, this message translates to:
+  /// **'Pausa roja de {name}'**
+  String pauseBannerRed(String name);
+
+  /// No description provided for @resume.
+  ///
+  /// In es, this message translates to:
+  /// **'Reanudar'**
+  String get resume;
+
+  /// No description provided for @resumeConfirmTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Reanudar?'**
+  String get resumeConfirmTitle;
+
+  /// No description provided for @resumeConfirmBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Reanudad solo si ambos estáis bien y lo habéis hablado.'**
+  String get resumeConfirmBody;
+
+  /// No description provided for @safetyNote.
+  ///
+  /// In es, this message translates to:
+  /// **'La palabra de seguridad en la app no sustituye la que acordáis para cuando no hay teléfono a mano.'**
+  String get safetyNote;
+
+  /// No description provided for @safewordRed.
+  ///
+  /// In es, this message translates to:
+  /// **'Palabra roja'**
+  String get safewordRed;
+
+  /// No description provided for @safewordYellow.
+  ///
+  /// In es, this message translates to:
+  /// **'Palabra amarilla'**
+  String get safewordYellow;
+
+  /// No description provided for @safewordRedDefault.
+  ///
+  /// In es, this message translates to:
+  /// **'Rojo'**
+  String get safewordRedDefault;
+
+  /// No description provided for @safewordYellowDefault.
+  ///
+  /// In es, this message translates to:
+  /// **'Amarillo'**
+  String get safewordYellowDefault;
+
+  /// No description provided for @setupTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Bienvenide a YouAndMe'**
+  String get setupTitle;
+
+  /// No description provided for @setupSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Un espacio privado para vuestra dinámica. Todo se guarda solo en este dispositivo.'**
+  String get setupSubtitle;
+
+  /// No description provided for @setupDynamicName.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre de vuestra dinámica'**
+  String get setupDynamicName;
+
+  /// No description provided for @setupDynamicDefault.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuestra dinámica'**
+  String get setupDynamicDefault;
+
+  /// No description provided for @setupYou.
+  ///
+  /// In es, this message translates to:
+  /// **'Tú'**
+  String get setupYou;
+
+  /// No description provided for @setupPartner.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu pareja'**
+  String get setupPartner;
+
+  /// No description provided for @setupName.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre'**
+  String get setupName;
+
+  /// No description provided for @setupRole.
+  ///
+  /// In es, this message translates to:
+  /// **'Rol'**
+  String get setupRole;
+
+  /// No description provided for @setupStart.
+  ///
+  /// In es, this message translates to:
+  /// **'Empezar'**
+  String get setupStart;
+
+  /// No description provided for @setupLanguage.
+  ///
+  /// In es, this message translates to:
+  /// **'Idioma'**
+  String get setupLanguage;
+
+  /// No description provided for @setupPrivacy.
+  ///
+  /// In es, this message translates to:
+  /// **'Puedes poner un PIN en Ajustes. Solo para mayores de 18 años.'**
+  String get setupPrivacy;
+
+  /// No description provided for @rewardFavTreat.
+  ///
+  /// In es, this message translates to:
+  /// **'Premio favorito'**
+  String get rewardFavTreat;
+
+  /// No description provided for @rewardCuddle.
+  ///
+  /// In es, this message translates to:
+  /// **'Mimos y rascado (10 min)'**
+  String get rewardCuddle;
+
+  /// No description provided for @rewardMovie.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir la película'**
+  String get rewardMovie;
+
+  /// No description provided for @rewardPlayTime.
+  ///
+  /// In es, this message translates to:
+  /// **'Hora extra de juego'**
+  String get rewardPlayTime;
+
+  /// No description provided for @rewardDinner.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir la cena'**
+  String get rewardDinner;
+
+  /// No description provided for @homeGreeting.
+  ///
+  /// In es, this message translates to:
+  /// **'Hola, {name}'**
+  String homeGreeting(String name);
+
+  /// No description provided for @homeDynamicFallback.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuestra dinámica'**
+  String get homeDynamicFallback;
+
+  /// No description provided for @homeRituals.
+  ///
+  /// In es, this message translates to:
+  /// **'Obligatorias de hoy'**
+  String get homeRituals;
+
+  /// No description provided for @homeStreak.
+  ///
+  /// In es, this message translates to:
+  /// **'Racha de {n} días'**
+  String homeStreak(int n);
+
+  /// No description provided for @homeLevel.
+  ///
+  /// In es, this message translates to:
+  /// **'Nivel {n}'**
+  String homeLevel(int n);
+
+  /// No description provided for @homeXp.
+  ///
+  /// In es, this message translates to:
+  /// **'{xp} / {total} XP para el siguiente nivel'**
+  String homeXp(int xp, int total);
+
+  /// No description provided for @homeForToday.
+  ///
+  /// In es, this message translates to:
+  /// **'Para hoy'**
+  String get homeForToday;
+
+  /// No description provided for @homeSeeAll.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver todo'**
+  String get homeSeeAll;
+
+  /// No description provided for @homeNothingToday.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay tareas para hoy.'**
+  String get homeNothingToday;
+
+  /// No description provided for @homePendingReviews.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} por revisar'**
+  String homePendingReviews(int n);
+
+  /// No description provided for @homeProposals.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} propuestas'**
+  String homeProposals(int n);
+
+  /// No description provided for @homeNoPets.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no hay nadie con rol de mascota.'**
+  String get homeNoPets;
+
+  /// No description provided for @homeBalanceOf.
+  ///
+  /// In es, this message translates to:
+  /// **'Saldo de {name}'**
+  String homeBalanceOf(String name);
+
+  /// No description provided for @tasksTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Tareas'**
+  String get tasksTitle;
+
+  /// No description provided for @tabToday.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy'**
+  String get tabToday;
+
+  /// No description provided for @tabAll.
+  ///
+  /// In es, this message translates to:
+  /// **'Todas'**
+  String get tabAll;
+
+  /// No description provided for @tabReview.
+  ///
+  /// In es, this message translates to:
+  /// **'Revisar'**
+  String get tabReview;
+
+  /// No description provided for @sectionMandatory.
+  ///
+  /// In es, this message translates to:
+  /// **'Obligatorias'**
+  String get sectionMandatory;
+
+  /// No description provided for @sectionExtra.
+  ///
+  /// In es, this message translates to:
+  /// **'Extras (opcionales)'**
+  String get sectionExtra;
+
+  /// No description provided for @tagMandatoryPenalty.
+  ///
+  /// In es, this message translates to:
+  /// **'Obligatoria · −{n} si no se cumple'**
+  String tagMandatoryPenalty(int n);
+
+  /// No description provided for @tagMandatory.
+  ///
+  /// In es, this message translates to:
+  /// **'Obligatoria'**
+  String get tagMandatory;
+
+  /// No description provided for @tagExtraBonus.
+  ///
+  /// In es, this message translates to:
+  /// **'Extra · bonus'**
+  String get tagExtraBonus;
+
+  /// No description provided for @tagProposed.
+  ///
+  /// In es, this message translates to:
+  /// **'Propuesta'**
+  String get tagProposed;
+
+  /// No description provided for @markDone.
+  ///
+  /// In es, this message translates to:
+  /// **'Marcar como hecha'**
+  String get markDone;
+
+  /// No description provided for @taskDoneToast.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Hecha!'**
+  String get taskDoneToast;
+
+  /// No description provided for @taskPendingApproval.
+  ///
+  /// In es, this message translates to:
+  /// **'Enviada: espera la revisión'**
+  String get taskPendingApproval;
+
+  /// No description provided for @taskMissed.
+  ///
+  /// In es, this message translates to:
+  /// **'No cumplida'**
+  String get taskMissed;
+
+  /// No description provided for @newTask.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva tarea'**
+  String get newTask;
+
+  /// No description provided for @proposeTask.
+  ///
+  /// In es, this message translates to:
+  /// **'Proponer tarea'**
+  String get proposeTask;
+
+  /// No description provided for @editTask.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar tarea'**
+  String get editTask;
+
+  /// No description provided for @taskTitleField.
+  ///
+  /// In es, this message translates to:
+  /// **'Título'**
+  String get taskTitleField;
+
+  /// No description provided for @taskDescriptionField.
+  ///
+  /// In es, this message translates to:
+  /// **'Descripción'**
+  String get taskDescriptionField;
+
+  /// No description provided for @taskCategory.
+  ///
+  /// In es, this message translates to:
+  /// **'Categoría'**
+  String get taskCategory;
+
+  /// No description provided for @taskAssignee.
+  ///
+  /// In es, this message translates to:
+  /// **'Asignada a'**
+  String get taskAssignee;
+
+  /// No description provided for @taskKind.
+  ///
+  /// In es, this message translates to:
+  /// **'Tipo de tarea'**
+  String get taskKind;
+
+  /// No description provided for @kindMandatory.
+  ///
+  /// In es, this message translates to:
+  /// **'Obligatoria'**
+  String get kindMandatory;
+
+  /// No description provided for @kindExtra.
+  ///
+  /// In es, this message translates to:
+  /// **'Extra (opcional)'**
+  String get kindExtra;
+
+  /// No description provided for @taskRepeat.
+  ///
+  /// In es, this message translates to:
+  /// **'Repetición'**
+  String get taskRepeat;
+
+  /// No description provided for @repOnce.
+  ///
+  /// In es, this message translates to:
+  /// **'Una vez'**
+  String get repOnce;
+
+  /// No description provided for @repDaily.
+  ///
+  /// In es, this message translates to:
+  /// **'Cada día'**
+  String get repDaily;
+
+  /// No description provided for @repWeekly.
+  ///
+  /// In es, this message translates to:
+  /// **'Semanal'**
+  String get repWeekly;
+
+  /// No description provided for @taskWeekdays.
+  ///
+  /// In es, this message translates to:
+  /// **'Días'**
+  String get taskWeekdays;
+
+  /// No description provided for @taskPointsField.
+  ///
+  /// In es, this message translates to:
+  /// **'Puntos al cumplirla (bonus si es extra)'**
+  String get taskPointsField;
+
+  /// No description provided for @taskPenaltyField.
+  ///
+  /// In es, this message translates to:
+  /// **'Si no se cumple (solo obligatorias)'**
+  String get taskPenaltyField;
+
+  /// No description provided for @taskRequiresApproval.
+  ///
+  /// In es, this message translates to:
+  /// **'Requiere aprobación'**
+  String get taskRequiresApproval;
+
+  /// No description provided for @taskRequiresApprovalHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Quien guía revisa antes de dar los puntos'**
+  String get taskRequiresApprovalHint;
+
+  /// No description provided for @taskPenaltyNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Se avisa antes de aceptar la tarea. No se aplica con el semáforo en amarillo o rojo.'**
+  String get taskPenaltyNote;
+
+  /// No description provided for @taskProposeNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu propuesta llega a quien guía, que fija los puntos y el descuento.'**
+  String get taskProposeNote;
+
+  /// No description provided for @taskSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Tarea guardada'**
+  String get taskSaved;
+
+  /// No description provided for @taskProposedToast.
+  ///
+  /// In es, this message translates to:
+  /// **'Propuesta enviada'**
+  String get taskProposedToast;
+
+  /// No description provided for @accept.
+  ///
+  /// In es, this message translates to:
+  /// **'Aceptar'**
+  String get accept;
+
+  /// No description provided for @reject.
+  ///
+  /// In es, this message translates to:
+  /// **'Rechazar'**
+  String get reject;
+
+  /// No description provided for @approve.
+  ///
+  /// In es, this message translates to:
+  /// **'Aprobar'**
+  String get approve;
+
+  /// No description provided for @requestRedo.
+  ///
+  /// In es, this message translates to:
+  /// **'Pedir repetir'**
+  String get requestRedo;
+
+  /// No description provided for @forgive.
+  ///
+  /// In es, this message translates to:
+  /// **'Perdonar'**
+  String get forgive;
+
+  /// No description provided for @proposalFrom.
+  ///
+  /// In es, this message translates to:
+  /// **'Propuesta de {name}'**
+  String proposalFrom(String name);
+
+  /// No description provided for @reviewFrom.
+  ///
+  /// In es, this message translates to:
+  /// **'{name} envió esta tarea'**
+  String reviewFrom(String name);
+
+  /// No description provided for @tabProposals.
+  ///
+  /// In es, this message translates to:
+  /// **'Propuestas'**
+  String get tabProposals;
+
+  /// No description provided for @tasksEmptyHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no hay tareas. Quien guía puede crear la primera.'**
+  String get tasksEmptyHint;
+
+  /// No description provided for @tasksEmptyPet.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no hay tareas. Puedes proponer una.'**
+  String get tasksEmptyPet;
+
+  /// No description provided for @recentMissed.
+  ///
+  /// In es, this message translates to:
+  /// **'Descuentos recientes'**
+  String get recentMissed;
+
+  /// No description provided for @catRoutine.
+  ///
+  /// In es, this message translates to:
+  /// **'Rutina'**
+  String get catRoutine;
+
+  /// No description provided for @catTraining.
+  ///
+  /// In es, this message translates to:
+  /// **'Entrenamiento'**
+  String get catTraining;
+
+  /// No description provided for @catObedience.
+  ///
+  /// In es, this message translates to:
+  /// **'Obediencia'**
+  String get catObedience;
+
+  /// No description provided for @catCare.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuidado'**
+  String get catCare;
+
+  /// No description provided for @catPlay.
+  ///
+  /// In es, this message translates to:
+  /// **'Juego'**
+  String get catPlay;
+
+  /// No description provided for @catSocial.
+  ///
+  /// In es, this message translates to:
+  /// **'Socialización'**
+  String get catSocial;
+
+  /// No description provided for @catWellbeing.
+  ///
+  /// In es, this message translates to:
+  /// **'Bienestar'**
+  String get catWellbeing;
+
+  /// No description provided for @catCommunication.
+  ///
+  /// In es, this message translates to:
+  /// **'Comunicación'**
+  String get catCommunication;
+
+  /// No description provided for @catOther.
+  ///
+  /// In es, this message translates to:
+  /// **'Otros'**
+  String get catOther;
+
+  /// No description provided for @wd1.
+  ///
+  /// In es, this message translates to:
+  /// **'L'**
+  String get wd1;
+
+  /// No description provided for @wd2.
+  ///
+  /// In es, this message translates to:
+  /// **'M'**
+  String get wd2;
+
+  /// No description provided for @wd3.
+  ///
+  /// In es, this message translates to:
+  /// **'X'**
+  String get wd3;
+
+  /// No description provided for @wd4.
+  ///
+  /// In es, this message translates to:
+  /// **'J'**
+  String get wd4;
+
+  /// No description provided for @wd5.
+  ///
+  /// In es, this message translates to:
+  /// **'V'**
+  String get wd5;
+
+  /// No description provided for @wd6.
+  ///
+  /// In es, this message translates to:
+  /// **'S'**
+  String get wd6;
+
+  /// No description provided for @wd7.
+  ///
+  /// In es, this message translates to:
+  /// **'D'**
+  String get wd7;
+
+  /// No description provided for @trainTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Entrenamiento'**
+  String get trainTitle;
+
+  /// No description provided for @newCommand.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo comando'**
+  String get newCommand;
+
+  /// No description provided for @cmdName.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre'**
+  String get cmdName;
+
+  /// No description provided for @cmdCue.
+  ///
+  /// In es, this message translates to:
+  /// **'Señal o palabra'**
+  String get cmdCue;
+
+  /// No description provided for @cmdPoints.
+  ///
+  /// In es, this message translates to:
+  /// **'Puntos por cada logro'**
+  String get cmdPoints;
+
+  /// No description provided for @cmdCategory.
+  ///
+  /// In es, this message translates to:
+  /// **'Categoría'**
+  String get cmdCategory;
+
+  /// No description provided for @resultFail.
+  ///
+  /// In es, this message translates to:
+  /// **'Falló'**
+  String get resultFail;
+
+  /// No description provided for @resultPartial.
+  ///
+  /// In es, this message translates to:
+  /// **'A medias'**
+  String get resultPartial;
+
+  /// No description provided for @resultSuccess.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Logrado!'**
+  String get resultSuccess;
+
+  /// No description provided for @mastery0.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo'**
+  String get mastery0;
+
+  /// No description provided for @mastery1.
+  ///
+  /// In es, this message translates to:
+  /// **'Aprendiz'**
+  String get mastery1;
+
+  /// No description provided for @mastery2.
+  ///
+  /// In es, this message translates to:
+  /// **'En progreso'**
+  String get mastery2;
+
+  /// No description provided for @mastery3.
+  ///
+  /// In es, this message translates to:
+  /// **'Competente'**
+  String get mastery3;
+
+  /// No description provided for @mastery4.
+  ///
+  /// In es, this message translates to:
+  /// **'Experto'**
+  String get mastery4;
+
+  /// No description provided for @trainLogged.
+  ///
+  /// In es, this message translates to:
+  /// **'Intento registrado'**
+  String get trainLogged;
+
+  /// No description provided for @trainEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no hay comandos. Quien guía puede añadir el primero.'**
+  String get trainEmpty;
+
+  /// No description provided for @trainNoPets.
+  ///
+  /// In es, this message translates to:
+  /// **'Primero añade a alguien con rol de mascota.'**
+  String get trainNoPets;
+
+  /// No description provided for @cmdCatBasic.
+  ///
+  /// In es, this message translates to:
+  /// **'Básico'**
+  String get cmdCatBasic;
+
+  /// No description provided for @cmdCatObedience.
+  ///
+  /// In es, this message translates to:
+  /// **'Obediencia'**
+  String get cmdCatObedience;
+
+  /// No description provided for @cmdCatTricks.
+  ///
+  /// In es, this message translates to:
+  /// **'Trucos'**
+  String get cmdCatTricks;
+
+  /// No description provided for @cmdCatProtocol.
+  ///
+  /// In es, this message translates to:
+  /// **'Protocolo'**
+  String get cmdCatProtocol;
+
+  /// No description provided for @cmdCatPlay.
+  ///
+  /// In es, this message translates to:
+  /// **'Juego'**
+  String get cmdCatPlay;
+
+  /// No description provided for @cmdCatHome.
+  ///
+  /// In es, this message translates to:
+  /// **'Casa'**
+  String get cmdCatHome;
+
+  /// No description provided for @lastAttempts.
+  ///
+  /// In es, this message translates to:
+  /// **'Últimos intentos: {n}'**
+  String lastAttempts(int n);
+
+  /// No description provided for @rewardsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Premios'**
+  String get rewardsTitle;
+
+  /// No description provided for @tabRewards.
+  ///
+  /// In es, this message translates to:
+  /// **'Premios'**
+  String get tabRewards;
+
+  /// No description provided for @tabLedger.
+  ///
+  /// In es, this message translates to:
+  /// **'Libro'**
+  String get tabLedger;
+
+  /// No description provided for @redeem.
+  ///
+  /// In es, this message translates to:
+  /// **'Canjear'**
+  String get redeem;
+
+  /// No description provided for @redeemedToast.
+  ///
+  /// In es, this message translates to:
+  /// **'Canjeado: {title}'**
+  String redeemedToast(String title);
+
+  /// No description provided for @missingPoints.
+  ///
+  /// In es, this message translates to:
+  /// **'Faltan {n}'**
+  String missingPoints(int n);
+
+  /// No description provided for @newReward.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo premio'**
+  String get newReward;
+
+  /// No description provided for @rewardTitleField.
+  ///
+  /// In es, this message translates to:
+  /// **'Premio'**
+  String get rewardTitleField;
+
+  /// No description provided for @rewardCostField.
+  ///
+  /// In es, this message translates to:
+  /// **'Coste'**
+  String get rewardCostField;
+
+  /// No description provided for @ledgerEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Todavía no hay movimientos.'**
+  String get ledgerEmpty;
+
+  /// No description provided for @rewardsEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay premios. Quien guía puede crearlos.'**
+  String get rewardsEmpty;
+
+  /// No description provided for @kindTask.
+  ///
+  /// In es, this message translates to:
+  /// **'Tarea'**
+  String get kindTask;
+
+  /// No description provided for @kindExtraLedger.
+  ///
+  /// In es, this message translates to:
+  /// **'Extra'**
+  String get kindExtraLedger;
+
+  /// No description provided for @kindTraining.
+  ///
+  /// In es, this message translates to:
+  /// **'Entrenamiento'**
+  String get kindTraining;
+
+  /// No description provided for @kindPenalty.
+  ///
+  /// In es, this message translates to:
+  /// **'Descuento'**
+  String get kindPenalty;
+
+  /// No description provided for @kindRedeem.
+  ///
+  /// In es, this message translates to:
+  /// **'Canje'**
+  String get kindRedeem;
+
+  /// No description provided for @kindManual.
+  ///
+  /// In es, this message translates to:
+  /// **'Ajuste'**
+  String get kindManual;
+
+  /// No description provided for @summaryTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Resumen'**
+  String get summaryTitle;
+
+  /// No description provided for @periodWeek.
+  ///
+  /// In es, this message translates to:
+  /// **'Semana'**
+  String get periodWeek;
+
+  /// No description provided for @periodMonth.
+  ///
+  /// In es, this message translates to:
+  /// **'Mes'**
+  String get periodMonth;
+
+  /// No description provided for @periodAll.
+  ///
+  /// In es, this message translates to:
+  /// **'Todo'**
+  String get periodAll;
+
+  /// No description provided for @kpiBalance.
+  ///
+  /// In es, this message translates to:
+  /// **'Saldo'**
+  String get kpiBalance;
+
+  /// No description provided for @kpiEarned.
+  ///
+  /// In es, this message translates to:
+  /// **'Ganados'**
+  String get kpiEarned;
+
+  /// No description provided for @kpiPenalized.
+  ///
+  /// In es, this message translates to:
+  /// **'Descontados'**
+  String get kpiPenalized;
+
+  /// No description provided for @kpiExtras.
+  ///
+  /// In es, this message translates to:
+  /// **'Extras'**
+  String get kpiExtras;
+
+  /// No description provided for @kpiExtrasValue.
+  ///
+  /// In es, this message translates to:
+  /// **'{done} de {offered}'**
+  String kpiExtrasValue(int done, int offered);
+
+  /// No description provided for @chartBalance.
+  ///
+  /// In es, this message translates to:
+  /// **'Saldo en el tiempo'**
+  String get chartBalance;
+
+  /// No description provided for @chartCompliance.
+  ///
+  /// In es, this message translates to:
+  /// **'Cumplimiento de obligatorias'**
+  String get chartCompliance;
+
+  /// No description provided for @chartCategories.
+  ///
+  /// In es, this message translates to:
+  /// **'Dónde se ganan los puntos'**
+  String get chartCategories;
+
+  /// No description provided for @chartObligExtras.
+  ///
+  /// In es, this message translates to:
+  /// **'Obligatorias y extras'**
+  String get chartObligExtras;
+
+  /// No description provided for @chartTopCommands.
+  ///
+  /// In es, this message translates to:
+  /// **'Comandos'**
+  String get chartTopCommands;
+
+  /// No description provided for @semBalanceChart.
+  ///
+  /// In es, this message translates to:
+  /// **'Gráfico de líneas: saldo de {name}, de {from} a {to} puntos'**
+  String semBalanceChart(String name, int from, int to);
+
+  /// No description provided for @semBarsChart.
+  ///
+  /// In es, this message translates to:
+  /// **'Barras: porcentaje de obligatorias cumplidas por día'**
+  String get semBarsChart;
+
+  /// No description provided for @semDonutChart.
+  ///
+  /// In es, this message translates to:
+  /// **'Anillo: reparto de puntos por categoría'**
+  String get semDonutChart;
+
+  /// No description provided for @summaryNoData.
+  ///
+  /// In es, this message translates to:
+  /// **'Todavía no hay datos suficientes.'**
+  String get summaryNoData;
+
+  /// No description provided for @doneOfTotal.
+  ///
+  /// In es, this message translates to:
+  /// **'{done} de {total}'**
+  String doneOfTotal(int done, int total);
+
+  /// No description provided for @summaryWho.
+  ///
+  /// In es, this message translates to:
+  /// **'Resumen de {name}'**
+  String summaryWho(String name);
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Ajustes y seguridad'**
+  String get settingsTitle;
+
+  /// No description provided for @language.
+  ///
+  /// In es, this message translates to:
+  /// **'Idioma'**
+  String get language;
+
+  /// No description provided for @langSystem.
+  ///
+  /// In es, this message translates to:
+  /// **'Del dispositivo'**
+  String get langSystem;
+
+  /// No description provided for @langEs.
+  ///
+  /// In es, this message translates to:
+  /// **'Español'**
+  String get langEs;
+
+  /// No description provided for @langEn.
+  ///
+  /// In es, this message translates to:
+  /// **'English'**
+  String get langEn;
+
+  /// No description provided for @appearance.
+  ///
+  /// In es, this message translates to:
+  /// **'Apariencia'**
+  String get appearance;
+
+  /// No description provided for @paletteTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Paleta (cambia botones, estrellas y gráficas)'**
+  String get paletteTitle;
+
+  /// No description provided for @palette_lavender.
+  ///
+  /// In es, this message translates to:
+  /// **'Lavanda'**
+  String get palette_lavender;
+
+  /// No description provided for @palette_rose.
+  ///
+  /// In es, this message translates to:
+  /// **'Rosa'**
+  String get palette_rose;
+
+  /// No description provided for @palette_mint.
+  ///
+  /// In es, this message translates to:
+  /// **'Menta'**
+  String get palette_mint;
+
+  /// No description provided for @palette_peach.
+  ///
+  /// In es, this message translates to:
+  /// **'Durazno'**
+  String get palette_peach;
+
+  /// No description provided for @palette_sky.
+  ///
+  /// In es, this message translates to:
+  /// **'Cielo'**
+  String get palette_sky;
+
+  /// No description provided for @palette_butter.
+  ///
+  /// In es, this message translates to:
+  /// **'Mantequilla'**
+  String get palette_butter;
+
+  /// No description provided for @themeMode.
+  ///
+  /// In es, this message translates to:
+  /// **'Tema'**
+  String get themeMode;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In es, this message translates to:
+  /// **'Sistema'**
+  String get themeSystem;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In es, this message translates to:
+  /// **'Claro'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In es, this message translates to:
+  /// **'Oscuro'**
+  String get themeDark;
+
+  /// No description provided for @security.
+  ///
+  /// In es, this message translates to:
+  /// **'Privacidad'**
+  String get security;
+
+  /// No description provided for @pinTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Bloqueo con PIN'**
+  String get pinTitle;
+
+  /// No description provided for @pinOn.
+  ///
+  /// In es, this message translates to:
+  /// **'Activado'**
+  String get pinOn;
+
+  /// No description provided for @pinOff.
+  ///
+  /// In es, this message translates to:
+  /// **'Desactivado'**
+  String get pinOff;
+
+  /// No description provided for @pinSetTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige un PIN de 4 a 6 números'**
+  String get pinSetTitle;
+
+  /// No description provided for @pinEnter.
+  ///
+  /// In es, this message translates to:
+  /// **'Introduce tu PIN'**
+  String get pinEnter;
+
+  /// No description provided for @pinWrong.
+  ///
+  /// In es, this message translates to:
+  /// **'PIN incorrecto'**
+  String get pinWrong;
+
+  /// No description provided for @pinRemove.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar PIN'**
+  String get pinRemove;
+
+  /// No description provided for @unlock.
+  ///
+  /// In es, this message translates to:
+  /// **'Desbloquear'**
+  String get unlock;
+
+  /// No description provided for @vocabulary.
+  ///
+  /// In es, this message translates to:
+  /// **'Vocabulario propio'**
+  String get vocabulary;
+
+  /// No description provided for @vocabularyHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambia los nombres por los que uséis.'**
+  String get vocabularyHint;
+
+  /// No description provided for @dynamicNameLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre de la dinámica'**
+  String get dynamicNameLabel;
+
+  /// No description provided for @handlerLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre del rol que guía'**
+  String get handlerLabel;
+
+  /// No description provided for @petLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre del rol de mascota'**
+  String get petLabel;
+
+  /// No description provided for @pointsLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre de la moneda'**
+  String get pointsLabel;
+
+  /// No description provided for @data.
+  ///
+  /// In es, this message translates to:
+  /// **'Datos'**
+  String get data;
+
+  /// No description provided for @exportData.
+  ///
+  /// In es, this message translates to:
+  /// **'Copiar copia de seguridad'**
+  String get exportData;
+
+  /// No description provided for @exportHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Se copia sin tu PIN. Guárdala en un lugar privado.'**
+  String get exportHint;
+
+  /// No description provided for @activeProfile.
+  ///
+  /// In es, this message translates to:
+  /// **'Perfil activo'**
+  String get activeProfile;
+
+  /// No description provided for @moreTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Más'**
+  String get moreTitle;
+
+  /// No description provided for @moreSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Todo lo de vuestra dinámica'**
+  String get moreSubtitle;
+
+  /// No description provided for @modSummary.
+  ///
+  /// In es, this message translates to:
+  /// **'Resumen y gráficas'**
+  String get modSummary;
+
+  /// No description provided for @modRewards.
+  ///
+  /// In es, this message translates to:
+  /// **'Premios'**
+  String get modRewards;
+
+  /// No description provided for @modSettings.
+  ///
+  /// In es, this message translates to:
+  /// **'Ajustes y seguridad'**
+  String get modSettings;
+
+  /// No description provided for @modRules.
+  ///
+  /// In es, this message translates to:
+  /// **'Protocolos y contrato'**
+  String get modRules;
+
+  /// No description provided for @modConsent.
+  ///
+  /// In es, this message translates to:
+  /// **'Consentimiento'**
+  String get modConsent;
+
+  /// No description provided for @modScenes.
+  ///
+  /// In es, this message translates to:
+  /// **'Escenas'**
+  String get modScenes;
+
+  /// No description provided for @modDiary.
+  ///
+  /// In es, this message translates to:
+  /// **'Diario'**
+  String get modDiary;
+
+  /// No description provided for @modCheckin.
+  ///
+  /// In es, this message translates to:
+  /// **'Check-in'**
+  String get modCheckin;
+
+  /// No description provided for @modGear.
+  ///
+  /// In es, this message translates to:
+  /// **'Accesorios'**
+  String get modGear;
+
+  /// No description provided for @modCalendar.
+  ///
+  /// In es, this message translates to:
+  /// **'Calendario'**
+  String get modCalendar;
+
+  /// No description provided for @modChat.
+  ///
+  /// In es, this message translates to:
+  /// **'Chat y distancia'**
+  String get modChat;
+
+  /// No description provided for @modDynamic.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuestra dinámica'**
+  String get modDynamic;
+
+  /// No description provided for @modProfile.
+  ///
+  /// In es, this message translates to:
+  /// **'Perfil de la mascota'**
+  String get modProfile;
+
+  /// No description provided for @comingSoon.
+  ///
+  /// In es, this message translates to:
+  /// **'Próximamente'**
+  String get comingSoon;
+
+  /// No description provided for @comingSoonBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Esta sección llegará en una próxima fase.'**
+  String get comingSoonBody;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['en', 'es'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en':
+      return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

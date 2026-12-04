@@ -1,0 +1,836 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Spanish Castilian (`es`).
+class AppLocalizationsEs extends AppLocalizations {
+  AppLocalizationsEs([String locale = 'es']) : super(locale);
+
+  @override
+  String get appName => 'YouAndMe';
+
+  @override
+  String get cancel => 'Cancelar';
+
+  @override
+  String get save => 'Guardar';
+
+  @override
+  String get delete => 'Eliminar';
+
+  @override
+  String get confirm => 'Confirmar';
+
+  @override
+  String get continueLabel => 'Continuar';
+
+  @override
+  String get back => 'Volver';
+
+  @override
+  String get add => 'Añadir';
+
+  @override
+  String get edit => 'Editar';
+
+  @override
+  String get close => 'Cerrar';
+
+  @override
+  String get yes => 'Sí';
+
+  @override
+  String get none => 'Ninguno';
+
+  @override
+  String missingField(String field) {
+    return 'Falta: $field';
+  }
+
+  @override
+  String get copied => 'Copiado al portapapeles';
+
+  @override
+  String get navHome => 'Inicio';
+
+  @override
+  String get navTasks => 'Tareas';
+
+  @override
+  String get navTrain => 'Entrenar';
+
+  @override
+  String get navMore => 'Más';
+
+  @override
+  String get pointsName => 'Good puppy points';
+
+  @override
+  String get pointsAbbr => 'GPP';
+
+  @override
+  String ptsPlus(int n, String unit) {
+    return '+$n $unit';
+  }
+
+  @override
+  String ptsMinus(int n, String unit) {
+    return '−$n $unit';
+  }
+
+  @override
+  String ptsAmount(int n, String unit) {
+    return '$n $unit';
+  }
+
+  @override
+  String semPoints(String n, String name) {
+    return '$n $name';
+  }
+
+  @override
+  String get roleHandler => 'Handler';
+
+  @override
+  String get rolePet => 'Pup';
+
+  @override
+  String get roleSwitch => 'Switch';
+
+  @override
+  String get roleOther => 'Otro';
+
+  @override
+  String get errPausedRed =>
+      'La dinámica está en pausa roja. Primero, cuidaros.';
+
+  @override
+  String get errPausedYellow =>
+      'La dinámica está en pausa amarilla. Hablad antes de continuar.';
+
+  @override
+  String get errInsufficient => 'No alcanzan los puntos.';
+
+  @override
+  String get errNotAllowed => 'Esta acción corresponde a quien guía.';
+
+  @override
+  String get trafficLight => 'Semáforo';
+
+  @override
+  String get lightGreen => 'Verde · todo bien';
+
+  @override
+  String get lightYellow => 'Amarillo · bajemos el ritmo';
+
+  @override
+  String get lightRed => 'Rojo · paramos todo';
+
+  @override
+  String get lightYellowDesc => 'Se detienen correcciones y descuentos.';
+
+  @override
+  String get lightRedDesc =>
+      'Se pausan tareas, canjes y entrenamiento. Primero, el cuidado.';
+
+  @override
+  String pauseBannerYellow(String name) {
+    return 'Pausa amarilla de $name';
+  }
+
+  @override
+  String pauseBannerRed(String name) {
+    return 'Pausa roja de $name';
+  }
+
+  @override
+  String get resume => 'Reanudar';
+
+  @override
+  String get resumeConfirmTitle => '¿Reanudar?';
+
+  @override
+  String get resumeConfirmBody =>
+      'Reanudad solo si ambos estáis bien y lo habéis hablado.';
+
+  @override
+  String get safetyNote =>
+      'La palabra de seguridad en la app no sustituye la que acordáis para cuando no hay teléfono a mano.';
+
+  @override
+  String get safewordRed => 'Palabra roja';
+
+  @override
+  String get safewordYellow => 'Palabra amarilla';
+
+  @override
+  String get safewordRedDefault => 'Rojo';
+
+  @override
+  String get safewordYellowDefault => 'Amarillo';
+
+  @override
+  String get setupTitle => 'Bienvenide a YouAndMe';
+
+  @override
+  String get setupSubtitle =>
+      'Un espacio privado para vuestra dinámica. Todo se guarda solo en este dispositivo.';
+
+  @override
+  String get setupDynamicName => 'Nombre de vuestra dinámica';
+
+  @override
+  String get setupDynamicDefault => 'Nuestra dinámica';
+
+  @override
+  String get setupYou => 'Tú';
+
+  @override
+  String get setupPartner => 'Tu pareja';
+
+  @override
+  String get setupName => 'Nombre';
+
+  @override
+  String get setupRole => 'Rol';
+
+  @override
+  String get setupStart => 'Empezar';
+
+  @override
+  String get setupLanguage => 'Idioma';
+
+  @override
+  String get setupPrivacy =>
+      'Puedes poner un PIN en Ajustes. Solo para mayores de 18 años.';
+
+  @override
+  String get rewardFavTreat => 'Premio favorito';
+
+  @override
+  String get rewardCuddle => 'Mimos y rascado (10 min)';
+
+  @override
+  String get rewardMovie => 'Elegir la película';
+
+  @override
+  String get rewardPlayTime => 'Hora extra de juego';
+
+  @override
+  String get rewardDinner => 'Elegir la cena';
+
+  @override
+  String homeGreeting(String name) {
+    return 'Hola, $name';
+  }
+
+  @override
+  String get homeDynamicFallback => 'Nuestra dinámica';
+
+  @override
+  String get homeRituals => 'Obligatorias de hoy';
+
+  @override
+  String homeStreak(int n) {
+    return 'Racha de $n días';
+  }
+
+  @override
+  String homeLevel(int n) {
+    return 'Nivel $n';
+  }
+
+  @override
+  String homeXp(int xp, int total) {
+    return '$xp / $total XP para el siguiente nivel';
+  }
+
+  @override
+  String get homeForToday => 'Para hoy';
+
+  @override
+  String get homeSeeAll => 'Ver todo';
+
+  @override
+  String get homeNothingToday => 'No hay tareas para hoy.';
+
+  @override
+  String homePendingReviews(int n) {
+    return '$n por revisar';
+  }
+
+  @override
+  String homeProposals(int n) {
+    return '$n propuestas';
+  }
+
+  @override
+  String get homeNoPets => 'Aún no hay nadie con rol de mascota.';
+
+  @override
+  String homeBalanceOf(String name) {
+    return 'Saldo de $name';
+  }
+
+  @override
+  String get tasksTitle => 'Tareas';
+
+  @override
+  String get tabToday => 'Hoy';
+
+  @override
+  String get tabAll => 'Todas';
+
+  @override
+  String get tabReview => 'Revisar';
+
+  @override
+  String get sectionMandatory => 'Obligatorias';
+
+  @override
+  String get sectionExtra => 'Extras (opcionales)';
+
+  @override
+  String tagMandatoryPenalty(int n) {
+    return 'Obligatoria · −$n si no se cumple';
+  }
+
+  @override
+  String get tagMandatory => 'Obligatoria';
+
+  @override
+  String get tagExtraBonus => 'Extra · bonus';
+
+  @override
+  String get tagProposed => 'Propuesta';
+
+  @override
+  String get markDone => 'Marcar como hecha';
+
+  @override
+  String get taskDoneToast => '¡Hecha!';
+
+  @override
+  String get taskPendingApproval => 'Enviada: espera la revisión';
+
+  @override
+  String get taskMissed => 'No cumplida';
+
+  @override
+  String get newTask => 'Nueva tarea';
+
+  @override
+  String get proposeTask => 'Proponer tarea';
+
+  @override
+  String get editTask => 'Editar tarea';
+
+  @override
+  String get taskTitleField => 'Título';
+
+  @override
+  String get taskDescriptionField => 'Descripción';
+
+  @override
+  String get taskCategory => 'Categoría';
+
+  @override
+  String get taskAssignee => 'Asignada a';
+
+  @override
+  String get taskKind => 'Tipo de tarea';
+
+  @override
+  String get kindMandatory => 'Obligatoria';
+
+  @override
+  String get kindExtra => 'Extra (opcional)';
+
+  @override
+  String get taskRepeat => 'Repetición';
+
+  @override
+  String get repOnce => 'Una vez';
+
+  @override
+  String get repDaily => 'Cada día';
+
+  @override
+  String get repWeekly => 'Semanal';
+
+  @override
+  String get taskWeekdays => 'Días';
+
+  @override
+  String get taskPointsField => 'Puntos al cumplirla (bonus si es extra)';
+
+  @override
+  String get taskPenaltyField => 'Si no se cumple (solo obligatorias)';
+
+  @override
+  String get taskRequiresApproval => 'Requiere aprobación';
+
+  @override
+  String get taskRequiresApprovalHint =>
+      'Quien guía revisa antes de dar los puntos';
+
+  @override
+  String get taskPenaltyNote =>
+      'Se avisa antes de aceptar la tarea. No se aplica con el semáforo en amarillo o rojo.';
+
+  @override
+  String get taskProposeNote =>
+      'Tu propuesta llega a quien guía, que fija los puntos y el descuento.';
+
+  @override
+  String get taskSaved => 'Tarea guardada';
+
+  @override
+  String get taskProposedToast => 'Propuesta enviada';
+
+  @override
+  String get accept => 'Aceptar';
+
+  @override
+  String get reject => 'Rechazar';
+
+  @override
+  String get approve => 'Aprobar';
+
+  @override
+  String get requestRedo => 'Pedir repetir';
+
+  @override
+  String get forgive => 'Perdonar';
+
+  @override
+  String proposalFrom(String name) {
+    return 'Propuesta de $name';
+  }
+
+  @override
+  String reviewFrom(String name) {
+    return '$name envió esta tarea';
+  }
+
+  @override
+  String get tabProposals => 'Propuestas';
+
+  @override
+  String get tasksEmptyHint =>
+      'Aún no hay tareas. Quien guía puede crear la primera.';
+
+  @override
+  String get tasksEmptyPet => 'Aún no hay tareas. Puedes proponer una.';
+
+  @override
+  String get recentMissed => 'Descuentos recientes';
+
+  @override
+  String get catRoutine => 'Rutina';
+
+  @override
+  String get catTraining => 'Entrenamiento';
+
+  @override
+  String get catObedience => 'Obediencia';
+
+  @override
+  String get catCare => 'Cuidado';
+
+  @override
+  String get catPlay => 'Juego';
+
+  @override
+  String get catSocial => 'Socialización';
+
+  @override
+  String get catWellbeing => 'Bienestar';
+
+  @override
+  String get catCommunication => 'Comunicación';
+
+  @override
+  String get catOther => 'Otros';
+
+  @override
+  String get wd1 => 'L';
+
+  @override
+  String get wd2 => 'M';
+
+  @override
+  String get wd3 => 'X';
+
+  @override
+  String get wd4 => 'J';
+
+  @override
+  String get wd5 => 'V';
+
+  @override
+  String get wd6 => 'S';
+
+  @override
+  String get wd7 => 'D';
+
+  @override
+  String get trainTitle => 'Entrenamiento';
+
+  @override
+  String get newCommand => 'Nuevo comando';
+
+  @override
+  String get cmdName => 'Nombre';
+
+  @override
+  String get cmdCue => 'Señal o palabra';
+
+  @override
+  String get cmdPoints => 'Puntos por cada logro';
+
+  @override
+  String get cmdCategory => 'Categoría';
+
+  @override
+  String get resultFail => 'Falló';
+
+  @override
+  String get resultPartial => 'A medias';
+
+  @override
+  String get resultSuccess => '¡Logrado!';
+
+  @override
+  String get mastery0 => 'Nuevo';
+
+  @override
+  String get mastery1 => 'Aprendiz';
+
+  @override
+  String get mastery2 => 'En progreso';
+
+  @override
+  String get mastery3 => 'Competente';
+
+  @override
+  String get mastery4 => 'Experto';
+
+  @override
+  String get trainLogged => 'Intento registrado';
+
+  @override
+  String get trainEmpty =>
+      'Aún no hay comandos. Quien guía puede añadir el primero.';
+
+  @override
+  String get trainNoPets => 'Primero añade a alguien con rol de mascota.';
+
+  @override
+  String get cmdCatBasic => 'Básico';
+
+  @override
+  String get cmdCatObedience => 'Obediencia';
+
+  @override
+  String get cmdCatTricks => 'Trucos';
+
+  @override
+  String get cmdCatProtocol => 'Protocolo';
+
+  @override
+  String get cmdCatPlay => 'Juego';
+
+  @override
+  String get cmdCatHome => 'Casa';
+
+  @override
+  String lastAttempts(int n) {
+    return 'Últimos intentos: $n';
+  }
+
+  @override
+  String get rewardsTitle => 'Premios';
+
+  @override
+  String get tabRewards => 'Premios';
+
+  @override
+  String get tabLedger => 'Libro';
+
+  @override
+  String get redeem => 'Canjear';
+
+  @override
+  String redeemedToast(String title) {
+    return 'Canjeado: $title';
+  }
+
+  @override
+  String missingPoints(int n) {
+    return 'Faltan $n';
+  }
+
+  @override
+  String get newReward => 'Nuevo premio';
+
+  @override
+  String get rewardTitleField => 'Premio';
+
+  @override
+  String get rewardCostField => 'Coste';
+
+  @override
+  String get ledgerEmpty => 'Todavía no hay movimientos.';
+
+  @override
+  String get rewardsEmpty => 'No hay premios. Quien guía puede crearlos.';
+
+  @override
+  String get kindTask => 'Tarea';
+
+  @override
+  String get kindExtraLedger => 'Extra';
+
+  @override
+  String get kindTraining => 'Entrenamiento';
+
+  @override
+  String get kindPenalty => 'Descuento';
+
+  @override
+  String get kindRedeem => 'Canje';
+
+  @override
+  String get kindManual => 'Ajuste';
+
+  @override
+  String get summaryTitle => 'Resumen';
+
+  @override
+  String get periodWeek => 'Semana';
+
+  @override
+  String get periodMonth => 'Mes';
+
+  @override
+  String get periodAll => 'Todo';
+
+  @override
+  String get kpiBalance => 'Saldo';
+
+  @override
+  String get kpiEarned => 'Ganados';
+
+  @override
+  String get kpiPenalized => 'Descontados';
+
+  @override
+  String get kpiExtras => 'Extras';
+
+  @override
+  String kpiExtrasValue(int done, int offered) {
+    return '$done de $offered';
+  }
+
+  @override
+  String get chartBalance => 'Saldo en el tiempo';
+
+  @override
+  String get chartCompliance => 'Cumplimiento de obligatorias';
+
+  @override
+  String get chartCategories => 'Dónde se ganan los puntos';
+
+  @override
+  String get chartObligExtras => 'Obligatorias y extras';
+
+  @override
+  String get chartTopCommands => 'Comandos';
+
+  @override
+  String semBalanceChart(String name, int from, int to) {
+    return 'Gráfico de líneas: saldo de $name, de $from a $to puntos';
+  }
+
+  @override
+  String get semBarsChart =>
+      'Barras: porcentaje de obligatorias cumplidas por día';
+
+  @override
+  String get semDonutChart => 'Anillo: reparto de puntos por categoría';
+
+  @override
+  String get summaryNoData => 'Todavía no hay datos suficientes.';
+
+  @override
+  String doneOfTotal(int done, int total) {
+    return '$done de $total';
+  }
+
+  @override
+  String summaryWho(String name) {
+    return 'Resumen de $name';
+  }
+
+  @override
+  String get settingsTitle => 'Ajustes y seguridad';
+
+  @override
+  String get language => 'Idioma';
+
+  @override
+  String get langSystem => 'Del dispositivo';
+
+  @override
+  String get langEs => 'Español';
+
+  @override
+  String get langEn => 'English';
+
+  @override
+  String get appearance => 'Apariencia';
+
+  @override
+  String get paletteTitle => 'Paleta (cambia botones, estrellas y gráficas)';
+
+  @override
+  String get palette_lavender => 'Lavanda';
+
+  @override
+  String get palette_rose => 'Rosa';
+
+  @override
+  String get palette_mint => 'Menta';
+
+  @override
+  String get palette_peach => 'Durazno';
+
+  @override
+  String get palette_sky => 'Cielo';
+
+  @override
+  String get palette_butter => 'Mantequilla';
+
+  @override
+  String get themeMode => 'Tema';
+
+  @override
+  String get themeSystem => 'Sistema';
+
+  @override
+  String get themeLight => 'Claro';
+
+  @override
+  String get themeDark => 'Oscuro';
+
+  @override
+  String get security => 'Privacidad';
+
+  @override
+  String get pinTitle => 'Bloqueo con PIN';
+
+  @override
+  String get pinOn => 'Activado';
+
+  @override
+  String get pinOff => 'Desactivado';
+
+  @override
+  String get pinSetTitle => 'Elige un PIN de 4 a 6 números';
+
+  @override
+  String get pinEnter => 'Introduce tu PIN';
+
+  @override
+  String get pinWrong => 'PIN incorrecto';
+
+  @override
+  String get pinRemove => 'Quitar PIN';
+
+  @override
+  String get unlock => 'Desbloquear';
+
+  @override
+  String get vocabulary => 'Vocabulario propio';
+
+  @override
+  String get vocabularyHint => 'Cambia los nombres por los que uséis.';
+
+  @override
+  String get dynamicNameLabel => 'Nombre de la dinámica';
+
+  @override
+  String get handlerLabel => 'Nombre del rol que guía';
+
+  @override
+  String get petLabel => 'Nombre del rol de mascota';
+
+  @override
+  String get pointsLabel => 'Nombre de la moneda';
+
+  @override
+  String get data => 'Datos';
+
+  @override
+  String get exportData => 'Copiar copia de seguridad';
+
+  @override
+  String get exportHint => 'Se copia sin tu PIN. Guárdala en un lugar privado.';
+
+  @override
+  String get activeProfile => 'Perfil activo';
+
+  @override
+  String get moreTitle => 'Más';
+
+  @override
+  String get moreSubtitle => 'Todo lo de vuestra dinámica';
+
+  @override
+  String get modSummary => 'Resumen y gráficas';
+
+  @override
+  String get modRewards => 'Premios';
+
+  @override
+  String get modSettings => 'Ajustes y seguridad';
+
+  @override
+  String get modRules => 'Protocolos y contrato';
+
+  @override
+  String get modConsent => 'Consentimiento';
+
+  @override
+  String get modScenes => 'Escenas';
+
+  @override
+  String get modDiary => 'Diario';
+
+  @override
+  String get modCheckin => 'Check-in';
+
+  @override
+  String get modGear => 'Accesorios';
+
+  @override
+  String get modCalendar => 'Calendario';
+
+  @override
+  String get modChat => 'Chat y distancia';
+
+  @override
+  String get modDynamic => 'Nuestra dinámica';
+
+  @override
+  String get modProfile => 'Perfil de la mascota';
+
+  @override
+  String get comingSoon => 'Próximamente';
+
+  @override
+  String get comingSoonBody => 'Esta sección llegará en una próxima fase.';
+}

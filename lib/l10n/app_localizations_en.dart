@@ -1,0 +1,836 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appName => 'YouAndMe';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get confirm => 'Confirm';
+
+  @override
+  String get continueLabel => 'Continue';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get yes => 'Yes';
+
+  @override
+  String get none => 'None';
+
+  @override
+  String missingField(String field) {
+    return 'Missing: $field';
+  }
+
+  @override
+  String get copied => 'Copied to clipboard';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navTasks => 'Tasks';
+
+  @override
+  String get navTrain => 'Train';
+
+  @override
+  String get navMore => 'More';
+
+  @override
+  String get pointsName => 'Good puppy points';
+
+  @override
+  String get pointsAbbr => 'GPP';
+
+  @override
+  String ptsPlus(int n, String unit) {
+    return '+$n $unit';
+  }
+
+  @override
+  String ptsMinus(int n, String unit) {
+    return '−$n $unit';
+  }
+
+  @override
+  String ptsAmount(int n, String unit) {
+    return '$n $unit';
+  }
+
+  @override
+  String semPoints(String n, String name) {
+    return '$n $name';
+  }
+
+  @override
+  String get roleHandler => 'Handler';
+
+  @override
+  String get rolePet => 'Pup';
+
+  @override
+  String get roleSwitch => 'Switch';
+
+  @override
+  String get roleOther => 'Other';
+
+  @override
+  String get errPausedRed =>
+      'The dynamic is on red pause. Take care of each other first.';
+
+  @override
+  String get errPausedYellow =>
+      'The dynamic is on yellow pause. Talk before continuing.';
+
+  @override
+  String get errInsufficient => 'Not enough points.';
+
+  @override
+  String get errNotAllowed => 'Only the handler can do this.';
+
+  @override
+  String get trafficLight => 'Traffic light';
+
+  @override
+  String get lightGreen => 'Green · all good';
+
+  @override
+  String get lightYellow => 'Yellow · let us slow down';
+
+  @override
+  String get lightRed => 'Red · stop everything';
+
+  @override
+  String get lightYellowDesc => 'Corrections and deductions are paused.';
+
+  @override
+  String get lightRedDesc =>
+      'Tasks, redeems and training are paused. Care comes first.';
+
+  @override
+  String pauseBannerYellow(String name) {
+    return 'Yellow pause by $name';
+  }
+
+  @override
+  String pauseBannerRed(String name) {
+    return 'Red pause by $name';
+  }
+
+  @override
+  String get resume => 'Resume';
+
+  @override
+  String get resumeConfirmTitle => 'Resume?';
+
+  @override
+  String get resumeConfirmBody =>
+      'Resume only if you are both okay and have talked about it.';
+
+  @override
+  String get safetyNote =>
+      'The in-app safeword does not replace the one you agree on for when there is no phone at hand.';
+
+  @override
+  String get safewordRed => 'Red safeword';
+
+  @override
+  String get safewordYellow => 'Yellow safeword';
+
+  @override
+  String get safewordRedDefault => 'Red';
+
+  @override
+  String get safewordYellowDefault => 'Yellow';
+
+  @override
+  String get setupTitle => 'Welcome to YouAndMe';
+
+  @override
+  String get setupSubtitle =>
+      'A private space for your dynamic. Everything is stored only on this device.';
+
+  @override
+  String get setupDynamicName => 'Name of your dynamic';
+
+  @override
+  String get setupDynamicDefault => 'Our dynamic';
+
+  @override
+  String get setupYou => 'You';
+
+  @override
+  String get setupPartner => 'Your partner';
+
+  @override
+  String get setupName => 'Name';
+
+  @override
+  String get setupRole => 'Role';
+
+  @override
+  String get setupStart => 'Get started';
+
+  @override
+  String get setupLanguage => 'Language';
+
+  @override
+  String get setupPrivacy =>
+      'You can set a PIN in Settings. For adults (18+) only.';
+
+  @override
+  String get rewardFavTreat => 'Favorite treat';
+
+  @override
+  String get rewardCuddle => 'Cuddles and scratches (10 min)';
+
+  @override
+  String get rewardMovie => 'Pick the movie';
+
+  @override
+  String get rewardPlayTime => 'Extra playtime';
+
+  @override
+  String get rewardDinner => 'Pick dinner';
+
+  @override
+  String homeGreeting(String name) {
+    return 'Hi, $name';
+  }
+
+  @override
+  String get homeDynamicFallback => 'Our dynamic';
+
+  @override
+  String get homeRituals => 'Today’s mandatory tasks';
+
+  @override
+  String homeStreak(int n) {
+    return '$n-day streak';
+  }
+
+  @override
+  String homeLevel(int n) {
+    return 'Level $n';
+  }
+
+  @override
+  String homeXp(int xp, int total) {
+    return '$xp / $total XP to next level';
+  }
+
+  @override
+  String get homeForToday => 'For today';
+
+  @override
+  String get homeSeeAll => 'See all';
+
+  @override
+  String get homeNothingToday => 'No tasks for today.';
+
+  @override
+  String homePendingReviews(int n) {
+    return '$n to review';
+  }
+
+  @override
+  String homeProposals(int n) {
+    return '$n proposals';
+  }
+
+  @override
+  String get homeNoPets => 'Nobody has the pet role yet.';
+
+  @override
+  String homeBalanceOf(String name) {
+    return '$name’s balance';
+  }
+
+  @override
+  String get tasksTitle => 'Tasks';
+
+  @override
+  String get tabToday => 'Today';
+
+  @override
+  String get tabAll => 'All';
+
+  @override
+  String get tabReview => 'Review';
+
+  @override
+  String get sectionMandatory => 'Mandatory';
+
+  @override
+  String get sectionExtra => 'Extras (optional)';
+
+  @override
+  String tagMandatoryPenalty(int n) {
+    return 'Mandatory · −$n if missed';
+  }
+
+  @override
+  String get tagMandatory => 'Mandatory';
+
+  @override
+  String get tagExtraBonus => 'Extra · bonus';
+
+  @override
+  String get tagProposed => 'Proposal';
+
+  @override
+  String get markDone => 'Mark as done';
+
+  @override
+  String get taskDoneToast => 'Done!';
+
+  @override
+  String get taskPendingApproval => 'Sent: awaiting review';
+
+  @override
+  String get taskMissed => 'Missed';
+
+  @override
+  String get newTask => 'New task';
+
+  @override
+  String get proposeTask => 'Propose a task';
+
+  @override
+  String get editTask => 'Edit task';
+
+  @override
+  String get taskTitleField => 'Title';
+
+  @override
+  String get taskDescriptionField => 'Description';
+
+  @override
+  String get taskCategory => 'Category';
+
+  @override
+  String get taskAssignee => 'Assigned to';
+
+  @override
+  String get taskKind => 'Task type';
+
+  @override
+  String get kindMandatory => 'Mandatory';
+
+  @override
+  String get kindExtra => 'Extra (optional)';
+
+  @override
+  String get taskRepeat => 'Repeat';
+
+  @override
+  String get repOnce => 'Once';
+
+  @override
+  String get repDaily => 'Daily';
+
+  @override
+  String get repWeekly => 'Weekly';
+
+  @override
+  String get taskWeekdays => 'Days';
+
+  @override
+  String get taskPointsField => 'Points when done (bonus if extra)';
+
+  @override
+  String get taskPenaltyField => 'If missed (mandatory only)';
+
+  @override
+  String get taskRequiresApproval => 'Requires approval';
+
+  @override
+  String get taskRequiresApprovalHint =>
+      'The handler reviews before awarding points';
+
+  @override
+  String get taskPenaltyNote =>
+      'Shown before the task is accepted. Never applied while the light is yellow or red.';
+
+  @override
+  String get taskProposeNote =>
+      'Your proposal goes to the handler, who sets the points and deduction.';
+
+  @override
+  String get taskSaved => 'Task saved';
+
+  @override
+  String get taskProposedToast => 'Proposal sent';
+
+  @override
+  String get accept => 'Accept';
+
+  @override
+  String get reject => 'Reject';
+
+  @override
+  String get approve => 'Approve';
+
+  @override
+  String get requestRedo => 'Ask to redo';
+
+  @override
+  String get forgive => 'Forgive';
+
+  @override
+  String proposalFrom(String name) {
+    return 'Proposal from $name';
+  }
+
+  @override
+  String reviewFrom(String name) {
+    return '$name sent this task';
+  }
+
+  @override
+  String get tabProposals => 'Proposals';
+
+  @override
+  String get tasksEmptyHint =>
+      'No tasks yet. The handler can create the first one.';
+
+  @override
+  String get tasksEmptyPet => 'No tasks yet. You can propose one.';
+
+  @override
+  String get recentMissed => 'Recent deductions';
+
+  @override
+  String get catRoutine => 'Routine';
+
+  @override
+  String get catTraining => 'Training';
+
+  @override
+  String get catObedience => 'Obedience';
+
+  @override
+  String get catCare => 'Care';
+
+  @override
+  String get catPlay => 'Play';
+
+  @override
+  String get catSocial => 'Social';
+
+  @override
+  String get catWellbeing => 'Wellbeing';
+
+  @override
+  String get catCommunication => 'Communication';
+
+  @override
+  String get catOther => 'Other';
+
+  @override
+  String get wd1 => 'M';
+
+  @override
+  String get wd2 => 'T';
+
+  @override
+  String get wd3 => 'W';
+
+  @override
+  String get wd4 => 'T';
+
+  @override
+  String get wd5 => 'F';
+
+  @override
+  String get wd6 => 'S';
+
+  @override
+  String get wd7 => 'S';
+
+  @override
+  String get trainTitle => 'Training';
+
+  @override
+  String get newCommand => 'New command';
+
+  @override
+  String get cmdName => 'Name';
+
+  @override
+  String get cmdCue => 'Cue or word';
+
+  @override
+  String get cmdPoints => 'Points per success';
+
+  @override
+  String get cmdCategory => 'Category';
+
+  @override
+  String get resultFail => 'Failed';
+
+  @override
+  String get resultPartial => 'Partly';
+
+  @override
+  String get resultSuccess => 'Nailed it!';
+
+  @override
+  String get mastery0 => 'New';
+
+  @override
+  String get mastery1 => 'Learner';
+
+  @override
+  String get mastery2 => 'In progress';
+
+  @override
+  String get mastery3 => 'Competent';
+
+  @override
+  String get mastery4 => 'Expert';
+
+  @override
+  String get trainLogged => 'Attempt logged';
+
+  @override
+  String get trainEmpty =>
+      'No commands yet. The handler can add the first one.';
+
+  @override
+  String get trainNoPets => 'Add someone with the pet role first.';
+
+  @override
+  String get cmdCatBasic => 'Basic';
+
+  @override
+  String get cmdCatObedience => 'Obedience';
+
+  @override
+  String get cmdCatTricks => 'Tricks';
+
+  @override
+  String get cmdCatProtocol => 'Protocol';
+
+  @override
+  String get cmdCatPlay => 'Play';
+
+  @override
+  String get cmdCatHome => 'Home';
+
+  @override
+  String lastAttempts(int n) {
+    return 'Recent attempts: $n';
+  }
+
+  @override
+  String get rewardsTitle => 'Rewards';
+
+  @override
+  String get tabRewards => 'Rewards';
+
+  @override
+  String get tabLedger => 'Ledger';
+
+  @override
+  String get redeem => 'Redeem';
+
+  @override
+  String redeemedToast(String title) {
+    return 'Redeemed: $title';
+  }
+
+  @override
+  String missingPoints(int n) {
+    return '$n short';
+  }
+
+  @override
+  String get newReward => 'New reward';
+
+  @override
+  String get rewardTitleField => 'Reward';
+
+  @override
+  String get rewardCostField => 'Cost';
+
+  @override
+  String get ledgerEmpty => 'No activity yet.';
+
+  @override
+  String get rewardsEmpty => 'No rewards yet. The handler can create them.';
+
+  @override
+  String get kindTask => 'Task';
+
+  @override
+  String get kindExtraLedger => 'Extra';
+
+  @override
+  String get kindTraining => 'Training';
+
+  @override
+  String get kindPenalty => 'Deduction';
+
+  @override
+  String get kindRedeem => 'Redeem';
+
+  @override
+  String get kindManual => 'Adjustment';
+
+  @override
+  String get summaryTitle => 'Summary';
+
+  @override
+  String get periodWeek => 'Week';
+
+  @override
+  String get periodMonth => 'Month';
+
+  @override
+  String get periodAll => 'All';
+
+  @override
+  String get kpiBalance => 'Balance';
+
+  @override
+  String get kpiEarned => 'Earned';
+
+  @override
+  String get kpiPenalized => 'Deducted';
+
+  @override
+  String get kpiExtras => 'Extras';
+
+  @override
+  String kpiExtrasValue(int done, int offered) {
+    return '$done of $offered';
+  }
+
+  @override
+  String get chartBalance => 'Balance over time';
+
+  @override
+  String get chartCompliance => 'Mandatory completion';
+
+  @override
+  String get chartCategories => 'Where points come from';
+
+  @override
+  String get chartObligExtras => 'Mandatory and extras';
+
+  @override
+  String get chartTopCommands => 'Commands';
+
+  @override
+  String semBalanceChart(String name, int from, int to) {
+    return 'Line chart: $name’s balance from $from to $to points';
+  }
+
+  @override
+  String get semBarsChart => 'Bars: percentage of mandatory tasks done per day';
+
+  @override
+  String get semDonutChart => 'Donut: points share by category';
+
+  @override
+  String get summaryNoData => 'Not enough data yet.';
+
+  @override
+  String doneOfTotal(int done, int total) {
+    return '$done of $total';
+  }
+
+  @override
+  String summaryWho(String name) {
+    return '$name’s summary';
+  }
+
+  @override
+  String get settingsTitle => 'Settings and safety';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get langSystem => 'Device';
+
+  @override
+  String get langEs => 'Español';
+
+  @override
+  String get langEn => 'English';
+
+  @override
+  String get appearance => 'Appearance';
+
+  @override
+  String get paletteTitle => 'Palette (changes buttons, stars and charts)';
+
+  @override
+  String get palette_lavender => 'Lavender';
+
+  @override
+  String get palette_rose => 'Rose';
+
+  @override
+  String get palette_mint => 'Mint';
+
+  @override
+  String get palette_peach => 'Peach';
+
+  @override
+  String get palette_sky => 'Sky';
+
+  @override
+  String get palette_butter => 'Butter';
+
+  @override
+  String get themeMode => 'Theme';
+
+  @override
+  String get themeSystem => 'System';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get security => 'Privacy';
+
+  @override
+  String get pinTitle => 'PIN lock';
+
+  @override
+  String get pinOn => 'On';
+
+  @override
+  String get pinOff => 'Off';
+
+  @override
+  String get pinSetTitle => 'Choose a PIN of 4 to 6 digits';
+
+  @override
+  String get pinEnter => 'Enter your PIN';
+
+  @override
+  String get pinWrong => 'Wrong PIN';
+
+  @override
+  String get pinRemove => 'Remove PIN';
+
+  @override
+  String get unlock => 'Unlock';
+
+  @override
+  String get vocabulary => 'Your own words';
+
+  @override
+  String get vocabularyHint => 'Rename things to the words you use.';
+
+  @override
+  String get dynamicNameLabel => 'Dynamic name';
+
+  @override
+  String get handlerLabel => 'Name of the guiding role';
+
+  @override
+  String get petLabel => 'Name of the pet role';
+
+  @override
+  String get pointsLabel => 'Name of the currency';
+
+  @override
+  String get data => 'Data';
+
+  @override
+  String get exportData => 'Copy backup';
+
+  @override
+  String get exportHint =>
+      'Copied without your PIN. Keep it somewhere private.';
+
+  @override
+  String get activeProfile => 'Active profile';
+
+  @override
+  String get moreTitle => 'More';
+
+  @override
+  String get moreSubtitle => 'Everything for your dynamic';
+
+  @override
+  String get modSummary => 'Summary and charts';
+
+  @override
+  String get modRewards => 'Rewards';
+
+  @override
+  String get modSettings => 'Settings and safety';
+
+  @override
+  String get modRules => 'Protocols and contract';
+
+  @override
+  String get modConsent => 'Consent';
+
+  @override
+  String get modScenes => 'Scenes';
+
+  @override
+  String get modDiary => 'Diary';
+
+  @override
+  String get modCheckin => 'Check-in';
+
+  @override
+  String get modGear => 'Gear';
+
+  @override
+  String get modCalendar => 'Calendar';
+
+  @override
+  String get modChat => 'Chat and long distance';
+
+  @override
+  String get modDynamic => 'Our dynamic';
+
+  @override
+  String get modProfile => 'Pet profile';
+
+  @override
+  String get comingSoon => 'Coming soon';
+
+  @override
+  String get comingSoonBody => 'This section arrives in a later phase.';
+}
