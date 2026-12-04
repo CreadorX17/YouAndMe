@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../Controllers/app_controller.dart';
 import '../Screens/home_screen.dart';
 import '../Screens/more_screen.dart';
+import '../Screens/profiles_screen.dart';
 import '../Screens/rewards_screen.dart';
 import '../Screens/safety_screen.dart';
 import '../Screens/setup_screen.dart';
@@ -24,6 +25,7 @@ abstract final class Routes {
   static const rewards = '/rewards';
   static const settings = '/settings';
   static const safety = '/safety';
+  static const profiles = '/profiles';
   static String soon(String id) => '/soon/$id';
 }
 
@@ -54,6 +56,7 @@ GoRouter buildRouter(AppController app) => GoRouter(
         GoRoute(path: Routes.rewards, parentNavigatorKey: _rootKey, builder: (_, _) => const RewardsScreen()),
         GoRoute(path: Routes.settings, parentNavigatorKey: _rootKey, builder: (_, _) => const SettingsScreen()),
         GoRoute(path: Routes.safety, parentNavigatorKey: _rootKey, builder: (_, _) => const SafetyScreen()),
+        GoRoute(path: Routes.profiles, parentNavigatorKey: _rootKey, builder: (_, _) => const ProfilesScreen()),
         GoRoute(
           path: '/soon/:id',
           parentNavigatorKey: _rootKey,
