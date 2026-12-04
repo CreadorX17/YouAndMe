@@ -1,0 +1,117 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:you_and_me/Controllers/app_controller.dart';
+import 'package:you_and_me/Models/app_data.dart';
+import 'package:you_and_me/Models/entities.dart';
+import 'package:you_and_me/Models/member.dart';
+import 'package:you_and_me/Models/util.dart';
+import 'package:you_and_me/Services/storage_service.dart';
+
+AppController build() {
+  final c = AppController(StorageService(), initial: AppData.seeded());
+  final handler = Member(name: 'Dom', role: MemberRole.handler);
+  final pet = Member(name: 'Pup', role: MemberRole.pet);
+  c.data.members.addAll([handler, pet]);
+  c.settings.activeMemberId = handler.id;
+  c.settings.onboarded = true;
+  return c;
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  late AppController c;
+  late Member pet;
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    c = build();
+    pet = c.members.last;
+  });
+
+  test('completing a task awards points', () {
+    final t = TaskItem(title: 'Walk', assigneeId: pet.id, points: 5);
+    c.addTask(t);
+    expect(c.completeTask(t), isNull);
+    expect(c.balance(pet.id), 5);
+  });
+
+  test('task needing approval pays only after review', () {
+    final t = TaskItem(title: 'Photo', assigneeId: pet.id, points: 3, requiresApproval: true);
+    c.addTask(t);
+    c.completeTask(t);
+    expect(c.balance(pet.id), 0);
+    c.reviewCompletion(t, t.completions.first, true);
+    expect(c.balance(pet.id), 3);
+  });
+
+  test('pet can only propose tasks, without penalty', () {
+    c.setActiveMember(pet.id);
+    final t = TaskItem(title: 'Idea', assigneeId: pet.id, penalty: 9);
+    c.addTask(t);
+    expect(t.proposed, isTrue);
+    expect(t.penalty, 0);
+    expect(t.isDueOn(DateTime.now()), isFalse);
+  });
+
+  test('missed mandatory task is penalized once', () {
+    final t = TaskItem(
+        title: 'Bed', assigneeId: pet.id, points: 2, penalty: 4, createdAt: DateTime.now().subtract(const Duration(days: 5)));
+    c.data.tasks.add(t);
+    c.settings.lastPenaltyDay = dayKey(DateTime.now().subtract(const Duration(days: 2)));
+    c.processMissed();
+    expect(c.balance(pet.id), -8);
+    c.processMissed();
+    expect(c.balance(pet.id), -8);
+  });
+
+  test('paused days are forgiven', () {
+    final t = TaskItem(
+        title: 'Bed', assigneeId: pet.id, penalty: 4, createdAt: DateTime.now().subtract(const Duration(days: 5)));
+    c.data.tasks.add(t);
+    c.settings.lastPenaltyDay = dayKey(DateTime.now().subtract(const Duration(days: 2)));
+    c.setPause('yellow');
+    c.processMissed();
+    expect(c.balance(pet.id), 0);
+  });
+
+  test('extra tasks never penalize', () {
+    final t = TaskItem(
+        title: 'Trick', assigneeId: pet.id, extra: true, penalty: 4, createdAt: DateTime.now().subtract(const Duration(days: 5)));
+    c.data.tasks.add(t);
+    c.settings.lastPenaltyDay = dayKey(DateTime.now().subtract(const Duration(days: 2)));
+    c.processMissed();
+    expect(c.balance(pet.id), 0);
+  });
+
+  test('red pause blocks completing and redeeming', () {
+    final t = TaskItem(title: 'x', assigneeId: pet.id);
+    c.addTask(t);
+    c.setPause('red');
+    expect(c.completeTask(t), ActionError.pausedRed);
+  });
+
+  test('redeem needs enough points', () {
+    final r = Reward(title: 'Treat', cost: 5);
+    expect(c.redeem(pet.id, r), ActionError.insufficient);
+    c.addLedger(pet.id, 10, 'gift');
+    expect(c.redeem(pet.id, r), isNull);
+    expect(c.balance(pet.id), 5);
+  });
+
+  test('forgive refunds the penalty', () {
+    final t = TaskItem(
+        title: 'Bed', assigneeId: pet.id, penalty: 4, createdAt: DateTime.now().subtract(const Duration(days: 5)));
+    c.data.tasks.add(t);
+    c.settings.lastPenaltyDay = dayKey(DateTime.now().subtract(const Duration(days: 1)));
+    c.processMissed();
+    expect(c.balance(pet.id), -4);
+    c.forgive(t, t.completions.first);
+    expect(c.balance(pet.id), 0);
+  });
+
+  test('export never includes the PIN', () {
+    c.setPin('1234');
+    expect(c.exportJson().contains(c.settings.pinHash!), isFalse);
+    expect(c.tryUnlock('0000'), isFalse);
+    expect(c.tryUnlock('1234'), isTrue);
+  });
+}

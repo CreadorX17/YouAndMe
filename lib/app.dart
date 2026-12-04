@@ -1,0 +1,70 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
+
+import 'Controllers/app_controller.dart';
+import 'Navigation/app_router.dart';
+import 'Screens/lock_screen.dart';
+import 'Theme/app_theme.dart';
+import 'l10n/app_localizations.dart';
+
+class YouAndMeApp extends StatefulWidget {
+  const YouAndMeApp({super.key, required this.controller});
+  final AppController controller;
+
+  @override
+  State<YouAndMeApp> createState() => _YouAndMeAppState();
+}
+
+class _YouAndMeAppState extends State<YouAndMeApp> with WidgetsBindingObserver {
+  late final GoRouter _router = buildRouter(widget.controller);
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _router.dispose();
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    final c = widget.controller;
+    if (state == AppLifecycleState.paused) c.lockNow();
+    if (state == AppLifecycleState.resumed) c.processMissed();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ChangeNotifierProvider.value(
+      value: widget.controller,
+      child: Consumer<AppController>(builder: (context, c, _) {
+        final seed = c.settings.seed;
+        final code = c.localeCode;
+        return MaterialApp.router(
+          onGenerateTitle: (ctx) => AppLocalizations.of(ctx).appName,
+          debugShowCheckedModeBanner: false,
+          routerConfig: _router,
+          theme: AppTheme.build(seed, Brightness.light),
+          darkTheme: AppTheme.build(seed, Brightness.dark),
+          themeMode: AppTheme.mode(c.settings.themeMode),
+          locale: code == null ? null : Locale(code),
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          builder: (context, child) => c.locked ? const LockScreen() : (child ?? const SizedBox.shrink()),
+        );
+      }),
+    );
+  }
+}

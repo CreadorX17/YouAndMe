@@ -1,0 +1,75 @@
+import 'package:flutter/material.dart';
+
+import '../Models/entities.dart';
+import '../Theme/app_theme.dart';
+import '../Widgets/app_scope.dart';
+import '../Widgets/form_sheet.dart';
+import '../l10n/l10n_x.dart';
+
+/// Fila de una tarea del día con su estado y el botón para marcarla.
+class TaskTile extends StatelessWidget {
+  const TaskTile({super.key, required this.task, required this.day});
+  final TaskItem task;
+  final DateTime day;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final app = context.app;
+    final unit = context.unit;
+    final done = task.completionOn(day);
+    final pending = done?.status == 'pending';
+    final missed = task.missedOn(day);
+    final tag = task.extra
+        ? l.tagExtraBonus
+        : (task.penalty > 0 ? l.tagMandatoryPenalty(task.penalty) : l.tagMandatory);
+    final tone = task.extra ? context.tones.mint : context.tones.pink;
+
+    return Card(
+      child: ListTile(
+        contentPadding: const EdgeInsets.fromLTRB(16, 8, 12, 8),
+        title: Text(task.title,
+            style: TextStyle(
+                fontWeight: FontWeight.w800,
+                decoration: done != null && !pending ? TextDecoration.lineThrough : null)),
+        subtitle: Padding(
+          padding: const EdgeInsets.only(top: 6),
+          child: Wrap(spacing: 6, runSpacing: 4, children: [
+            _Chip(tag, tone),
+            _Chip(l.ptsPlus(task.points, unit), context.tones.yellow),
+            if (pending) _Chip(l.taskPendingApproval, context.tones.peach),
+            if (missed) _Chip(l.taskMissed, context.tones.red),
+          ]),
+        ),
+        trailing: done != null
+            ? Icon(pending ? Icons.hourglass_top_rounded : Icons.check_circle_rounded,
+                color: context.scheme.primary, semanticLabel: pending ? l.taskPendingApproval : l.taskDoneToast)
+            : IconButton.filled(
+                tooltip: l.markDone,
+                icon: const Icon(Icons.check_rounded),
+                onPressed: () {
+                  final err = app.completeTask(task, day: day);
+                  if (err != null) {
+                    context.showError(err);
+                  } else {
+                    toast(context, task.requiresApproval ? l.taskPendingApproval : l.taskDoneToast);
+                  }
+                },
+              ),
+      ),
+    );
+  }
+}
+
+class _Chip extends StatelessWidget {
+  const _Chip(this.text, this.tone);
+  final String text;
+  final Tone tone;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+        decoration: BoxDecoration(color: tone.bg, borderRadius: BorderRadius.circular(999)),
+        child: Text(text, style: TextStyle(color: tone.fg, fontWeight: FontWeight.w700, fontSize: 12)),
+      );
+}

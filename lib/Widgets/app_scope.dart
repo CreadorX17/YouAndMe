@@ -1,0 +1,41 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../Controllers/app_controller.dart';
+import '../Models/member.dart';
+import '../l10n/app_localizations.dart';
+import '../l10n/l10n_x.dart';
+import 'form_sheet.dart';
+
+extension AppScope on BuildContext {
+  AppController get app => watch<AppController>();
+  AppController get appRead => read<AppController>();
+
+  /// Nombre de la moneda (personalizable en Ajustes).
+  String get unit {
+    final c = read<AppController>();
+    return c.settings.terms['points'] ?? l.pointsAbbr;
+  }
+
+  /// Muestra el motivo de un bloqueo traducido.
+  void showError(ActionError e) => toast(this, actionErrorText(l, e));
+}
+
+String actionErrorText(AppLocalizations l, ActionError e) => switch (e) {
+      ActionError.pausedRed => l.errPausedRed,
+      ActionError.pausedYellow => l.errPausedYellow,
+      ActionError.insufficient => l.errInsufficient,
+      ActionError.notAllowed => l.errNotAllowed,
+    };
+
+String ptsPlus(AppLocalizations l, int n, String unit) => l.ptsPlus(n, unit);
+
+extension FocusMember on AppController {
+  /// A quién se muestran los puntos: la persona activa si es mascota, si no la primera mascota.
+  Member? get focusPet {
+    final a = activeMember;
+    if (a != null && a.isPetLike) return a;
+    final pets = petLike;
+    return pets.isEmpty ? a : pets.first;
+  }
+}

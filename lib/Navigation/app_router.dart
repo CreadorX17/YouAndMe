@@ -1,0 +1,63 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+import '../Controllers/app_controller.dart';
+import '../Screens/home_screen.dart';
+import '../Screens/more_screen.dart';
+import '../Screens/rewards_screen.dart';
+import '../Screens/safety_screen.dart';
+import '../Screens/setup_screen.dart';
+import '../Screens/settings_screen.dart';
+import '../Screens/soon_screen.dart';
+import '../Screens/summary_screen.dart';
+import '../Screens/tasks_screen.dart';
+import '../Screens/training_screen.dart';
+import 'app_shell.dart';
+
+abstract final class Routes {
+  static const setup = '/setup';
+  static const home = '/home';
+  static const tasks = '/tasks';
+  static const train = '/train';
+  static const more = '/more';
+  static const summary = '/summary';
+  static const rewards = '/rewards';
+  static const settings = '/settings';
+  static const safety = '/safety';
+  static String soon(String id) => '/soon/$id';
+}
+
+final _rootKey = GlobalKey<NavigatorState>(debugLabel: 'root');
+
+GoRouter buildRouter(AppController app) => GoRouter(
+      navigatorKey: _rootKey,
+      initialLocation: Routes.home,
+      refreshListenable: app,
+      redirect: (context, state) {
+        final onSetup = state.matchedLocation == Routes.setup;
+        if (app.needsSetup) return onSetup ? null : Routes.setup;
+        if (onSetup) return Routes.home;
+        return null;
+      },
+      routes: [
+        GoRoute(path: Routes.setup, builder: (_, _) => const SetupScreen()),
+        StatefulShellRoute.indexedStack(
+          builder: (_, _, shell) => AppShell(shell: shell),
+          branches: [
+            StatefulShellBranch(routes: [GoRoute(path: Routes.home, builder: (_, _) => const HomeScreen())]),
+            StatefulShellBranch(routes: [GoRoute(path: Routes.tasks, builder: (_, _) => const TasksScreen())]),
+            StatefulShellBranch(routes: [GoRoute(path: Routes.train, builder: (_, _) => const TrainingScreen())]),
+            StatefulShellBranch(routes: [GoRoute(path: Routes.more, builder: (_, _) => const MoreScreen())]),
+          ],
+        ),
+        GoRoute(path: Routes.summary, parentNavigatorKey: _rootKey, builder: (_, _) => const SummaryScreen()),
+        GoRoute(path: Routes.rewards, parentNavigatorKey: _rootKey, builder: (_, _) => const RewardsScreen()),
+        GoRoute(path: Routes.settings, parentNavigatorKey: _rootKey, builder: (_, _) => const SettingsScreen()),
+        GoRoute(path: Routes.safety, parentNavigatorKey: _rootKey, builder: (_, _) => const SafetyScreen()),
+        GoRoute(
+          path: '/soon/:id',
+          parentNavigatorKey: _rootKey,
+          builder: (_, s) => SoonScreen(moduleId: s.pathParameters['id'] ?? ''),
+        ),
+      ],
+    );
