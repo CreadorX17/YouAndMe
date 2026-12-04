@@ -1170,4 +1170,166 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get personTitle => 'Título (Master, Daddy, Puppy…)';
+
+  @override
+  String get errNotAgreed => 'Esta consecuencia no está aceptada de antemano.';
+
+  @override
+  String get tabIdeas => 'Ideas';
+
+  @override
+  String get ideasIntro =>
+      'Ideas para inspiraros. Tocad una para añadirla y ajustadla a vuestro gusto.';
+
+  @override
+  String get addIdea => 'Añadir';
+
+  @override
+  String get suggestReward => 'Sugerir premio';
+
+  @override
+  String get rewardSuggested => 'Sugerencia enviada';
+
+  @override
+  String get tabSuggestions => 'Sugerencias';
+
+  @override
+  String get notesTitle => 'Comentarios';
+
+  @override
+  String get addNote => 'Añadir comentario';
+
+  @override
+  String get noteField => 'Comentario';
+
+  @override
+  String get noNotes => 'Sin comentarios aún.';
+
+  @override
+  String get modConsequences => 'Consecuencias';
+
+  @override
+  String get consIntro =>
+      'Correcciones pactadas de antemano. Solo se aplican si la persona las aceptó, y nunca durante una pausa.';
+
+  @override
+  String get newConsequence => 'Nueva consecuencia';
+
+  @override
+  String get suggestConsequence => 'Sugerir consecuencia';
+
+  @override
+  String get consTitleField => 'En qué consiste';
+
+  @override
+  String get consDescField => 'Detalles';
+
+  @override
+  String get consPenaltyField => 'Descuento de puntos (0 = ninguno)';
+
+  @override
+  String get consIntensityField => 'Intensidad';
+
+  @override
+  String get intensity1 => 'Suave';
+
+  @override
+  String get intensity2 => 'Media';
+
+  @override
+  String get intensity3 => 'Fuerte';
+
+  @override
+  String get consAgree => 'Aceptar de antemano';
+
+  @override
+  String get consRevoke => 'Retirar aceptación';
+
+  @override
+  String get consWaiting => 'Sin aceptar aún';
+
+  @override
+  String get consApply => 'Aplicar';
+
+  @override
+  String get consApplied => 'Consecuencia aplicada';
+
+  @override
+  String get consApplyConfirmTitle => '¿Aplicar esta consecuencia?';
+
+  @override
+  String get consApplyConfirmBody =>
+      'Confirmad que ahora ambos estáis bien y de acuerdo.';
+
+  @override
+  String get consEmpty =>
+      'Aún no hay consecuencias. Quien guía puede crear la primera o elegir una idea.';
+
+  @override
+  String get tabAgreed => 'Pactadas';
+
+  @override
+  String consSuggested(String name) {
+    return 'Sugerida por $name';
+  }
+
+  @override
+  String get tipReward01 => 'Masaje o mimos de 15 minutos';
+
+  @override
+  String get tipCons01 => 'Sin postre esta noche';
+
+  @override
+  String get tipReward02 => 'Elegir la cena';
+
+  @override
+  String get tipCons02 => 'Acostarse 30 minutos antes';
+
+  @override
+  String get tipReward03 => 'Día sin tareas obligatorias';
+
+  @override
+  String get tipCons03 => 'Una tarea extra de la casa';
+
+  @override
+  String get tipReward04 => 'Noche de película a su elección';
+
+  @override
+  String get tipCons04 => 'Escribir una frase de reflexión';
+
+  @override
+  String get tipReward05 => 'Paseo especial por un lugar nuevo';
+
+  @override
+  String get tipCons05 => 'Pausa tranquila de 5 minutos';
+
+  @override
+  String get tipReward06 => 'Su premio favorito';
+
+  @override
+  String get tipCons06 => 'Sin elegir la película';
+
+  @override
+  String get tipReward07 => 'Sesión de cepillado y relax';
+
+  @override
+  String get tipCons07 => 'Un día sin su juego favorito';
+
+  @override
+  String get tipReward08 => 'Un detalle o juguete nuevo';
+
+  @override
+  String get tipCons08 => 'Conversación sobre lo ocurrido';
+
+  @override
+  String get tipReward09 => 'Desayuno en la cama';
+
+  @override
+  String get tipCons09 => 'Sin mimos hasta la noche';
+
+  @override
+  String get tipReward10 => 'Elegir la música del día';
+
+  @override
+  String get tipCons10 => 'Perder un pequeño privilegio por un día';
 }

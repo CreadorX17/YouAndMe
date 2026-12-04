@@ -72,3 +72,14 @@ String memberTitle(AppLocalizations l, Member m) {
     MemberRole.other => l.roleOther,
   };
 }
+
+/// Ideas de partida para premios y consecuencias (textos traducidos).
+List<String> rewardTips(AppLocalizations l) => [
+      l.tipReward01, l.tipReward02, l.tipReward03, l.tipReward04, l.tipReward05,
+      l.tipReward06, l.tipReward07, l.tipReward08, l.tipReward09, l.tipReward10,
+    ];
+
+List<String> consequenceTips(AppLocalizations l) => [
+      l.tipCons01, l.tipCons02, l.tipCons03, l.tipCons04, l.tipCons05,
+      l.tipCons06, l.tipCons07, l.tipCons08, l.tipCons09, l.tipCons10,
+    ];

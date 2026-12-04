@@ -21,6 +21,7 @@ final List<MoreModule> moreModules = [
   MoreModule('settings', Icons.settings_rounded, (l) => l.modSettings, route: Routes.settings),
   MoreModule('people', Icons.groups_rounded, (l) => l.profilesTitle, route: Routes.profiles),
   MoreModule('rules', Icons.gavel_rounded, (l) => l.modRules, route: Routes.rules),
+  MoreModule('consequences', Icons.rule_rounded, (l) => l.modConsequences, route: Routes.consequences),
   MoreModule('consent', Icons.handshake_rounded, (l) => l.modConsent, route: Routes.consent),
   MoreModule('scenes', Icons.theater_comedy_rounded, (l) => l.modScenes),
   MoreModule('diary', Icons.menu_book_rounded, (l) => l.modDiary, route: Routes.diary),
