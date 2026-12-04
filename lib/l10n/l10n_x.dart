@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import '../Models/member.dart';
 import 'app_localizations.dart';
 
 extension L10nX on BuildContext {
@@ -40,3 +41,34 @@ String weekdayLetter(AppLocalizations l, int weekday) => switch (weekday) {
       _ => l.wd7,
     };
 
+
+const List<String> domTitleIds = ['master', 'mistress', 'dominant', 'dominatrix', 'daddy', 'mommy'];
+const List<String> petKindIds = ['puppy', 'bunny', 'kitty'];
+
+/// Traduce un título conocido; si es texto propio lo devuelve tal cual.
+String titleLabel(AppLocalizations l, String id) => switch (id) {
+      'master' => l.titleMaster,
+      'mistress' => l.titleMistress,
+      'dominant' => l.titleDominant,
+      'dominatrix' => l.titleDominatrix,
+      'daddy' => l.titleDaddy,
+      'mommy' => l.titleMommy,
+      'sub' => l.roleSub,
+      'puppy' => l.petPuppy,
+      'bunny' => l.petBunny,
+      'kitty' => l.petKitty,
+      _ => id,
+    };
+
+/// Cómo se presenta una persona: su título (Master, Puppy, Sub…) o, si no hay, su rol.
+String memberTitle(AppLocalizations l, Member m) {
+  if (m.role == MemberRole.handler && m.title.isNotEmpty) return titleLabel(l, m.title);
+  if (m.species.isNotEmpty) return titleLabel(l, m.species);
+  if (m.title.isNotEmpty) return titleLabel(l, m.title);
+  return switch (m.role) {
+    MemberRole.handler => l.roleHandler,
+    MemberRole.pet => l.roleSub,
+    MemberRole.switcher => l.roleSwitch,
+    MemberRole.other => l.roleOther,
+  };
+}

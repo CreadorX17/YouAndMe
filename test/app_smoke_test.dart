@@ -21,4 +21,27 @@ void main() {
     expect(c.needsSetup, isFalse);
     expect(find.byType(NavigationRail), findsOneWidget);
   });
+
+  testWidgets('setup stores the chosen dom title and pet kind', (tester) async {
+    tester.view.physicalSize = const Size(900, 3200);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    SharedPreferences.setMockInitialValues({});
+    final c = AppController(StorageService());
+    await c.load();
+    await tester.pumpWidget(YouAndMeApp(controller: c));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Daddy'));
+    await tester.pump();
+    await tester.tap(find.text('Pet'));
+    await tester.pump();
+    await tester.tap(find.text('Bunny'));
+    await tester.pump();
+    await tester.tap(find.byType(FilledButton));
+    await tester.pumpAndSettle();
+    expect(c.members[0].title, 'daddy');
+    expect(c.members[0].isHandlerLike, isTrue);
+    expect(c.members[1].species, 'bunny');
+    expect(c.members[1].isPetLike, isTrue);
+  });
 }

@@ -9,6 +9,7 @@ class Member {
     this.emoji = '🐾',
     this.color = 0xFFE07A3F,
     this.role = MemberRole.pet,
+    this.title = '',
     this.petName = '',
     this.species = '',
     this.pronouns = '',
@@ -24,8 +25,9 @@ class Member {
   String emoji;
   int color;
   MemberRole role;
+  String title; // Dom: master, mistress, dominant, dominatrix, daddy, mommy o texto propio. Sub: 'sub' o vacío
   String petName; // nombre en el rol (ej. "Rex")
-  String species; // perro, gato, poni...
+  String species; // mascota: puppy, bunny, kitty o texto propio; vacío = solo sub
   String pronouns;
   String address; // cómo prefiere que le llamen
   List<String> traits; // personalidad
@@ -45,6 +47,7 @@ class Member {
         'emoji': emoji,
         'color': color,
         'role': role.name,
+        'title': title,
         'petName': petName,
         'species': species,
         'pronouns': pronouns,
@@ -62,6 +65,7 @@ class Member {
         color: jInt(j, 'color', 0xFFE07A3F),
         role: MemberRole.values.firstWhere((r) => r.name == jStr(j, 'role'),
             orElse: () => MemberRole.other),
+        title: jStr(j, 'title'),
         petName: jStr(j, 'petName'),
         species: jStr(j, 'species'),
         pronouns: jStr(j, 'pronouns'),

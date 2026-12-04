@@ -34,7 +34,7 @@ class ProfilesScreen extends StatelessWidget {
             child: ListTile(
               leading: CircleAvatar(backgroundColor: Color(m.color).withValues(alpha: 0.3), child: Text(m.emoji)),
               title: Text(m.display, style: const TextStyle(fontWeight: FontWeight.w800)),
-              subtitle: Text([role(m.role), if (m.species.isNotEmpty) m.species].join(' · ')),
+              subtitle: Text({role(m.role), memberTitle(l, m)}.join(' · ')),
               trailing: const Icon(Icons.edit_outlined),
               onTap: () => _edit(context, m),
             ),
@@ -58,6 +58,7 @@ class ProfilesScreen extends StatelessWidget {
           initial: m?.emoji ?? '🐾', options: [for (final e in {..._emojis, if (m != null) m.emoji}) Opt(e, e)]),
       FieldSpec('role', l.personRole, FieldKind.choice,
           initial: (m?.role ?? MemberRole.pet).name, options: [for (final e in roles.entries) Opt(e.key.name, e.value)]),
+      FieldSpec('title', l.personTitle, FieldKind.text, initial: m?.title),
       FieldSpec('petName', l.personPetName, FieldKind.text, initial: m?.petName),
       FieldSpec('species', l.personSpecies, FieldKind.text, initial: m?.species),
       FieldSpec('pronouns', l.personPronouns, FieldKind.text, initial: m?.pronouns),
@@ -80,6 +81,7 @@ class ProfilesScreen extends StatelessWidget {
         emoji: r['emoji'] as String,
         role: role,
         color: memberColors[app.members.length % memberColors.length],
+        title: r['title'] as String,
         petName: r['petName'] as String,
         species: r['species'] as String,
         pronouns: r['pronouns'] as String,
@@ -94,6 +96,7 @@ class ProfilesScreen extends StatelessWidget {
         ..name = r['name'] as String
         ..emoji = r['emoji'] as String
         ..role = role
+        ..title = r['title'] as String
         ..petName = r['petName'] as String
         ..species = r['species'] as String
         ..pronouns = r['pronouns'] as String

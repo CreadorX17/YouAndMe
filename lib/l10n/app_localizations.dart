@@ -2113,6 +2113,138 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Versiones anteriores'**
   String get ruleHistory;
+
+  /// No description provided for @roleDom.
+  ///
+  /// In es, this message translates to:
+  /// **'Dom'**
+  String get roleDom;
+
+  /// No description provided for @roleSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Sub'**
+  String get roleSub;
+
+  /// No description provided for @setupAreYou.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Eres Dom o sub?'**
+  String get setupAreYou;
+
+  /// No description provided for @setupDomTitleQ.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cómo te gusta que te llamen?'**
+  String get setupDomTitleQ;
+
+  /// No description provided for @titleMaster.
+  ///
+  /// In es, this message translates to:
+  /// **'Master'**
+  String get titleMaster;
+
+  /// No description provided for @titleMistress.
+  ///
+  /// In es, this message translates to:
+  /// **'Mistress'**
+  String get titleMistress;
+
+  /// No description provided for @titleDominant.
+  ///
+  /// In es, this message translates to:
+  /// **'Dominant'**
+  String get titleDominant;
+
+  /// No description provided for @titleDominatrix.
+  ///
+  /// In es, this message translates to:
+  /// **'Dominatrix'**
+  String get titleDominatrix;
+
+  /// No description provided for @titleDaddy.
+  ///
+  /// In es, this message translates to:
+  /// **'Daddy'**
+  String get titleDaddy;
+
+  /// No description provided for @titleMommy.
+  ///
+  /// In es, this message translates to:
+  /// **'Mommy'**
+  String get titleMommy;
+
+  /// No description provided for @titleCustom.
+  ///
+  /// In es, this message translates to:
+  /// **'Otro…'**
+  String get titleCustom;
+
+  /// No description provided for @titleCustomField.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu término'**
+  String get titleCustomField;
+
+  /// No description provided for @setupSubKindQ.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Solo sub o mascota?'**
+  String get setupSubKindQ;
+
+  /// No description provided for @subOnly.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo sub'**
+  String get subOnly;
+
+  /// No description provided for @subPet.
+  ///
+  /// In es, this message translates to:
+  /// **'Mascota'**
+  String get subPet;
+
+  /// No description provided for @setupPetKindQ.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Qué mascota?'**
+  String get setupPetKindQ;
+
+  /// No description provided for @petPuppy.
+  ///
+  /// In es, this message translates to:
+  /// **'Puppy'**
+  String get petPuppy;
+
+  /// No description provided for @petBunny.
+  ///
+  /// In es, this message translates to:
+  /// **'Bunny'**
+  String get petBunny;
+
+  /// No description provided for @petKitty.
+  ///
+  /// In es, this message translates to:
+  /// **'Kitty'**
+  String get petKitty;
+
+  /// No description provided for @setupNickname.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre en el rol (opcional)'**
+  String get setupNickname;
+
+  /// No description provided for @setupMorePeople.
+  ///
+  /// In es, this message translates to:
+  /// **'Más adelante podéis añadir más personas en Personas y perfiles.'**
+  String get setupMorePeople;
+
+  /// No description provided for @personTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Título (Master, Daddy, Puppy…)'**
+  String get personTitle;
 }
 
 class _AppLocalizationsDelegate

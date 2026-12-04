@@ -1104,4 +1104,71 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ruleHistory => 'Previous versions';
+
+  @override
+  String get roleDom => 'Dom';
+
+  @override
+  String get roleSub => 'Sub';
+
+  @override
+  String get setupAreYou => 'Are you a Dom or a sub?';
+
+  @override
+  String get setupDomTitleQ => 'What do you like to be called?';
+
+  @override
+  String get titleMaster => 'Master';
+
+  @override
+  String get titleMistress => 'Mistress';
+
+  @override
+  String get titleDominant => 'Dominant';
+
+  @override
+  String get titleDominatrix => 'Dominatrix';
+
+  @override
+  String get titleDaddy => 'Daddy';
+
+  @override
+  String get titleMommy => 'Mommy';
+
+  @override
+  String get titleCustom => 'Other…';
+
+  @override
+  String get titleCustomField => 'Your term';
+
+  @override
+  String get setupSubKindQ => 'Just a sub, or a pet?';
+
+  @override
+  String get subOnly => 'Just a sub';
+
+  @override
+  String get subPet => 'Pet';
+
+  @override
+  String get setupPetKindQ => 'Which pet?';
+
+  @override
+  String get petPuppy => 'Puppy';
+
+  @override
+  String get petBunny => 'Bunny';
+
+  @override
+  String get petKitty => 'Kitty';
+
+  @override
+  String get setupNickname => 'Role name (optional)';
+
+  @override
+  String get setupMorePeople =>
+      'You can add more people later in People & profiles.';
+
+  @override
+  String get personTitle => 'Title (Master, Daddy, Puppy…)';
 }
