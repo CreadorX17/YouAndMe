@@ -135,7 +135,7 @@
   },
   "homeDynamicFallback": "Nuestra dinámica",
   "homeRituals": "Obligatorias de hoy",
-  "homeStreak": "Racha de {n} días",
+  "homeStreak": "{n, plural, =1{Racha de 1 día} other{Racha de {n} días}}",
   "@homeStreak": {
     "placeholders": {
       "n": {
@@ -165,7 +165,7 @@
   "homeForToday": "Para hoy",
   "homeSeeAll": "Ver todo",
   "homeNothingToday": "No hay tareas para hoy.",
-  "homePendingReviews": "{n} por revisar",
+  "homePendingReviews": "{n, plural, =1{1 por revisar} other{{n} por revisar}}",
   "@homePendingReviews": {
     "placeholders": {
       "n": {
@@ -173,7 +173,7 @@
       }
     }
   },
-  "homeProposals": "{n} propuestas",
+  "homeProposals": "{n, plural, =1{1 propuesta} other{{n} propuestas}}",
   "@homeProposals": {
     "placeholders": {
       "n": {
