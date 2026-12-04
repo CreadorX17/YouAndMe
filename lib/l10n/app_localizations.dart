@@ -1915,6 +1915,132 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Si hoy no estás bien, puedes poner el semáforo en amarillo o rojo.'**
   String get lowMoodNote;
+
+  /// No description provided for @consentTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Consentimiento'**
+  String get consentTitle;
+
+  /// No description provided for @consentIntro.
+  ///
+  /// In es, this message translates to:
+  /// **'Cada persona responde por sí misma. Un «no» siempre se respeta y se puede cambiar cuando quieras.'**
+  String get consentIntro;
+
+  /// No description provided for @consentNo.
+  ///
+  /// In es, this message translates to:
+  /// **'No'**
+  String get consentNo;
+
+  /// No description provided for @consentMaybe.
+  ///
+  /// In es, this message translates to:
+  /// **'Quizá'**
+  String get consentMaybe;
+
+  /// No description provided for @consentYes.
+  ///
+  /// In es, this message translates to:
+  /// **'Sí'**
+  String get consentYes;
+
+  /// No description provided for @consentAddItem.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir tema'**
+  String get consentAddItem;
+
+  /// No description provided for @consentItemField.
+  ///
+  /// In es, this message translates to:
+  /// **'Tema o práctica'**
+  String get consentItemField;
+
+  /// No description provided for @consentEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no hay temas. Añade los que queráis hablar.'**
+  String get consentEmpty;
+
+  /// No description provided for @consentSuggest.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir ideas básicas'**
+  String get consentSuggest;
+
+  /// No description provided for @consentStatusYes.
+  ///
+  /// In es, this message translates to:
+  /// **'Ambas partes: sí'**
+  String get consentStatusYes;
+
+  /// No description provided for @consentStatusMaybe.
+  ///
+  /// In es, this message translates to:
+  /// **'Hay un «quizá»: hablarlo'**
+  String get consentStatusMaybe;
+
+  /// No description provided for @consentStatusNo.
+  ///
+  /// In es, this message translates to:
+  /// **'Hay un «no»: no se hace'**
+  String get consentStatusNo;
+
+  /// No description provided for @consentStatusPending.
+  ///
+  /// In es, this message translates to:
+  /// **'Falta responder'**
+  String get consentStatusPending;
+
+  /// No description provided for @sugCollar.
+  ///
+  /// In es, this message translates to:
+  /// **'Collar'**
+  String get sugCollar;
+
+  /// No description provided for @sugLeash.
+  ///
+  /// In es, this message translates to:
+  /// **'Correa'**
+  String get sugLeash;
+
+  /// No description provided for @sugPetNames.
+  ///
+  /// In es, this message translates to:
+  /// **'Apodos de mascota'**
+  String get sugPetNames;
+
+  /// No description provided for @sugCrawling.
+  ///
+  /// In es, this message translates to:
+  /// **'Moverse a cuatro patas'**
+  String get sugCrawling;
+
+  /// No description provided for @sugHeadspace.
+  ///
+  /// In es, this message translates to:
+  /// **'Entrar en el rol de mascota'**
+  String get sugHeadspace;
+
+  /// No description provided for @sugPhotos.
+  ///
+  /// In es, this message translates to:
+  /// **'Fotos o vídeos (solo para vosotros)'**
+  String get sugPhotos;
+
+  /// No description provided for @sugPublic.
+  ///
+  /// In es, this message translates to:
+  /// **'Juego en público discreto'**
+  String get sugPublic;
+
+  /// No description provided for @sugTreats.
+  ///
+  /// In es, this message translates to:
+  /// **'Premios con comida'**
+  String get sugTreats;
 }
 
 class _AppLocalizationsDelegate

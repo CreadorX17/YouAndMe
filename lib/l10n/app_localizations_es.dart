@@ -979,4 +979,68 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get lowMoodNote =>
       'Si hoy no estás bien, puedes poner el semáforo en amarillo o rojo.';
+
+  @override
+  String get consentTitle => 'Consentimiento';
+
+  @override
+  String get consentIntro =>
+      'Cada persona responde por sí misma. Un «no» siempre se respeta y se puede cambiar cuando quieras.';
+
+  @override
+  String get consentNo => 'No';
+
+  @override
+  String get consentMaybe => 'Quizá';
+
+  @override
+  String get consentYes => 'Sí';
+
+  @override
+  String get consentAddItem => 'Añadir tema';
+
+  @override
+  String get consentItemField => 'Tema o práctica';
+
+  @override
+  String get consentEmpty => 'Aún no hay temas. Añade los que queráis hablar.';
+
+  @override
+  String get consentSuggest => 'Añadir ideas básicas';
+
+  @override
+  String get consentStatusYes => 'Ambas partes: sí';
+
+  @override
+  String get consentStatusMaybe => 'Hay un «quizá»: hablarlo';
+
+  @override
+  String get consentStatusNo => 'Hay un «no»: no se hace';
+
+  @override
+  String get consentStatusPending => 'Falta responder';
+
+  @override
+  String get sugCollar => 'Collar';
+
+  @override
+  String get sugLeash => 'Correa';
+
+  @override
+  String get sugPetNames => 'Apodos de mascota';
+
+  @override
+  String get sugCrawling => 'Moverse a cuatro patas';
+
+  @override
+  String get sugHeadspace => 'Entrar en el rol de mascota';
+
+  @override
+  String get sugPhotos => 'Fotos o vídeos (solo para vosotros)';
+
+  @override
+  String get sugPublic => 'Juego en público discreto';
+
+  @override
+  String get sugTreats => 'Premios con comida';
 }

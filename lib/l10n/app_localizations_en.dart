@@ -979,4 +979,69 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get lowMoodNote =>
       'If you\'re not okay today, you can set the traffic light to yellow or red.';
+
+  @override
+  String get consentTitle => 'Consent';
+
+  @override
+  String get consentIntro =>
+      'Everyone answers for themselves. A “no” is always respected and can be changed any time.';
+
+  @override
+  String get consentNo => 'No';
+
+  @override
+  String get consentMaybe => 'Maybe';
+
+  @override
+  String get consentYes => 'Yes';
+
+  @override
+  String get consentAddItem => 'Add topic';
+
+  @override
+  String get consentItemField => 'Topic or practice';
+
+  @override
+  String get consentEmpty =>
+      'No topics yet. Add the ones you want to talk about.';
+
+  @override
+  String get consentSuggest => 'Add basic ideas';
+
+  @override
+  String get consentStatusYes => 'Everyone: yes';
+
+  @override
+  String get consentStatusMaybe => 'There\'s a “maybe”: talk about it';
+
+  @override
+  String get consentStatusNo => 'There\'s a “no”: don\'t do it';
+
+  @override
+  String get consentStatusPending => 'Waiting for answers';
+
+  @override
+  String get sugCollar => 'Collar';
+
+  @override
+  String get sugLeash => 'Leash';
+
+  @override
+  String get sugPetNames => 'Pet names';
+
+  @override
+  String get sugCrawling => 'Moving on all fours';
+
+  @override
+  String get sugHeadspace => 'Going into pet headspace';
+
+  @override
+  String get sugPhotos => 'Photos or video (just for you two)';
+
+  @override
+  String get sugPublic => 'Discreet public play';
+
+  @override
+  String get sugTreats => 'Food treats';
 }
