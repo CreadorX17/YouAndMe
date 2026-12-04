@@ -180,43 +180,101 @@ class LedgerEntry {
       at: jDate(j, 'at'));
 }
 
+/// Comentario corto sobre un premio o una consecuencia.
+class Note {
+  Note({String? id, required this.authorId, required this.text, DateTime? at})
+      : id = id ?? newId(),
+        at = at ?? DateTime.now();
+  final String id, authorId, text;
+  final DateTime at;
+  Map<String, dynamic> toJson() => {'id': id, 'authorId': authorId, 'text': text, 'at': at.toIso8601String()};
+  factory Note.fromJson(Map<String, dynamic> j) =>
+      Note(id: jStr(j, 'id'), authorId: jStr(j, 'authorId'), text: jStr(j, 'text'), at: jDate(j, 'at'));
+}
+
 class Reward {
-  Reward({String? id, required this.title, this.description = '', this.emoji = '🦴', this.cost = 5})
-      : id = id ?? newId();
+  Reward({
+    String? id,
+    required this.title,
+    this.description = '',
+    this.emoji = '🦴',
+    this.cost = 5,
+    this.proposed = false,
+    this.authorId = '',
+    List<Note>? notes,
+  })  : id = id ?? newId(),
+        notes = notes ?? [];
   final String id;
   String title, description, emoji;
   int cost;
-  Map<String, dynamic> toJson() =>
-      {'id': id, 'title': title, 'description': description, 'emoji': emoji, 'cost': cost};
+  bool proposed; // sugerido por quien obedece, pendiente de que el Dom ponga el coste
+  String authorId;
+  List<Note> notes;
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'title': title,
+        'description': description,
+        'emoji': emoji,
+        'cost': cost,
+        'proposed': proposed,
+        'authorId': authorId,
+        'notes': notes.map((n) => n.toJson()).toList(),
+      };
   factory Reward.fromJson(Map<String, dynamic> j) => Reward(
       id: jStr(j, 'id'),
       title: jStr(j, 'title'),
       description: jStr(j, 'description'),
       emoji: jStr(j, 'emoji', '🦴'),
-      cost: jInt(j, 'cost', 5));
+      cost: jInt(j, 'cost', 5),
+      proposed: jBool(j, 'proposed'),
+      authorId: jStr(j, 'authorId'),
+      notes: jList(j, 'notes', Note.fromJson));
 }
 
-/// Corrección acordada de antemano (nunca improvisada).
+/// Corrección acordada de antemano (nunca improvisada). Solo se aplica si la persona la aceptó.
 class Consequence {
-  Consequence({String? id, required this.title, this.description = '', this.penalty = 0, this.intensity = 1})
-      : id = id ?? newId();
+  Consequence({
+    String? id,
+    required this.title,
+    this.description = '',
+    this.penalty = 0,
+    this.intensity = 1,
+    this.proposed = false,
+    this.authorId = '',
+    List<String>? agreedBy,
+    List<Note>? notes,
+  })  : id = id ?? newId(),
+        agreedBy = agreedBy ?? [],
+        notes = notes ?? [];
   final String id;
   String title, description;
   int penalty; // puntos que se restan (0 = ninguno)
   int intensity; // 1 suave – 3 fuerte
+  bool proposed; // sugerida por quien obedece
+  String authorId;
+  List<String> agreedBy; // personas que la aceptaron de antemano
+  List<Note> notes;
   Map<String, dynamic> toJson() => {
         'id': id,
         'title': title,
         'description': description,
         'penalty': penalty,
-        'intensity': intensity
+        'intensity': intensity,
+        'proposed': proposed,
+        'authorId': authorId,
+        'agreedBy': agreedBy,
+        'notes': notes.map((n) => n.toJson()).toList(),
       };
   factory Consequence.fromJson(Map<String, dynamic> j) => Consequence(
       id: jStr(j, 'id'),
       title: jStr(j, 'title'),
       description: jStr(j, 'description'),
       penalty: jInt(j, 'penalty'),
-      intensity: jInt(j, 'intensity', 1));
+      intensity: jInt(j, 'intensity', 1),
+      proposed: jBool(j, 'proposed'),
+      authorId: jStr(j, 'authorId'),
+      agreedBy: jStrList(j, 'agreedBy'),
+      notes: jList(j, 'notes', Note.fromJson));
 }
 
 // ───────────────────────── Entrenamiento ─────────────────────────
