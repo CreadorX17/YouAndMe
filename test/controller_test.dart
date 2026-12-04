@@ -201,4 +201,38 @@ void main() {
     expect(cons.penalty, 0);
     expect(c.applyConsequence(cons, pet.id), ActionError.notAllowed);
   });
+
+  test('gear needs cleaning when never cleaned or after two weeks', () {
+    final g = GearItem(name: 'Collar');
+    expect(c.needsCleaning(g), isTrue);
+    c.markCleaned(g);
+    expect(c.needsCleaning(g), isFalse);
+    expect(c.needsCleaning(g, now: DateTime.now().add(const Duration(days: 15))), isTrue);
+  });
+
+  test('scenes split into upcoming and past and cannot be completed on red', () {
+    final soon = Scene(title: 'Soon', date: DateTime.now().add(const Duration(days: 2)));
+    final old = Scene(title: 'Old', date: DateTime.now().subtract(const Duration(days: 3)));
+    c.addScene(soon);
+    c.addScene(old);
+    expect(c.upcomingScenes().map((s) => s.title), ['Soon']);
+    expect(c.pastScenes().map((s) => s.title), ['Old']);
+    c.setPause('red');
+    expect(c.completeScene(soon, rating: 5), ActionError.pausedRed);
+    c.resume();
+    expect(c.completeScene(soon, rating: 9), isNull);
+    expect(soon.rating, 5);
+    expect(c.upcomingScenes(), isEmpty);
+  });
+
+  test('calendar lists scenes and one-off tasks of a day but not cancelled scenes', () {
+    final day = DateTime.now().add(const Duration(days: 4));
+    final s = Scene(title: 'A', date: day);
+    c.addScene(s);
+    c.data.tasks.add(TaskItem(title: 'Once', assigneeId: pet.id, recurrence: 'once', dueDay: day));
+    expect(c.scenesOn(day).length, 1);
+    expect(c.onceTasksOn(day).length, 1);
+    c.cancelScene(s);
+    expect(c.scenesOn(day), isEmpty);
+  });
 }
