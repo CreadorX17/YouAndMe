@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/app_localizations.dart';
 import '../Models/util.dart';
 
 class Opt {
@@ -34,7 +35,7 @@ Future<Map<String, dynamic>?> showFormSheet(
   BuildContext context, {
   required String title,
   required List<FieldSpec> fields,
-  String saveLabel = 'Guardar',
+  String? saveLabel,
   bool canDelete = false,
 }) {
   return showModalBottomSheet<Map<String, dynamic>>(
@@ -48,7 +49,8 @@ Future<Map<String, dynamic>?> showFormSheet(
 
 class _FormSheet extends StatefulWidget {
   const _FormSheet({required this.title, required this.fields, required this.saveLabel, required this.canDelete});
-  final String title, saveLabel;
+  final String title;
+  final String? saveLabel;
   final List<FieldSpec> fields;
   final bool canDelete;
   @override
@@ -100,7 +102,7 @@ class _FormSheetState extends State<_FormSheet> {
         case FieldKind.text:
         case FieldKind.multiline:
           final t = ctrls[f.key]!.text.trim();
-          if (f.required && t.isEmpty) return setState(() => error = 'Falta: ${f.label}');
+          if (f.required && t.isEmpty) return setState(() => error = AppLocalizations.of(context).missingField(f.label));
           out[f.key] = t;
         case FieldKind.number:
           out[f.key] = int.tryParse(ctrls[f.key]!.text.trim()) ?? 0;
@@ -147,7 +149,7 @@ class _FormSheetState extends State<_FormSheet> {
           textCapitalization: TextCapitalization.sentences,
           decoration: InputDecoration(
             labelText: f.label + (f.required ? ' *' : ''),
-            hintText: f.kind == FieldKind.tags ? (f.hint ?? 'Separadas por comas') : f.hint,
+            hintText: f.kind == FieldKind.tags ? (f.hint) : f.hint,
           ),
         );
       case FieldKind.choice:
@@ -185,7 +187,7 @@ class _FormSheetState extends State<_FormSheet> {
         return ListTile(
           contentPadding: EdgeInsets.zero,
           title: Text(f.label),
-          subtitle: Text(d == null ? 'Sin fecha' : fmtDate(d)),
+          subtitle: Text(d == null ? AppLocalizations.of(context).none : fmtDate(d)),
           trailing: Row(mainAxisSize: MainAxisSize.min, children: [
             if (d != null) IconButton(icon: const Icon(Icons.clear), onPressed: () => setState(() => values[f.key] = null)),
             const Icon(Icons.calendar_today_outlined),
@@ -215,13 +217,13 @@ class _FormSheetState extends State<_FormSheet> {
               TextButton.icon(
                 onPressed: () => Navigator.pop(context, {deleteKey: true}),
                 icon: const Icon(Icons.delete_outline),
-                label: const Text('Eliminar'),
+                label: Text(AppLocalizations.of(context).delete),
                 style: TextButton.styleFrom(foregroundColor: Theme.of(context).colorScheme.error),
               ),
             const Spacer(),
-            TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancelar')),
+            TextButton(onPressed: () => Navigator.pop(context), child: Text(AppLocalizations.of(context).cancel)),
             const SizedBox(width: 8),
-            FilledButton(onPressed: _save, child: Text(widget.saveLabel)),
+            FilledButton(onPressed: _save, child: Text(widget.saveLabel ?? AppLocalizations.of(context).save)),
           ]),
         ]),
       ),
@@ -229,15 +231,15 @@ class _FormSheetState extends State<_FormSheet> {
   }
 }
 
-Future<bool> confirm(BuildContext context, String title, String body, {String ok = 'Confirmar'}) async {
+Future<bool> confirm(BuildContext context, String title, String body, {String? ok}) async {
   final r = await showDialog<bool>(
     context: context,
     builder: (c) => AlertDialog(
       title: Text(title),
       content: Text(body),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancelar')),
-        FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(ok)),
+        TextButton(onPressed: () => Navigator.pop(c, false), child: Text(AppLocalizations.of(c).cancel)),
+        FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(ok ?? AppLocalizations.of(c).confirm)),
       ],
     ),
   );
