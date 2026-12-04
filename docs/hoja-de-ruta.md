@@ -15,7 +15,9 @@
 - [x] Controlador con descuentos automáticos y propuestas
 - [x] Tema pastel y estrella de puntos
 - [x] Gráficas propias (línea, barras, anillo)
-- [ ] Localización es/en
-- [ ] Navegación adaptable
-- [ ] Inicio, Tareas, Entrenar, Premios, Resumen, Seguridad
-- [ ] Pruebas
+- [x] Localización es/en
+- [x] Navegación adaptable (barra inferior / lateral desde 840 px)
+- [x] Inicio, Tareas, Entrenar, Premios, Resumen, Seguridad, Ajustes
+- [x] Pruebas de lógica y de arranque
+- [ ] Gestión de perfiles (editar personas, añadir más)
+- [ ] Probar en Android y pulir detalles visuales
