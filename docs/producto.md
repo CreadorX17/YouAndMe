@@ -40,3 +40,10 @@ Check-in · Diario · Consentimiento · Escenas y aftercare · Accesorios · Cal
 Perfil de la mascota (con la ilustración que dibujará la propia usuaria).
 
 El estado de cada módulo está en [hoja-de-ruta.md](hoja-de-ruta.md).
+
+## Premios y consecuencias (idea de la pareja)
+
+- Biblioteca de **ideas** de premios y de consecuencias para inspirarse; se añaden con un toque y se ajustan.
+- Se pueden crear premios y consecuencias propios y **comentarlos** entre ambos.
+- Quien obedece puede **sugerir** premios y consecuencias; el Dom decide el coste, los puntos y la intensidad.
+- Las consecuencias son **realistas y pactadas**: solo se aplican si la persona las aceptó de antemano, solo las aplica quien guía, piden confirmación y nunca se aplican durante una pausa (amarilla o roja).
