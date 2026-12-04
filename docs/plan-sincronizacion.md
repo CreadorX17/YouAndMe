@@ -1,0 +1,70 @@
+# Plan de sincronización (fase 2)
+
+Objetivo: que cada persona use su móvil (o el navegador en PC) y vean los mismos datos casi al instante, sin perder el uso sin conexión.
+
+## Servicio: Supabase
+
+- **Auth** con correo y contraseña. **Postgres** con seguridad por filas (RLS). **Realtime** para cambios en vivo. **Storage** para fotos y vídeos de prueba (fase 3).
+- Plan **gratuito** de la organización actual: sin coste. Límites relevantes: 500 MB de base de datos, 1 GB de archivos y la pausa automática del proyecto tras una semana sin actividad (con uso diario no ocurre; si pasa, se reactiva con un clic).
+- Solo la clave pública (anon/publishable) va en la app. La clave de servicio no sale nunca del servidor.
+
+## Modelo de datos
+
+| Tabla | Contenido |
+|---|---|
+| `dynamics` | Una dinámica (grupo): nombre, creador. |
+| `memberships` | Cuenta ↔ dinámica ↔ persona del grupo, con su rol (Dom, sub…). Un Dom puede tener varios subs y al revés. |
+| `invites` | Código de invitación de un solo uso con caducidad. |
+| `records` | Un registro por elemento: `dynamic_id`, `collection`, `id`, `data jsonb`, `updated_at`, `updated_by`, `deleted`. |
+
+Usar `records` genérico evita una migración por cada campo nuevo y encaja con los modelos JSON que ya existen.
+
+## Sincronización (primero local, luego nube)
+
+- La app sigue siendo la fuente de verdad en el dispositivo: todo funciona sin red y los cambios se encolan.
+- **Subida:** los registros modificados desde la última sincronización. **Bajada:** cambios del servidor desde el último cursor, más Realtime para los nuevos.
+- **Conflictos:** gana la última escritura por registro (hora del servidor). Los borrados son marcas (`deleted`) para que se propaguen.
+
+### Cambios previos en la app (sin ellos habría errores)
+
+1. **Libro de puntos solo añade.** Ya es así; se fusiona por `id` y el saldo se calcula, nunca se guarda.
+2. **Descuentos automáticos con `id` determinista** (`penalty:{tarea}:{día}`): hoy cada móvil ejecutaría `processMissed` y se duplicarían los descuentos. Con id fijo, el segundo se descarta al fusionar.
+3. **Cumplimientos fuera de la tarea.** Hoy van dentro de `TaskItem`; si el Dom edita la tarea mientras el sub la marca, uno pisaría al otro. Pasan a ser registros propios.
+4. Cada modelo gana `updatedAt` y `deleted`.
+
+## Seguridad y privacidad
+
+- RLS en todas las tablas: solo ven y escriben las personas de esa dinámica.
+- Permisos en el servidor, no solo en la app: el sub solo puede **insertar propuestas** (tareas, premios, consecuencias); el resto solo lo escribe quien guía. Las consecuencias solo se aplican si la persona las aceptó (ya lo comprueba la app; se repite en el servidor).
+- **Diario privado:** las notas no compartidas **no se suben** (se quedan en el dispositivo) hasta que decidamos cifrarlas de extremo a extremo.
+- El PIN y la huella nunca salen del dispositivo. La sesión se guarda en el almacén seguro del sistema.
+- Invitaciones: código aleatorio de un solo uso, caduca en 48 h, se canjea con una función del servidor.
+- Derechos: **exportar** todos mis datos y **borrar la cuenta** (borra también sus datos de la dinámica).
+- Solo mayores de 18 años (aviso ya presente en la configuración inicial).
+
+## Fases y commits previstos
+
+| Paso | Contenido |
+|---|---|
+| 2.1 | Preparar modelos: `updatedAt`, `deleted`, ids deterministas, cumplimientos como registros. Tests. |
+| 2.2 | Esquema SQL, RLS y pruebas de las políticas (migraciones versionadas en `supabase/`). |
+| 2.3 | Pantallas de cuenta: registro, entrada, recuperar contraseña. Modo sin cuenta sigue disponible. |
+| 2.4 | Crear dinámica, invitar y unirse con código. |
+| 2.5 | Motor de sincronización con cola sin conexión. |
+| 2.6 | Realtime y estado de conexión en la interfaz. |
+| 2.7 | Tests de conflictos (dos móviles editando a la vez). |
+| 2.8 | Exportar datos y borrar cuenta. |
+
+## Decisiones pendientes (propuesta entre paréntesis)
+
+1. Crear el proyecto de Supabase en la organización actual, plan gratuito (**sí**).
+2. Región del servidor (la más cercana a vosotras).
+3. Confirmación del correo al registrarse (**activada**).
+4. Diario privado: solo local por ahora (**sí**) o cifrado y sincronizado.
+5. Una cuenta puede estar en una o en varias dinámicas (**una**, por simplicidad).
+6. Seguir permitiendo usar la app sin cuenta, solo en local (**sí**).
+
+## Requisitos técnicos
+
+- Para compilar con plugins en Windows hay que activar el **Modo de desarrollador** (ajuste de Windows).
+- Dependencias nuevas: `supabase_flutter` y almacenamiento seguro de la sesión.
