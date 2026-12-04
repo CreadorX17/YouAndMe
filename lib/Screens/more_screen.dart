@@ -23,11 +23,11 @@ final List<MoreModule> moreModules = [
   MoreModule('rules', Icons.gavel_rounded, (l) => l.modRules, route: Routes.rules),
   MoreModule('consequences', Icons.rule_rounded, (l) => l.modConsequences, route: Routes.consequences),
   MoreModule('consent', Icons.handshake_rounded, (l) => l.modConsent, route: Routes.consent),
-  MoreModule('scenes', Icons.theater_comedy_rounded, (l) => l.modScenes),
+  MoreModule('scenes', Icons.theater_comedy_rounded, (l) => l.modScenes, route: Routes.scenes),
   MoreModule('diary', Icons.menu_book_rounded, (l) => l.modDiary, route: Routes.diary),
   MoreModule('checkin', Icons.favorite_rounded, (l) => l.modCheckin, route: Routes.checkin),
-  MoreModule('gear', Icons.checkroom_rounded, (l) => l.modGear),
-  MoreModule('calendar', Icons.calendar_month_rounded, (l) => l.modCalendar),
+  MoreModule('gear', Icons.checkroom_rounded, (l) => l.modGear, route: Routes.gear),
+  MoreModule('calendar', Icons.calendar_month_rounded, (l) => l.modCalendar, route: Routes.calendar),
   MoreModule('chat', Icons.chat_bubble_rounded, (l) => l.modChat),
 ];
 
