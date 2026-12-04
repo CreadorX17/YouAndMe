@@ -323,5 +323,31 @@
   "sugHeadspace": "Going into pet headspace",
   "sugPhotos": "Photos or video (just for you two)",
   "sugPublic": "Discreet public play",
-  "sugTreats": "Food treats"
+  "sugTreats": "Food treats",
+  "rulesTitle": "Protocols & agreement",
+  "rulesIntro": "Your dynamic's agreements. If the text changes, everyone must accept again.",
+  "newRule": "New protocol",
+  "editRule": "Edit protocol",
+  "ruleTitleField": "Title",
+  "ruleTextField": "Agreement text",
+  "ruleVersion": "Version {n}",
+  "ruleAccept": "Accept",
+  "ruleAccepted": "Accepted",
+  "ruleWaiting": "Waiting to accept: {names}",
+  "ruleEmpty": "No protocols yet. The handler can write the first one.",
+  "ruleHistory": "Previous versions",
+  "@ruleVersion": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@ruleWaiting": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  }
 }

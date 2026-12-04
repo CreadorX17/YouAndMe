@@ -518,5 +518,31 @@
   "sugHeadspace": "Entrar en el rol de mascota",
   "sugPhotos": "Fotos o vídeos (solo para vosotros)",
   "sugPublic": "Juego en público discreto",
-  "sugTreats": "Premios con comida"
+  "sugTreats": "Premios con comida",
+  "rulesTitle": "Protocolos y contrato",
+  "rulesIntro": "Acuerdos de vuestra dinámica. Si cambia el texto, hay que volver a aceptarlo.",
+  "newRule": "Nuevo protocolo",
+  "editRule": "Editar protocolo",
+  "ruleTitleField": "Título",
+  "ruleTextField": "Texto del acuerdo",
+  "ruleVersion": "Versión {n}",
+  "ruleAccept": "Aceptar",
+  "ruleAccepted": "Aceptado",
+  "ruleWaiting": "Falta aceptar: {names}",
+  "ruleEmpty": "Aún no hay protocolos. Quien guía puede escribir el primero.",
+  "ruleHistory": "Versiones anteriores",
+  "@ruleVersion": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@ruleWaiting": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  }
 }

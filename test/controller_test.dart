@@ -146,4 +146,20 @@ void main() {
     c.setConsent(pet.id, item.id, 2);
     expect(c.consentStatus(item.id), 'yes');
   });
+
+  test('editing a rule bumps its version and asks for acceptance again', () {
+    final r = Rule(title: 'Greeting', text: 'v1');
+    expect(c.addRule(r), isNull);
+    c.acceptRule(r, pet.id);
+    expect(c.pendingRulesFor(pet.id), isEmpty);
+    c.editRule(r, title: 'Greeting', text: 'v2');
+    expect(r.version, 2);
+    expect(r.history.single.text, 'v1');
+    expect(c.pendingRulesFor(pet.id), [r]);
+  });
+
+  test('only the handler can write rules', () {
+    c.setActiveMember(pet.id);
+    expect(c.addRule(Rule(title: 'x', text: 'y')), ActionError.notAllowed);
+  });
 }

@@ -509,6 +509,45 @@ class AppController extends ChangeNotifier {
     return levels.contains(1) ? 'maybe' : 'yes';
   }
 
+  // ───────────── protocolos y contrato ─────────────
+  /// Solo quien guía redacta o cambia protocolos.
+  ActionError? addRule(Rule r) {
+    if (!activeIsHandler) return ActionError.notAllowed;
+    data.rules.add(r);
+    commit();
+    return null;
+  }
+
+  /// Si cambia el texto sube la versión, se guarda la anterior y todas las personas deben volver a aceptar.
+  ActionError? editRule(Rule r, {required String title, required String text}) {
+    if (!activeIsHandler) return ActionError.notAllowed;
+    if (text != r.text) {
+      r.history.add(RuleVersion(version: r.version, text: r.text));
+      r.version += 1;
+      r.acceptedBy = [];
+    }
+    r
+      ..title = title
+      ..text = text;
+    commit();
+    return null;
+  }
+
+  void deleteRule(String id) {
+    if (!activeIsHandler) return;
+    data.rules.removeWhere((r) => r.id == id);
+    commit();
+  }
+
+  void acceptRule(Rule r, String memberId) {
+    if (!r.acceptedBy.contains(memberId)) {
+      r.acceptedBy.add(memberId);
+      commit();
+    }
+  }
+
+  List<Rule> pendingRulesFor(String memberId) => data.rules.where((r) => !r.acceptedBy.contains(memberId)).toList();
+
   // ───────────── seguridad de la app ─────────────
   void setPin(String? pin) {
     if (pin == null) {

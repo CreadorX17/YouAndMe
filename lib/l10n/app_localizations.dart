@@ -2041,6 +2041,78 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Premios con comida'**
   String get sugTreats;
+
+  /// No description provided for @rulesTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Protocolos y contrato'**
+  String get rulesTitle;
+
+  /// No description provided for @rulesIntro.
+  ///
+  /// In es, this message translates to:
+  /// **'Acuerdos de vuestra dinámica. Si cambia el texto, hay que volver a aceptarlo.'**
+  String get rulesIntro;
+
+  /// No description provided for @newRule.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo protocolo'**
+  String get newRule;
+
+  /// No description provided for @editRule.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar protocolo'**
+  String get editRule;
+
+  /// No description provided for @ruleTitleField.
+  ///
+  /// In es, this message translates to:
+  /// **'Título'**
+  String get ruleTitleField;
+
+  /// No description provided for @ruleTextField.
+  ///
+  /// In es, this message translates to:
+  /// **'Texto del acuerdo'**
+  String get ruleTextField;
+
+  /// No description provided for @ruleVersion.
+  ///
+  /// In es, this message translates to:
+  /// **'Versión {n}'**
+  String ruleVersion(int n);
+
+  /// No description provided for @ruleAccept.
+  ///
+  /// In es, this message translates to:
+  /// **'Aceptar'**
+  String get ruleAccept;
+
+  /// No description provided for @ruleAccepted.
+  ///
+  /// In es, this message translates to:
+  /// **'Aceptado'**
+  String get ruleAccepted;
+
+  /// No description provided for @ruleWaiting.
+  ///
+  /// In es, this message translates to:
+  /// **'Falta aceptar: {names}'**
+  String ruleWaiting(String names);
+
+  /// No description provided for @ruleEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no hay protocolos. Quien guía puede escribir el primero.'**
+  String get ruleEmpty;
+
+  /// No description provided for @ruleHistory.
+  ///
+  /// In es, this message translates to:
+  /// **'Versiones anteriores'**
+  String get ruleHistory;
 }
 
 class _AppLocalizationsDelegate
