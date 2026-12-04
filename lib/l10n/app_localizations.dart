@@ -503,7 +503,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeStreak.
   ///
   /// In es, this message translates to:
-  /// **'Racha de {n} días'**
+  /// **'{n, plural, =1{Racha de 1 día} other{Racha de {n} días}}'**
   String homeStreak(int n);
 
   /// No description provided for @homeLevel.
@@ -539,13 +539,13 @@ abstract class AppLocalizations {
   /// No description provided for @homePendingReviews.
   ///
   /// In es, this message translates to:
-  /// **'{n} por revisar'**
+  /// **'{n, plural, =1{1 por revisar} other{{n} por revisar}}'**
   String homePendingReviews(int n);
 
   /// No description provided for @homeProposals.
   ///
   /// In es, this message translates to:
-  /// **'{n} propuestas'**
+  /// **'{n, plural, =1{1 propuesta} other{{n} propuestas}}'**
   String homeProposals(int n);
 
   /// No description provided for @homeNoPets.
