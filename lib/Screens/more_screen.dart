@@ -18,6 +18,7 @@ final List<MoreModule> moreModules = [
   MoreModule('rewards', Icons.card_giftcard_rounded, (l) => l.modRewards, route: Routes.rewards),
   MoreModule('safety', Icons.traffic_rounded, (l) => l.trafficLight, route: Routes.safety),
   MoreModule('settings', Icons.settings_rounded, (l) => l.modSettings, route: Routes.settings),
+  MoreModule('people', Icons.groups_rounded, (l) => l.profilesTitle, route: Routes.profiles),
   MoreModule('rules', Icons.gavel_rounded, (l) => l.modRules),
   MoreModule('consent', Icons.handshake_rounded, (l) => l.modConsent),
   MoreModule('scenes', Icons.theater_comedy_rounded, (l) => l.modScenes),
@@ -26,7 +27,6 @@ final List<MoreModule> moreModules = [
   MoreModule('gear', Icons.checkroom_rounded, (l) => l.modGear),
   MoreModule('calendar', Icons.calendar_month_rounded, (l) => l.modCalendar),
   MoreModule('chat', Icons.chat_bubble_rounded, (l) => l.modChat),
-  MoreModule('profile', Icons.pets_rounded, (l) => l.modProfile),
 ];
 
 class MoreScreen extends StatelessWidget {
