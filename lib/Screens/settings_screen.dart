@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'package:provider/provider.dart';
+
+import '../Controllers/auth_controller.dart';
 import '../Models/presets.dart';
 import '../Theme/app_theme.dart';
 import '../Widgets/app_scope.dart';
@@ -34,6 +37,12 @@ class SettingsScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l.settingsTitle)),
       body: ListView(children: [
+        title(l.accountTitle),
+        ListTile(
+          leading: const Icon(Icons.account_circle_outlined),
+          title: Text(l.signedInAs(context.watch<AuthController>().email ?? '')),
+          trailing: TextButton(onPressed: () => context.read<AuthController>().signOut(), child: Text(l.signOut)),
+        ),
         title(l.language),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
