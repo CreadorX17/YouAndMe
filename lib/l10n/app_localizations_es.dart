@@ -1474,4 +1474,89 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get calendarTasks => 'Tareas puntuales';
+
+  @override
+  String get authTitle => 'Entra a YouAndMe';
+
+  @override
+  String get authSubtitle =>
+      'Necesitas una cuenta para usar la app y compartirla con tu pareja.';
+
+  @override
+  String get tabSignIn => 'Entrar';
+
+  @override
+  String get tabSignUp => 'Crear cuenta';
+
+  @override
+  String get emailField => 'Correo';
+
+  @override
+  String get passwordField => 'Contraseña';
+
+  @override
+  String get passwordHint => 'Mínimo 8 caracteres';
+
+  @override
+  String get signInButton => 'Entrar';
+
+  @override
+  String get signUpButton => 'Crear cuenta';
+
+  @override
+  String get googleButton => 'Continuar con Google';
+
+  @override
+  String get orDivider => 'o';
+
+  @override
+  String get forgotPassword => '¿Olvidaste tu contraseña?';
+
+  @override
+  String get resetSent => 'Te enviamos un correo para cambiar la contraseña.';
+
+  @override
+  String get confirmEmailSent =>
+      'Revisa tu correo y confirma la cuenta para entrar.';
+
+  @override
+  String get ageCheck => 'Tengo 18 años o más';
+
+  @override
+  String get ageRequired => 'Debes ser mayor de 18 años.';
+
+  @override
+  String get errInvalidCredentials => 'Correo o contraseña incorrectos.';
+
+  @override
+  String get errEmailNotConfirmed => 'Confirma tu correo antes de entrar.';
+
+  @override
+  String get errWeakPassword => 'La contraseña es demasiado débil.';
+
+  @override
+  String get errAlreadyRegistered => 'Ese correo ya tiene una cuenta.';
+
+  @override
+  String get errNetwork => 'Sin conexión con el servidor. Inténtalo de nuevo.';
+
+  @override
+  String get errUnknown => 'Algo salió mal. Inténtalo de nuevo.';
+
+  @override
+  String get signOut => 'Cerrar sesión';
+
+  @override
+  String get accountTitle => 'Cuenta';
+
+  @override
+  String signedInAs(String email) {
+    return 'Sesión iniciada como $email';
+  }
+
+  @override
+  String get emailInvalid => 'Escribe un correo válido.';
+
+  @override
+  String get passwordShort => 'La contraseña necesita al menos 8 caracteres.';
 }
