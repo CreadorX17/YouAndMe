@@ -1,0 +1,178 @@
+import 'entities.dart';
+import 'member.dart';
+import 'presets.dart';
+import 'util.dart';
+
+class PauseState {
+  PauseState({required this.level, this.byId = '', this.note = '', DateTime? at}) : at = at ?? DateTime.now();
+  final String level; // yellow | red
+  final String byId, note;
+  final DateTime at;
+  Map<String, dynamic> toJson() => {'level': level, 'byId': byId, 'note': note, 'at': at.toIso8601String()};
+  factory PauseState.fromJson(Map<String, dynamic> j) =>
+      PauseState(level: jStr(j, 'level', 'red'), byId: jStr(j, 'byId'), note: jStr(j, 'note'), at: jDate(j, 'at'));
+}
+
+class Settings {
+  Settings({
+    this.dynamicName = '',
+    this.seed = 0xFFBDA8EE,
+    this.themeMode = 'system',
+    Set<String>? modules,
+    Map<String, String>? terms,
+    this.pinHash,
+    this.pinSalt,
+    this.safeword = '',
+    this.safewordYellow = '',
+    this.onboarded = false,
+    this.activeMemberId = '',
+    this.pause,
+    this.lastPenaltyDay = '',
+    this.locale = '',
+  })  : modules = modules ?? moduleIds.toSet(),
+        terms = terms ?? {};
+
+  String dynamicName;
+  int seed;
+  String themeMode; // system | light | dark
+  Set<String> modules;
+  Map<String, String> terms; // sobrescribe defaultTerms
+  String? pinHash, pinSalt;
+  String safeword, safewordYellow;
+  bool onboarded;
+  String activeMemberId;
+  PauseState? pause;
+  String lastPenaltyDay; // último día ya evaluado para descuentos
+  String locale; // '' = idioma del dispositivo
+
+  Map<String, dynamic> toJson() => {
+        'dynamicName': dynamicName,
+        'seed': seed,
+        'themeMode': themeMode,
+        'modules': modules.toList(),
+        'terms': terms,
+        'pinHash': pinHash,
+        'pinSalt': pinSalt,
+        'safeword': safeword,
+        'safewordYellow': safewordYellow,
+        'onboarded': onboarded,
+        'activeMemberId': activeMemberId,
+        'pause': pause?.toJson(),
+        'lastPenaltyDay': lastPenaltyDay,
+        'locale': locale,
+      };
+
+  factory Settings.fromJson(Map<String, dynamic> j) => Settings(
+        dynamicName: jStr(j, 'dynamicName'),
+        seed: jInt(j, 'seed', 0xFFBDA8EE),
+        themeMode: jStr(j, 'themeMode', 'system'),
+        modules: j['modules'] == null ? null : jStrList(j, 'modules').toSet(),
+        terms: Map<String, String>.from((j['terms'] as Map?) ?? const {}),
+        pinHash: j['pinHash'] as String?,
+        pinSalt: j['pinSalt'] as String?,
+        safeword: jStr(j, 'safeword'),
+        safewordYellow: jStr(j, 'safewordYellow'),
+        onboarded: jBool(j, 'onboarded'),
+        activeMemberId: jStr(j, 'activeMemberId'),
+        pause: j['pause'] == null ? null : PauseState.fromJson(Map<String, dynamic>.from(j['pause'] as Map)),
+        lastPenaltyDay: jStr(j, 'lastPenaltyDay'),
+        locale: jStr(j, 'locale'),
+      );
+}
+
+class AppData {
+  AppData({
+    Settings? settings,
+    List<Member>? members,
+    List<TaskItem>? tasks,
+    List<LedgerEntry>? ledger,
+    List<Reward>? rewards,
+    List<Consequence>? consequences,
+    List<Command>? commands,
+    List<TrainingLog>? trainingLogs,
+    List<Rule>? rules,
+    List<CheckIn>? checkIns,
+    List<JournalEntry>? journal,
+    List<ConsentItem>? consentItems,
+    Map<String, Map<String, int>>? consentAnswers,
+    List<Scene>? scenes,
+    List<GearItem>? gear,
+  })  : settings = settings ?? Settings(),
+        members = members ?? [],
+        tasks = tasks ?? [],
+        ledger = ledger ?? [],
+        rewards = rewards ?? [],
+        consequences = consequences ?? [],
+        commands = commands ?? [],
+        trainingLogs = trainingLogs ?? [],
+        rules = rules ?? [],
+        checkIns = checkIns ?? [],
+        journal = journal ?? [],
+        consentItems = consentItems ?? [],
+        consentAnswers = consentAnswers ?? {},
+        scenes = scenes ?? [],
+        gear = gear ?? [];
+
+  /// Datos iniciales vacíos; las plantillas se crean en el idioma elegido al configurar.
+  factory AppData.seeded() => AppData();
+
+  Settings settings;
+  List<Member> members;
+  List<TaskItem> tasks;
+  List<LedgerEntry> ledger;
+  List<Reward> rewards;
+  List<Consequence> consequences;
+  List<Command> commands;
+  List<TrainingLog> trainingLogs;
+  List<Rule> rules;
+  List<CheckIn> checkIns;
+  List<JournalEntry> journal;
+  List<ConsentItem> consentItems;
+  Map<String, Map<String, int>> consentAnswers; // memberId → itemId → nivel
+  List<Scene> scenes;
+  List<GearItem> gear;
+
+  Map<String, dynamic> toJson() => {
+        'v': 1,
+        'settings': settings.toJson(),
+        'members': members.map((e) => e.toJson()).toList(),
+        'tasks': tasks.map((e) => e.toJson()).toList(),
+        'ledger': ledger.map((e) => e.toJson()).toList(),
+        'rewards': rewards.map((e) => e.toJson()).toList(),
+        'consequences': consequences.map((e) => e.toJson()).toList(),
+        'commands': commands.map((e) => e.toJson()).toList(),
+        'trainingLogs': trainingLogs.map((e) => e.toJson()).toList(),
+        'rules': rules.map((e) => e.toJson()).toList(),
+        'checkIns': checkIns.map((e) => e.toJson()).toList(),
+        'journal': journal.map((e) => e.toJson()).toList(),
+        'consentItems': consentItems.map((e) => e.toJson()).toList(),
+        'consentAnswers': consentAnswers,
+        'scenes': scenes.map((e) => e.toJson()).toList(),
+        'gear': gear.map((e) => e.toJson()).toList(),
+      };
+
+  factory AppData.fromJson(Map<String, dynamic> j) => AppData(
+        settings: j['settings'] == null
+            ? null
+            : Settings.fromJson(Map<String, dynamic>.from(j['settings'] as Map)),
+        members: jList(j, 'members', Member.fromJson),
+        tasks: jList(j, 'tasks', TaskItem.fromJson),
+        ledger: jList(j, 'ledger', LedgerEntry.fromJson),
+        rewards: jList(j, 'rewards', Reward.fromJson),
+        consequences: jList(j, 'consequences', Consequence.fromJson),
+        commands: jList(j, 'commands', Command.fromJson),
+        trainingLogs: jList(j, 'trainingLogs', TrainingLog.fromJson),
+        rules: jList(j, 'rules', Rule.fromJson),
+        checkIns: jList(j, 'checkIns', CheckIn.fromJson),
+        journal: jList(j, 'journal', JournalEntry.fromJson),
+        consentItems: jList(j, 'consentItems', ConsentItem.fromJson),
+        consentAnswers: {
+          for (final e in ((j['consentAnswers'] as Map?) ?? const {}).entries)
+            e.key.toString(): {
+              for (final a in (e.value as Map).entries) a.key.toString(): (a.value as num).toInt()
+            }
+        },
+        scenes: jList(j, 'scenes', Scene.fromJson),
+        gear: jList(j, 'gear', GearItem.fromJson),
+      );
+}
