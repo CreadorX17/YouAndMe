@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../Navigation/app_router.dart';
+import '../Theme/app_theme.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/l10n_x.dart';
 
@@ -53,7 +54,7 @@ class MoreScreen extends StatelessWidget {
                 child: Padding(
                   padding: const EdgeInsets.all(14),
                   child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                    Icon(m.icon, size: 32, color: Theme.of(context).colorScheme.primary),
+                    Icon(m.icon, size: 32, color: Theme.of(context).extension<AppTones>()!.accentText),
                     const SizedBox(height: 8),
                     Text(m.label(l), textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.w800)),
                     if (m.route == null)
