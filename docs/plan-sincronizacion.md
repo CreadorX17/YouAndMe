@@ -56,7 +56,7 @@ Usar `records` genérico evita una migración por cada campo nuevo y encaja con 
 | 2.1 | **Hecho:** ids deterministas de descuentos y `SyncCodec` (aplanar, reensamblar, diferencias) con tests. |
 | 2.2 | **Hecho:** esquema SQL, RLS y comprobación de políticas en `supabase/`. |
 | 2.3 | **Hecho:** cuenta obligatoria con registro, entrada con correo y con Google, recuperar contraseña y cerrar sesión. |
-| 2.4 | Crear dinámica, invitar y unirse con código. |
+| 2.4 | **Hecho:** crear la dinámica al configurar, invitar desde Ajustes (código de un solo uso, 48 h) y unirse con el código. Pendiente para 2.5: al entrar en otro dispositivo con una cuenta ya vinculada, descargar la dinámica en lugar de pedir la configuración. |
 | 2.5 | Motor de sincronización con cola sin conexión. |
 | 2.6 | Realtime y estado de conexión en la interfaz. |
 | 2.7 | Tests de conflictos (dos móviles editando a la vez). |
