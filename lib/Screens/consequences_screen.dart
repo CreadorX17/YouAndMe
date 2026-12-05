@@ -187,7 +187,14 @@ class _Suggestions extends StatelessWidget {
                 : null,
             onTap: () => showNotesSheet(context,
                 title: c.title, notes: () => c.notes, onAdd: (t) => context.appRead.addConsequenceNote(c, t)),
-            onLongPress: app.activeIsHandler ? () => app.deleteConsequence(c.id) : null,
+            onLongPress: app.activeIsHandler
+                ? () async {
+                    final l = context.l;
+                    if (await confirm(context, l.deleteItemTitle(c.title), l.deleteItemBody, ok: l.delete)) {
+                      app.deleteConsequence(c.id);
+                    }
+                  }
+                : null,
           ),
         ),
     ]);

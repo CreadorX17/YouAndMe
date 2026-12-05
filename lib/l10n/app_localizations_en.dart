@@ -942,6 +942,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteEntryTitle => 'Delete this note?';
 
   @override
+  String deleteItemTitle(String name) {
+    return 'Delete “$name”?';
+  }
+
+  @override
+  String get deleteItemBody => 'This cannot be undone.';
+
+  @override
   String get checkinTitle => 'Check-in';
 
   @override
@@ -1706,7 +1714,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteAccountBody =>
-      'Your account and your private diary notes will be erased for good. If your partner is still in the dynamic, they keep what is shared and it carries on; if you were alone, the whole dynamic is deleted. You can copy your data first with \"Copy my data\".';
+      'Your account and your private diary notes will be erased for good. If your partner is still in the dynamic, they keep what is shared and it carries on; if you were alone, the whole dynamic is deleted. You can copy your data first with \"Copy backup\".';
 
   @override
   String get deleteAccountAction => 'Delete forever';
