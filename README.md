@@ -89,7 +89,7 @@ La app trae los datos públicos de un proyecto en [`lib/Services/supabase_config
 
 1. Crea un proyecto en Supabase y sustituye `url` y `publishableKey` en ese archivo.
 2. Aplica las migraciones de `supabase/migrations/` **en orden** (crean las tablas, las funciones `create_dynamic`, `create_invite`, `redeem_invite` y `delete_my_account`, la seguridad por filas y el bucket `task-images`).
-3. En *Authentication → Providers*, deja el correo activado con **Confirm email**. Google es opcional.
+3. En *Authentication → Sign In / Providers*, deja el correo activado con **Confirm email** y pon **Minimum password length** en 8, igual que la app. Google es opcional. (*Prevent use of leaked passwords* solo existe en el plan Pro.)
 4. En *Authentication → URL Configuration*, añade `io.supabase.youandme://login-callback/` a *Redirect URLs*. Sin esa línea, el enlace del correo no abre la app en el móvil.
 5. Cuando publiques la versión web, cambia el *Site URL* por su dirección real.
 
