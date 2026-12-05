@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import '../Controllers/auth_controller.dart';
 import '../Models/presets.dart';
 import '../Services/dynamics_service.dart';
+import '../Services/sync_engine.dart';
 import '../Theme/app_theme.dart';
 import '../Widgets/app_scope.dart';
 import '../Widgets/form_sheet.dart';
@@ -115,6 +116,7 @@ class SettingsScreen extends StatelessWidget {
             leading: const Icon(Icons.cloud_done_outlined),
             title: Text(l.dynamicLinked),
           ),
+          _SyncTile(),
           ListTile(
             leading: const Icon(Icons.person_add_alt_1_rounded),
             title: Text(l.inviteTitle),
@@ -258,5 +260,35 @@ class SettingsScreen extends StatelessWidget {
         points: r['points'] as String,
         handler: r['handler'] as String,
         pet: r['pet'] as String);
+  }
+}
+
+class _SyncTile extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final sync = context.watch<SyncEngine>();
+    final text = switch (sync.status) {
+      SyncStatus.disabled => l.syncDisabled,
+      SyncStatus.idle => l.syncIdle,
+      SyncStatus.syncing => l.syncSyncing,
+      SyncStatus.offline => l.syncOffline,
+      SyncStatus.error => l.syncError,
+    };
+    final last = sync.lastSyncedAt;
+    final lines = [
+      if (last != null && sync.status == SyncStatus.idle) l.syncLast(TimeOfDay.fromDateTime(last).format(context)),
+      if (sync.rejectedCount > 0) l.syncRejected(sync.rejectedCount),
+    ];
+    final bad = sync.status == SyncStatus.offline || sync.status == SyncStatus.error;
+    return ListTile(
+      leading: Icon(bad ? Icons.cloud_off_outlined : Icons.cloud_sync_outlined),
+      title: Text(l.syncTitle),
+      subtitle: Text([text, ...lines].join(' · ')),
+      trailing: TextButton(
+        onPressed: sync.status == SyncStatus.syncing ? null : sync.syncNow,
+        child: Text(l.syncNow),
+      ),
+    );
   }
 }

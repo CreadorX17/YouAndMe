@@ -727,5 +727,16 @@
   "copyCode": "Copiar código",
   "codeCopied": "Código copiado",
   "linkTitle": "Vincular a tu cuenta",
-  "linkSubtitle": "Guarda esta dinámica en tu cuenta para poder invitar a tu pareja."
+  "linkSubtitle": "Guarda esta dinámica en tu cuenta para poder invitar a tu pareja.",
+  "syncTitle": "Sincronización",
+  "syncIdle": "Sincronizado",
+  "syncSyncing": "Sincronizando…",
+  "syncOffline": "Sin conexión: se enviará al volver",
+  "syncError": "No se pudo sincronizar",
+  "syncDisabled": "Vincula la dinámica para sincronizar",
+  "syncNow": "Sincronizar ahora",
+  "syncLast": "Última vez: {time}",
+  "@syncLast": {"placeholders": {"time": {"type": "String"}}},
+  "syncRejected": "{count, plural, =1{Un cambio no se aceptó por permisos} other{{count} cambios no se aceptaron por permisos}}",
+  "@syncRejected": {"placeholders": {"count": {"type": "int"}}}
 }

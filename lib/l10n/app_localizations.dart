@@ -3127,6 +3127,60 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Guarda esta dinámica en tu cuenta para poder invitar a tu pareja.'**
   String get linkSubtitle;
+
+  /// No description provided for @syncTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Sincronización'**
+  String get syncTitle;
+
+  /// No description provided for @syncIdle.
+  ///
+  /// In es, this message translates to:
+  /// **'Sincronizado'**
+  String get syncIdle;
+
+  /// No description provided for @syncSyncing.
+  ///
+  /// In es, this message translates to:
+  /// **'Sincronizando…'**
+  String get syncSyncing;
+
+  /// No description provided for @syncOffline.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin conexión: se enviará al volver'**
+  String get syncOffline;
+
+  /// No description provided for @syncError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo sincronizar'**
+  String get syncError;
+
+  /// No description provided for @syncDisabled.
+  ///
+  /// In es, this message translates to:
+  /// **'Vincula la dinámica para sincronizar'**
+  String get syncDisabled;
+
+  /// No description provided for @syncNow.
+  ///
+  /// In es, this message translates to:
+  /// **'Sincronizar ahora'**
+  String get syncNow;
+
+  /// No description provided for @syncLast.
+  ///
+  /// In es, this message translates to:
+  /// **'Última vez: {time}'**
+  String syncLast(String time);
+
+  /// No description provided for @syncRejected.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Un cambio no se aceptó por permisos} other{{count} cambios no se aceptaron por permisos}}'**
+  String syncRejected(int count);
 }
 
 class _AppLocalizationsDelegate
