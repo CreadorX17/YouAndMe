@@ -123,6 +123,28 @@ abstract final class AppTheme {
         filled: true,
         fillColor: scheme.surfaceContainerHighest.withValues(alpha: 0.6),
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none),
+        // El foco del teclado se ve siempre: borde del morado de acento.
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: BorderSide(color: tones.accentText, width: 2),
+        ),
+        floatingLabelStyle: TextStyle(color: tones.accentText, fontWeight: FontWeight.w700),
+      ),
+      textSelectionTheme: TextSelectionThemeData(
+        cursorColor: tones.accentText,
+        selectionColor: scheme.primary.withValues(alpha: 0.4),
+        selectionHandleColor: tones.accentText,
+      ),
+      // Misma idea de selección que los chips: relleno pastel con letra oscura; sin seleccionar, borde y letra morados.
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: ButtonStyle(
+          backgroundColor: WidgetStateProperty.resolveWith(
+              (states) => states.contains(WidgetState.selected) ? scheme.primary : Colors.transparent),
+          foregroundColor: WidgetStateProperty.resolveWith(
+              (states) => states.contains(WidgetState.selected) ? scheme.onPrimary : tones.accentText),
+          side: WidgetStatePropertyAll(BorderSide(color: tones.accentText.withValues(alpha: 0.55))),
+          textStyle: const WidgetStatePropertyAll(TextStyle(fontWeight: FontWeight.w700)),
+        ),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
@@ -136,7 +158,7 @@ abstract final class AppTheme {
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: tones.accentText,
-          side: BorderSide(color: scheme.outline),
+          side: BorderSide(color: tones.accentText.withValues(alpha: 0.55)),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         ),
       ),
