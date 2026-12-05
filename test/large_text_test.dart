@@ -42,6 +42,12 @@ void main() {
       c.addJournal(JournalEntry(authorId: dom.id, title: 'Primera nota', text: 'Un texto largo ' * 12, shared: true));
       c.addCheckIn(CheckIn(memberId: pet.id, mood: 4));
       c.addScene(Scene(title: 'Tarde de juegos con una escena de nombre bastante largo', participants: [dom.id, pet.id], plan: 'Plan ' * 20));
+      c.addRule(Rule(title: 'Norma sobre los horarios de la tarde', text: 'Un texto de norma bastante largo ' * 6));
+      c.addGear(GearItem(name: 'Correa de cuero con nombre largo', type: 'leash', ownerId: pet.id, favorite: true));
+      c.addCommand(Command(name: 'Sentado', cue: 'Una pista más larga de lo normal', points: 2));
+      c.logTraining(c.data.commands.first, pet.id, 2);
+      c.addConsentItem(ConsentItem(label: 'Un tema de consentimiento con un nombre largo', category: 'General'));
+      c.addConsequence(Consequence(title: 'Una consecuencia pactada de nombre largo', penalty: 3));
       c.addScene(Scene(title: 'Pasada', status: 'done', rating: 4, log: 'Salió muy bien', date: DateTime.now().subtract(const Duration(days: 3))));
 
       await tester.pumpWidget(YouAndMeApp(
