@@ -92,8 +92,8 @@ void main() {
     final c = await openSetup(tester, fake);
     await tester.tap(find.byType(FilledButton));
     await tester.pumpAndSettle();
-    expect(fake.calls.single, startsWith('create:'));
-    expect(fake.calls.single, endsWith(':handler'));
+    expect(fake.calls.where((c) => c != 'mine').single, startsWith('create:'));
+    expect(fake.calls.where((c) => c != 'mine').single, endsWith(':handler'));
     expect(c.settings.dynamicId, 'dyn-1');
   });
 
@@ -110,7 +110,7 @@ void main() {
     );
     await tester.tap(find.byType(FilledButton));
     await tester.pumpAndSettle();
-    expect(fake.calls.single, 'redeem:abcd1234');
+    expect(fake.calls.where((c) => c != 'mine').single, 'redeem:abcd1234');
     expect(c.settings.dynamicId, 'dyn-1');
     expect(c.settings.dynamicName, 'Nuestra manada');
     expect(c.members, hasLength(1));
@@ -144,7 +144,7 @@ void main() {
     await tester.tap(find.byType(FilledButton));
     await tester.pumpAndSettle();
     expect(find.text('Enter the invite code.'), findsOneWidget);
-    expect(fake.calls, isEmpty);
+    expect(fake.calls.where((c) => c != 'mine'), isEmpty);
   });
 
   testWidgets('settings can create an invite code once linked', (tester) async {
@@ -175,5 +175,21 @@ void main() {
     await tester.pumpAndSettle();
     expect(c.settings.fontStyle, 'pixel');
     expect(Theme.of(tester.element(find.byType(Scaffold).last)).textTheme.bodyMedium?.fontFamily, 'PkmnPixel');
+  });
+
+  testWidgets('an account that already has a dynamic can restore it', (tester) async {
+    final fake = FakeDynamicsService()..existing = const LinkedDynamic('dyn-9', 'Nuestra manada', 'm1', 'handler');
+    final c = await openSetup(tester, fake);
+    expect(find.text('You already have the dynamic "Nuestra manada"'), findsOneWidget);
+    await tester.tap(find.text('Restore my dynamic'));
+    await tester.pumpAndSettle();
+    expect(c.needsSetup, isFalse);
+    expect(c.settings.dynamicId, 'dyn-9');
+    expect(c.settings.activeMemberId, 'm1');
+  });
+
+  testWidgets('without an existing dynamic there is no restore card', (tester) async {
+    await openSetup(tester);
+    expect(find.text('Restore my dynamic'), findsNothing);
   });
 }

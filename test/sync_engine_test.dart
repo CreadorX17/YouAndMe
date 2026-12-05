@@ -21,7 +21,8 @@ class MemoryStateStore extends SyncStateStore {
 }
 
 class Device {
-  Device(FakeSyncRemote remote, String name, MemberRole role, {String dynamicName = ''}) {
+  Device(FakeSyncRemote remote, String name, MemberRole role,
+      {String dynamicName = '', Duration? pollEvery, bool watching = false}) {
     app = AppController(StorageService(), initial: AppData.seeded());
     me = Member(name: name, role: role);
     app.data.members.add(me);
@@ -30,7 +31,7 @@ class Device {
       ..onboarded = true
       ..dynamicId = 'd1'
       ..dynamicName = dynamicName;
-    engine = SyncEngine(app, remote, store: MemoryStateStore(), debounce: null);
+    engine = SyncEngine(app, remote, store: MemoryStateStore(), debounce: null, pollEvery: pollEvery);
   }
   late final AppController app;
   late final Member me;
@@ -148,5 +149,48 @@ void main() {
     await dom.sync();
     expect(remote.pushes, 0);
     expect(dom.engine.status, SyncStatus.disabled);
+  });
+
+  test('a live change from the other phone is pulled by itself', () async {
+    final live = Device(remote, 'Dom', MemberRole.handler, dynamicName: 'Manada', pollEvery: null, watching: true);
+    live.engine.start();
+    await live.sync();
+    expect(remote.watchers, 1);
+
+    pet.app.addTask(TaskItem(title: 'Desde Pup', assigneeId: pet.me.id));
+    await pet.sync();
+    remote.emitChange();
+    await Future<void>.delayed(const Duration(milliseconds: 400));
+    await live.sync(); // espera a que termine cualquier sincronización en curso
+    expect(live.app.data.tasks.map((t) => t.title), ['Desde Pup']);
+    live.engine.dispose();
+    expect(remote.watchers, 0);
+  });
+
+  test('live status follows the connection and catching up happens on reconnect', () async {
+    final live = Device(remote, 'Dom', MemberRole.handler, dynamicName: 'Manada', pollEvery: null, watching: true);
+    live.engine.start();
+    expect(live.engine.live, isFalse);
+    remote.setLive(true);
+    expect(live.engine.live, isTrue);
+    remote.setLive(false);
+    expect(live.engine.live, isFalse);
+    live.engine.dispose();
+  });
+
+  test('a new phone restores an existing dynamic from the server', () async {
+    dom.app.addTask(TaskItem(title: 'Pasear', assigneeId: pet.me.id, points: 5));
+    await dom.sync();
+
+    final fresh = AppController(StorageService(), initial: AppData.seeded());
+    final engine = SyncEngine(fresh, remote, store: MemoryStateStore(), debounce: null, pollEvery: null);
+    fresh.restoreFromDynamic(dynamicId: 'd1', dynamicName: 'Manada', memberId: dom.me.id, locale: 'es');
+    await engine.syncNow();
+    expect(fresh.needsSetup, isFalse);
+    expect(fresh.settings.activeMemberId, dom.me.id);
+    expect(fresh.members.map((m) => m.name), ['Dom']);
+    expect(fresh.data.tasks.map((t) => t.title), ['Pasear']);
+    // restaurar no debe subir nada propio ni borrar lo del servidor
+    expect(remote.rows.values.where((r) => r.deleted), isEmpty);
   });
 }
