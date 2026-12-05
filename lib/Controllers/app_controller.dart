@@ -278,9 +278,14 @@ class AppController extends ChangeNotifier {
     commit();
   }
 
+  /// Se llama con la ruta de una imagen que ya no usa ninguna tarea, para borrarla del almacenamiento.
+  void Function(String path)? onImageOrphaned;
+
   void deleteTask(String id) {
+    final path = data.tasks.where((t) => t.id == id).map((t) => t.imagePath).firstOrNull ?? '';
     data.tasks.removeWhere((t) => t.id == id);
     commit();
+    if (path.isNotEmpty) onImageOrphaned?.call(path);
   }
 
   void acceptProposal(TaskItem t, {required int points, required int penalty, bool extra = false}) {

@@ -32,6 +32,8 @@ class _YouAndMeAppState extends State<YouAndMeApp> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    final images = widget.images;
+    if (images != null) widget.controller.onImageOrphaned = images.remove;
     widget.sync.start();
   }
 
