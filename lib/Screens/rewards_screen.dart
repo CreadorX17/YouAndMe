@@ -31,6 +31,7 @@ class RewardsScreen extends StatelessWidget {
           ]),
         ),
         floatingActionButton: FloatingActionButton.extended(
+        heroTag: null,
           onPressed: () => addReward(context),
           icon: const Icon(Icons.add_rounded),
           label: Text(handler ? l.newReward : l.suggestReward),
@@ -102,16 +103,20 @@ class _Rewards extends StatelessWidget {
     return ListView(padding: const EdgeInsets.only(bottom: 96), children: [
       Padding(
         padding: const EdgeInsets.all(16),
-        child: Row(children: [
-          StarBadge(size: 48, label: '$bal'),
-          const SizedBox(width: 12),
-          Expanded(child: Text(l.ptsAmount(bal, unit), style: context.text.titleLarge?.copyWith(fontWeight: FontWeight.w800))),
-          if (app.activeIsHandler)
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            StarBadge(size: 48, label: '$bal'),
+            const SizedBox(width: 12),
+            Expanded(child: Text(l.ptsAmount(bal, unit), style: context.text.titleLarge?.copyWith(fontWeight: FontWeight.w800))),
+          ]),
+          if (app.activeIsHandler) ...[
+            const SizedBox(height: 8),
             OutlinedButton.icon(
               onPressed: () => adjustPoints(context, petId),
               icon: const Icon(Icons.tune_rounded),
               label: Text(l.adjustPoints),
             ),
+          ],
         ]),
       ),
       for (final r in rewards)

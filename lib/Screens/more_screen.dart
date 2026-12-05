@@ -37,14 +37,18 @@ class MoreScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l;
+    // Con texto grande las fichas se ensanchan y crecen en altura en lugar de recortar el texto.
+    final scale = MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.8);
     return Scaffold(
       appBar: AppBar(title: Text(l.moreTitle)),
-      body: GridView.extent(
-        maxCrossAxisExtent: 200,
+      body: GridView(
+        gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+          maxCrossAxisExtent: 200 * scale,
+          mainAxisExtent: 150 * scale,
+          mainAxisSpacing: 8,
+          crossAxisSpacing: 8,
+        ),
         padding: const EdgeInsets.all(12),
-        mainAxisSpacing: 8,
-        crossAxisSpacing: 8,
-        childAspectRatio: 1.2,
         children: [
           for (final m in moreModules)
             Card(

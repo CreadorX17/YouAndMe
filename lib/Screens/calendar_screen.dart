@@ -35,6 +35,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(l.calendarTitle)),
       floatingActionButton: FloatingActionButton.extended(
+        heroTag: null,
         onPressed: () => editScene(context, date: selected),
         icon: const Icon(Icons.add_rounded),
         label: Text(l.newScene),
@@ -82,7 +83,10 @@ class _CalendarScreenState extends State<CalendarScreen> {
                           color: isSel ? context.scheme.primary : null,
                           border: isToday && !isSel ? Border.all(color: context.scheme.primary, width: 2) : null,
                         ),
-                        child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                        // La cuadrícula tiene celdas fijas: el número no crece más allá de la celda.
+                        child: MediaQuery.withClampedTextScaling(
+                            maxScaleFactor: 1.2,
+                            child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                           Text('$n',
                               style: TextStyle(
                                   fontWeight: FontWeight.w700,
@@ -94,7 +98,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                               if (hasTask) _Dot(context.tones.mint.fg),
                             ]),
                           ),
-                        ]),
+                        ])),
                       ),
                     ),
                   ),
