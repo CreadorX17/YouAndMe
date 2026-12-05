@@ -41,11 +41,25 @@ class TaskTile extends StatelessWidget {
             if (missed) _Chip(l.taskMissed, context.tones.red),
           ]),
         ),
+        // Pendiente = círculo vacío con borde (se puede pulsar); hecha = círculo relleno; en revisión = reloj.
         trailing: done != null
-            ? Icon(pending ? Icons.hourglass_top_rounded : Icons.check_circle_rounded,
-                color: context.scheme.primary, semanticLabel: pending ? l.taskPendingApproval : l.taskDoneToast)
-            : IconButton.filled(
+            ? SizedBox.square(
+                dimension: 40,
+                child: Center(
+                  child: pending
+                      ? Icon(Icons.hourglass_top_rounded,
+                          size: 28, color: context.tones.accentText, semanticLabel: l.taskPendingApproval)
+                      : Icon(Icons.check_circle_rounded,
+                          size: 32, color: context.scheme.primary, semanticLabel: l.taskDoneToast),
+                ),
+              )
+            : IconButton.outlined(
                 tooltip: l.markDone,
+                style: IconButton.styleFrom(
+                  foregroundColor: context.tones.accentText,
+                  side: BorderSide(color: context.tones.accentText.withValues(alpha: 0.7), width: 2),
+                  fixedSize: const Size(40, 40),
+                ),
                 icon: const Icon(Icons.check_rounded),
                 onPressed: () {
                   final err = app.completeTask(task, day: day);
