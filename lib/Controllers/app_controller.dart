@@ -155,6 +155,19 @@ class AppController extends ChangeNotifier {
     commit();
   }
 
+  /// Entrar con una cuenta que ya tiene dinámica: los datos llegan al sincronizar por primera vez.
+  void restoreFromDynamic({required String dynamicId, required String dynamicName, required String memberId, required String locale}) {
+    data = AppData.seeded();
+    settings
+      ..dynamicId = dynamicId
+      ..dynamicName = dynamicName
+      ..activeMemberId = memberId
+      ..locale = locale
+      ..onboarded = true
+      ..lastPenaltyDay = dayKey(DateTime.now());
+    commit();
+  }
+
   void completeSetup({
     required String dynamicName,
     required List<Member> people,
