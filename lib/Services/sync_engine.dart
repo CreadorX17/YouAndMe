@@ -39,7 +39,7 @@ class SyncStateStore {
 ///   salvo en la primera sincronización de un móvil, donde gana el servidor (para no pisar lo de la pareja).
 /// - Sin conexión no se pierde nada: los cambios siguen pendientes y se suben al volver.
 class SyncEngine extends ChangeNotifier {
-  SyncEngine(this._app, this._remote, {SyncStateStore? store, this.debounce = const Duration(seconds: 2)})
+  SyncEngine(this._app, this._remote, {SyncStateStore? store, this.debounce = const Duration(seconds: 2), this.pollEvery = const Duration(seconds: 60)})
       : _store = store ?? SyncStateStore();
 
   final AppController _app;
@@ -48,11 +48,19 @@ class SyncEngine extends ChangeNotifier {
   /// Espera tras un cambio local antes de sincronizar; null = solo a mano (pruebas).
   final Duration? debounce;
 
+  /// Consulta de seguridad por si falla la conexión en vivo; null = sin consulta periódica.
+  final Duration? pollEvery;
+
   SyncStatus status = SyncStatus.disabled;
   DateTime? lastSyncedAt;
   int rejectedCount = 0;
 
-  Timer? _timer;
+  /// Conexión en vivo con el servidor activa: los cambios de tu pareja llegan al momento.
+  bool live = false;
+
+  Timer? _timer, _poll, _liveTimer;
+  Unwatch? _unwatch;
+  String _watching = '';
   bool _running = false, _again = false, _started = false, _disposed = false;
 
   String get _dynamicId => _app.settings.dynamicId;
@@ -70,8 +78,36 @@ class SyncEngine extends ChangeNotifier {
     notifyListeners();
   }
 
+  void _ensureWatch() {
+    final id = _dynamicId;
+    if (id == _watching) return;
+    final old = _unwatch;
+    _unwatch = null;
+    _watching = id;
+    live = false;
+    if (old != null) unawaited(old());
+    if (id.isEmpty) return;
+    _unwatch = _remote.watch(id, onChange: _onRemoteChange, onLive: (v) {
+      if (_disposed || live == v) return;
+      live = v;
+      notifyListeners();
+      if (v) unawaited(syncNow()); // al (re)conectar se ponen al día los cambios perdidos
+    });
+    final every = pollEvery;
+    _poll?.cancel();
+    if (every != null) _poll = Timer.periodic(every, (_) => syncNow());
+  }
+
+  void _onRemoteChange() {
+    if (_disposed || _dynamicId.isEmpty) return;
+    _liveTimer?.cancel();
+    _liveTimer = Timer(const Duration(milliseconds: 300), syncNow);
+  }
+
   void _onLocalChange() {
+    _ensureWatch();
     if (_dynamicId.isEmpty) {
+      _poll?.cancel();
       if (status != SyncStatus.disabled) _set(SyncStatus.disabled);
       return;
     }
@@ -193,6 +229,10 @@ class SyncEngine extends ChangeNotifier {
   void dispose() {
     _disposed = true;
     _timer?.cancel();
+    _poll?.cancel();
+    _liveTimer?.cancel();
+    final u = _unwatch;
+    if (u != null) unawaited(u());
     if (_started) _app.removeListener(_onLocalChange);
     super.dispose();
   }
