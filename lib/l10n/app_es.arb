@@ -679,6 +679,8 @@
   "tabSignUp": "Crear cuenta",
   "emailField": "Correo",
   "passwordField": "Contraseña",
+  "showPassword": "Mostrar contraseña",
+  "hidePassword": "Ocultar contraseña",
   "passwordHint": "Mínimo 8 caracteres",
   "signInButton": "Entrar",
   "signUpButton": "Crear cuenta",

@@ -484,6 +484,8 @@
   "tabSignUp": "Create account",
   "emailField": "Email",
   "passwordField": "Password",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
   "passwordHint": "At least 8 characters",
   "signInButton": "Sign in",
   "signUpButton": "Create account",

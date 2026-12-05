@@ -1495,6 +1495,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get passwordField => 'Contraseña';
 
   @override
+  String get showPassword => 'Mostrar contraseña';
+
+  @override
+  String get hidePassword => 'Ocultar contraseña';
+
+  @override
   String get passwordHint => 'Mínimo 8 caracteres';
 
   @override
