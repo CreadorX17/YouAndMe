@@ -15,7 +15,9 @@ class SafetyScreen extends StatelessWidget {
     final app = context.app;
     final p = app.pause;
 
-    Widget light(Color bg, Color fg, IconData icon, String title, String desc, VoidCallback? onTap, bool selected) => Card(
+    Widget light(Color bg, Color fg, IconData icon, String title, String desc, VoidCallback? onTap, bool selected) => Semantics(
+          selected: selected,
+          child: Card(
           color: bg,
           shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(22), side: selected ? BorderSide(color: fg, width: 3) : BorderSide.none),
@@ -26,7 +28,7 @@ class SafetyScreen extends StatelessWidget {
             subtitle: desc.isEmpty ? null : Text(desc, style: TextStyle(color: fg)),
             onTap: onTap,
           ),
-        );
+        ));
 
     return Scaffold(
       appBar: AppBar(title: Text(l.trafficLight)),
