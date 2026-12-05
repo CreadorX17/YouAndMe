@@ -1286,6 +1286,24 @@ abstract class AppLocalizations {
   /// **'Dónde se ganan los puntos'**
   String get chartCategories;
 
+  /// No description provided for @chartMoodCalendar.
+  ///
+  /// In es, this message translates to:
+  /// **'Calendario de ánimo'**
+  String get chartMoodCalendar;
+
+  /// No description provided for @moodNoCheckin.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin check-in'**
+  String get moodNoCheckin;
+
+  /// No description provided for @moodDayLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'{day}: {mood}'**
+  String moodDayLabel(String day, String mood);
+
   /// No description provided for @chartObligExtras.
   ///
   /// In es, this message translates to:

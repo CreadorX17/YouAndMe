@@ -573,6 +573,14 @@ class AppController extends ChangeNotifier {
     commit();
   }
 
+  /// Ánimo (1-5) de un día: media de los check-in de esa persona ese día, o null si no hubo.
+  int? moodOnDay(String memberId, DateTime day) {
+    final k = dayKey(day);
+    final list = data.checkIns.where((c) => c.memberId == memberId && dayKey(c.at) == k).toList();
+    if (list.isEmpty) return null;
+    return (list.fold(0, (a, c) => a + c.mood) / list.length).round().clamp(1, 5);
+  }
+
   List<CheckIn> checkInsOf(String memberId) =>
       data.checkIns.where((c) => c.memberId == memberId).toList()..sort((a, b) => b.at.compareTo(a.at));
 

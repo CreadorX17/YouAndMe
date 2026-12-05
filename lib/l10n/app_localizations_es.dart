@@ -676,6 +676,17 @@ class AppLocalizationsEs extends AppLocalizations {
   String get chartCategories => 'Dónde se ganan los puntos';
 
   @override
+  String get chartMoodCalendar => 'Calendario de ánimo';
+
+  @override
+  String get moodNoCheckin => 'Sin check-in';
+
+  @override
+  String moodDayLabel(String day, String mood) {
+    return '$day: $mood';
+  }
+
+  @override
   String get chartObligExtras => 'Obligatorias y extras';
 
   @override

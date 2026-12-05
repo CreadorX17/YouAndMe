@@ -145,6 +145,17 @@ void main() {
     expect(TaskItem.fromJson(monthly.toJson()).monthDay, 31);
   });
 
+  test('mood of a day is the average of the check-ins of that day', () {
+    final day = DateTime(2027, 3, 9, 10);
+    expect(c.moodOnDay(pet.id, day), isNull);
+    c.addCheckIn(CheckIn(memberId: pet.id, mood: 1, at: day));
+    c.addCheckIn(CheckIn(memberId: pet.id, mood: 4, at: day.add(const Duration(hours: 5))));
+    c.addCheckIn(CheckIn(memberId: pet.id, mood: 5, at: day.add(const Duration(days: 1))));
+    expect(c.moodOnDay(pet.id, day), 3); // (1+4)/2 = 2.5 → 3
+    expect(c.moodOnDay(pet.id, day.add(const Duration(days: 1))), 5);
+    expect(c.moodOnDay(c.members.first.id, day), isNull);
+  });
+
   test('private journal entries are hidden from the other person', () {
     final dom = c.members.first;
     c.addJournal(JournalEntry(authorId: pet.id, title: 'secret', text: 'x'));
