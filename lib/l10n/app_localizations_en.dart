@@ -1764,6 +1764,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fontPixel => 'Pixel (retro)';
 
   @override
+  String get textSizeTitle => 'Text size';
+
+  @override
+  String get textSizeNormal => 'Normal';
+
+  @override
+  String get textSizeLarge => 'Large';
+
+  @override
+  String get textSizeXLarge => 'Extra large';
+
+  @override
   String get fontPixelNote =>
       'The pixel font has no accented letters or ñ: those characters use the normal typeface.';
 

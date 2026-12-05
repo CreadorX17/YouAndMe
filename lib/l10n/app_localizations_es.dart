@@ -1764,6 +1764,18 @@ class AppLocalizationsEs extends AppLocalizations {
   String get fontPixel => 'Pixel (retro)';
 
   @override
+  String get textSizeTitle => 'Tamaño del texto';
+
+  @override
+  String get textSizeNormal => 'Normal';
+
+  @override
+  String get textSizeLarge => 'Grande';
+
+  @override
+  String get textSizeXLarge => 'Muy grande';
+
+  @override
   String get fontPixelNote =>
       'La letra pixel no trae tildes ni ñ: esas letras se ven con la tipografía normal.';
 

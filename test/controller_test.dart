@@ -173,6 +173,12 @@ void main() {
     expect(c.balance(pet.id), 6);
   });
 
+  test('text size is a device setting that survives saving', () {
+    expect(c.settings.textSize, 'normal');
+    c.setTextSize('large');
+    expect(Settings.fromJson(c.settings.toJson()).textSize, 'large');
+  });
+
   test('private journal entries are hidden from the other person', () {
     final dom = c.members.first;
     c.addJournal(JournalEntry(authorId: pet.id, title: 'secret', text: 'x'));

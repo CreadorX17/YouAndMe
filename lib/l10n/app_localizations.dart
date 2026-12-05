@@ -3356,6 +3356,30 @@ abstract class AppLocalizations {
   /// **'Pixel (retro)'**
   String get fontPixel;
 
+  /// No description provided for @textSizeTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Tamaño del texto'**
+  String get textSizeTitle;
+
+  /// No description provided for @textSizeNormal.
+  ///
+  /// In es, this message translates to:
+  /// **'Normal'**
+  String get textSizeNormal;
+
+  /// No description provided for @textSizeLarge.
+  ///
+  /// In es, this message translates to:
+  /// **'Grande'**
+  String get textSizeLarge;
+
+  /// No description provided for @textSizeXLarge.
+  ///
+  /// In es, this message translates to:
+  /// **'Muy grande'**
+  String get textSizeXLarge;
+
   /// No description provided for @fontPixelNote.
   ///
   /// In es, this message translates to:

@@ -31,6 +31,7 @@ class Settings {
     this.locale = '',
     this.dynamicId = '',
     this.fontStyle = 'default',
+    this.textSize = 'normal',
   })  : modules = modules ?? moduleIds.toSet(),
         terms = terms ?? {};
 
@@ -47,6 +48,7 @@ class Settings {
   String lastPenaltyDay; // último día ya evaluado para descuentos
   String locale; // '' = idioma del dispositivo
   String fontStyle; // default | pixel (de cada dispositivo, no se sincroniza)
+  String textSize; // normal | large | xlarge (de cada dispositivo, no se sincroniza)
   String dynamicId; // dinámica del servidor a la que está vinculada esta cuenta ('' = sin vincular)
 
   Map<String, dynamic> toJson() => {
@@ -66,6 +68,7 @@ class Settings {
         'locale': locale,
         'dynamicId': dynamicId,
         'fontStyle': fontStyle,
+        'textSize': textSize,
       };
 
   factory Settings.fromJson(Map<String, dynamic> j) => Settings(
@@ -85,6 +88,7 @@ class Settings {
         locale: jStr(j, 'locale'),
         dynamicId: jStr(j, 'dynamicId'),
         fontStyle: jStr(j, 'fontStyle', 'default'),
+        textSize: jStr(j, 'textSize', 'normal'),
       );
 }
 
