@@ -50,8 +50,19 @@ class AppShell extends StatelessWidget {
           ]),
         );
       }
+      // En el móvil también se cambia de pestaña deslizando a izquierda o derecha.
+      void swipe(DragEndDetails d) {
+        final v = d.primaryVelocity ?? 0;
+        if (v.abs() < 400) return;
+        final next = shell.currentIndex + (v < 0 ? 1 : -1);
+        if (next >= 0 && next < dests.length) go(next);
+      }
+
       return Scaffold(
-        body: SafeArea(bottom: false, child: body),
+        body: SafeArea(
+          bottom: false,
+          child: GestureDetector(behavior: HitTestBehavior.translucent, onHorizontalDragEnd: swipe, child: body),
+        ),
         bottomNavigationBar: NavigationBar(
           selectedIndex: shell.currentIndex,
           onDestinationSelected: go,
