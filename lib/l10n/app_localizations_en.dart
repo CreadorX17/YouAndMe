@@ -1693,4 +1693,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get syncLive => 'Live';
+
+  @override
+  String get dangerZone => 'Danger zone';
+
+  @override
+  String get deleteAccountTitle => 'Delete my account';
+
+  @override
+  String get deleteAccountHint =>
+      'Removes your account and this device\'s data. This cannot be undone.';
+
+  @override
+  String get deleteAccountBody =>
+      'Your account and your private diary notes will be erased for good. If your partner is still in the dynamic, they keep what is shared and it carries on; if you were alone, the whole dynamic is deleted. You can copy your data first with \"Copy my data\".';
+
+  @override
+  String get deleteAccountAction => 'Delete forever';
+
+  @override
+  String deleteAccountType(String email) {
+    return 'To confirm, type your email: $email';
+  }
 }

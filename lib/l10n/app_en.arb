@@ -552,5 +552,12 @@
   "@restoreTitle": {"placeholders": {"name": {"type": "String"}}},
   "restoreBody": "This account already belongs to a dynamic. Restore it to bring all your data here.",
   "restoreAction": "Restore my dynamic",
-  "syncLive": "Live"
+  "syncLive": "Live",
+  "dangerZone": "Danger zone",
+  "deleteAccountTitle": "Delete my account",
+  "deleteAccountHint": "Removes your account and this device's data. This cannot be undone.",
+  "deleteAccountBody": "Your account and your private diary notes will be erased for good. If your partner is still in the dynamic, they keep what is shared and it carries on; if you were alone, the whole dynamic is deleted. You can copy your data first with \"Copy backup\".",
+  "deleteAccountAction": "Delete forever",
+  "deleteAccountType": "To confirm, type your email: {email}",
+  "@deleteAccountType": {"placeholders": {"email": {"type": "String"}}}
 }

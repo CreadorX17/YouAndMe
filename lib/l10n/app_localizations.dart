@@ -3229,6 +3229,42 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'En vivo'**
   String get syncLive;
+
+  /// No description provided for @dangerZone.
+  ///
+  /// In es, this message translates to:
+  /// **'Zona de peligro'**
+  String get dangerZone;
+
+  /// No description provided for @deleteAccountTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Borrar mi cuenta'**
+  String get deleteAccountTitle;
+
+  /// No description provided for @deleteAccountHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Elimina tu cuenta y los datos de este dispositivo. No se puede deshacer.'**
+  String get deleteAccountHint;
+
+  /// No description provided for @deleteAccountBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Se borrará tu cuenta para siempre y tus notas privadas del diario. Si tu pareja sigue en la dinámica, ella conserva lo compartido y la dinámica continúa; si estabas solo, la dinámica se elimina entera. Antes puedes copiar tus datos en «Copiar mis datos».'**
+  String get deleteAccountBody;
+
+  /// No description provided for @deleteAccountAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Borrar para siempre'**
+  String get deleteAccountAction;
+
+  /// No description provided for @deleteAccountType.
+  ///
+  /// In es, this message translates to:
+  /// **'Para confirmar, escribe tu correo: {email}'**
+  String deleteAccountType(String email);
 }
 
 class _AppLocalizationsDelegate
