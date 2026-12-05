@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../Models/entities.dart';
 import '../Models/member.dart';
 import '../Models/presets.dart';
+import '../Services/dynamics_service.dart';
 import '../Theme/app_theme.dart';
 import '../Widgets/app_scope.dart';
 import '../Widgets/star_badge.dart';
@@ -68,7 +70,11 @@ class SetupScreen extends StatefulWidget {
 
 class _SetupScreenState extends State<SetupScreen> {
   final dynamicCtl = TextEditingController();
+  final codeCtl = TextEditingController();
   final you = _Draft(isDom: true);
+  bool joining = false;
+  bool busy = false;
+  String? error;
   late String locale = _initialLocale();
 
   String _initialLocale() {
@@ -79,6 +85,7 @@ class _SetupScreenState extends State<SetupScreen> {
   @override
   void dispose() {
     dynamicCtl.dispose();
+    codeCtl.dispose();
     you.dispose();
     super.dispose();
   }
@@ -88,11 +95,40 @@ class _SetupScreenState extends State<SetupScreen> {
     context.appRead.setLocale(code);
   }
 
-  void _start() {
+  Future<void> _start() async {
     final l = context.l;
-    context.appRead.completeSetup(
-      dynamicName: dynamicCtl.text.trim().isEmpty ? l.setupDynamicDefault : dynamicCtl.text,
-      people: [you.toMember(0, l.setupYou)],
+    final app = context.appRead;
+    final dynamics = context.read<DynamicsService>();
+    final code = codeCtl.text.trim();
+    if (joining && code.isEmpty) return setState(() => error = l.joinCodeMissing);
+    final me = you.toMember(0, l.setupYou);
+    setState(() {
+      busy = true;
+      error = null;
+    });
+    var dynamicName = dynamicCtl.text.trim().isEmpty ? l.setupDynamicDefault : dynamicCtl.text.trim();
+    String dynamicId;
+    try {
+      if (joining) {
+        final j = await dynamics.redeemInvite(code, me.id);
+        dynamicId = j.id;
+        if (j.name.isNotEmpty) dynamicName = j.name;
+      } else {
+        dynamicId = await dynamics.createDynamic(dynamicName, me.id, me.role == MemberRole.handler ? 'handler' : 'pet');
+      }
+    } on DynamicsException catch (e) {
+      if (mounted) {
+        setState(() {
+          busy = false;
+          error = dynamicsFailureText(l, e.failure);
+        });
+      }
+      return;
+    }
+    app.completeSetup(
+      dynamicName: dynamicName,
+      people: [me],
+      dynamicId: dynamicId,
       starterRewards: [
         Reward(title: l.rewardFavTreat, emoji: '🍪', cost: 5),
         Reward(title: l.rewardCuddle, emoji: '🫶', cost: 8),
@@ -134,11 +170,31 @@ class _SetupScreenState extends State<SetupScreen> {
                 onSelectionChanged: (s) => _setLocale(s.first),
               ),
               const SizedBox(height: 16),
-              TextField(
-                controller: dynamicCtl,
-                decoration: InputDecoration(
-                    labelText: l.setupDynamicName, hintText: l.setupDynamicDefault, helperText: l.setupDynamicHelp),
+              SegmentedButton<bool>(
+                showSelectedIcon: false,
+                segments: [
+                  ButtonSegment(value: false, label: Text(l.setupModeCreate)),
+                  ButtonSegment(value: true, label: Text(l.setupModeJoin)),
+                ],
+                selected: {joining},
+                onSelectionChanged: (v) => setState(() {
+                  joining = v.first;
+                  error = null;
+                }),
               ),
+              const SizedBox(height: 16),
+              if (joining)
+                TextField(
+                  controller: codeCtl,
+                  textCapitalization: TextCapitalization.characters,
+                  decoration: InputDecoration(labelText: l.joinCodeField, helperText: l.joinCodeHelp),
+                )
+              else
+                TextField(
+                  controller: dynamicCtl,
+                  decoration: InputDecoration(
+                      labelText: l.setupDynamicName, hintText: l.setupDynamicDefault, helperText: l.setupDynamicHelp),
+                ),
               const SizedBox(height: 16),
               _PersonCard(title: l.setupYou, draft: you, onChanged: () => setState(() {})),
               const SizedBox(height: 8),
@@ -146,7 +202,12 @@ class _SetupScreenState extends State<SetupScreen> {
               const SizedBox(height: 4),
               Text(l.setupPrivacy, textAlign: TextAlign.center, style: context.text.bodySmall),
               const SizedBox(height: 16),
-              FilledButton(onPressed: _start, child: Text(l.setupStart)),
+              if (error != null)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Text(error!, textAlign: TextAlign.center, style: TextStyle(color: context.scheme.error)),
+                ),
+              FilledButton(onPressed: busy ? null : _start, child: Text(l.setupStart)),
             ]),
           ),
         ),

@@ -8,6 +8,7 @@ import 'package:you_and_me/Services/storage_service.dart';
 import 'package:you_and_me/app.dart';
 
 import 'fake_auth.dart';
+import 'fake_dynamics.dart';
 
 Future<(AppController, FakeAuthService)> boot(WidgetTester tester) async {
   tester.view.physicalSize = const Size(900, 3200);
@@ -17,7 +18,7 @@ Future<(AppController, FakeAuthService)> boot(WidgetTester tester) async {
   final c = AppController(StorageService());
   await c.load();
   final fake = FakeAuthService();
-  await tester.pumpWidget(YouAndMeApp(controller: c, auth: AuthController(fake)));
+  await tester.pumpWidget(YouAndMeApp(controller: c, auth: AuthController(fake), dynamics: FakeDynamicsService()));
   await tester.pumpAndSettle();
   return (c, fake);
 }

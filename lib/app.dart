@@ -6,14 +6,16 @@ import 'package:provider/provider.dart';
 import 'Controllers/app_controller.dart';
 import 'Controllers/auth_controller.dart';
 import 'Navigation/app_router.dart';
+import 'Services/dynamics_service.dart';
 import 'Screens/lock_screen.dart';
 import 'Theme/app_theme.dart';
 import 'l10n/app_localizations.dart';
 
 class YouAndMeApp extends StatefulWidget {
-  const YouAndMeApp({super.key, required this.controller, required this.auth});
+  const YouAndMeApp({super.key, required this.controller, required this.auth, required this.dynamics});
   final AppController controller;
   final AuthController auth;
+  final DynamicsService dynamics;
 
   @override
   State<YouAndMeApp> createState() => _YouAndMeAppState();
@@ -48,6 +50,7 @@ class _YouAndMeAppState extends State<YouAndMeApp> with WidgetsBindingObserver {
       providers: [
         ChangeNotifierProvider.value(value: widget.controller),
         ChangeNotifierProvider.value(value: widget.auth),
+        Provider<DynamicsService>.value(value: widget.dynamics),
       ],
       child: Consumer<AppController>(builder: (context, c, _) {
         final seed = c.settings.seed;

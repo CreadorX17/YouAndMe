@@ -29,6 +29,7 @@ class Settings {
     this.pause,
     this.lastPenaltyDay = '',
     this.locale = '',
+    this.dynamicId = '',
   })  : modules = modules ?? moduleIds.toSet(),
         terms = terms ?? {};
 
@@ -44,6 +45,7 @@ class Settings {
   PauseState? pause;
   String lastPenaltyDay; // último día ya evaluado para descuentos
   String locale; // '' = idioma del dispositivo
+  String dynamicId; // dinámica del servidor a la que está vinculada esta cuenta ('' = sin vincular)
 
   Map<String, dynamic> toJson() => {
         'dynamicName': dynamicName,
@@ -60,6 +62,7 @@ class Settings {
         'pause': pause?.toJson(),
         'lastPenaltyDay': lastPenaltyDay,
         'locale': locale,
+        'dynamicId': dynamicId,
       };
 
   factory Settings.fromJson(Map<String, dynamic> j) => Settings(
@@ -77,6 +80,7 @@ class Settings {
         pause: j['pause'] == null ? null : PauseState.fromJson(Map<String, dynamic>.from(j['pause'] as Map)),
         lastPenaltyDay: jStr(j, 'lastPenaltyDay'),
         locale: jStr(j, 'locale'),
+        dynamicId: jStr(j, 'dynamicId'),
       );
 }
 

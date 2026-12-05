@@ -709,5 +709,23 @@
         "type": "String"
       }
     }
-  }
+  },
+  "setupModeCreate": "Crear nuestra dinámica",
+  "setupModeJoin": "Unirme con un código",
+  "joinCodeField": "Código de invitación",
+  "joinCodeHelp": "Te lo da tu pareja desde Ajustes → Invitar a tu pareja.",
+  "joinCodeMissing": "Escribe el código de invitación.",
+  "errInviteInvalid": "El código no es válido o ha caducado. Pide uno nuevo a tu pareja.",
+  "dynamicSection": "Dinámica",
+  "dynamicLinked": "Vinculada a tu cuenta",
+  "inviteTitle": "Invitar a tu pareja",
+  "inviteSubtitle": "Crea un código de un solo uso, válido 48 horas.",
+  "inviteRoleQ": "¿Qué será tu pareja?",
+  "inviteCreate": "Crear código",
+  "inviteCodeTitle": "Código de invitación",
+  "inviteCodeBody": "Dáselo a tu pareja. Debe crear su cuenta, elegir «Unirme con un código» y escribirlo. Caduca en 48 horas y solo sirve una vez.",
+  "copyCode": "Copiar código",
+  "codeCopied": "Código copiado",
+  "linkTitle": "Vincular a tu cuenta",
+  "linkSubtitle": "Guarda esta dinámica en tu cuenta para poder invitar a tu pareja."
 }

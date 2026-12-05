@@ -1,3 +1,5 @@
+import 'package:you_and_me/Services/dynamics_service.dart';
+import 'package:go_router/go_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -7,16 +9,25 @@ import 'package:you_and_me/Services/storage_service.dart';
 import 'package:you_and_me/app.dart';
 
 import 'fake_auth.dart';
+import 'fake_dynamics.dart';
 
 void main() {
-  testWidgets('first run shows setup and completing it opens home', (tester) async {
+  testWidgets('first run shows setup and completing it opens home', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(900, 2400);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues({});
     final c = AppController(StorageService());
     await c.load();
-    await tester.pumpWidget(YouAndMeApp(controller: c, auth: AuthController(FakeAuthService(true))));
+    await tester.pumpWidget(
+      YouAndMeApp(
+        controller: c,
+        auth: AuthController(FakeAuthService(true)),
+        dynamics: FakeDynamicsService(),
+      ),
+    );
     await tester.pumpAndSettle();
     expect(find.byType(FilledButton), findsOneWidget);
     await tester.tap(find.byType(FilledButton));
@@ -25,14 +36,23 @@ void main() {
     expect(find.byType(NavigationRail), findsOneWidget);
   });
 
-  Future<AppController> openSetup(WidgetTester tester) async {
+  Future<AppController> openSetup(
+    WidgetTester tester, [
+    FakeDynamicsService? fake,
+  ]) async {
     tester.view.physicalSize = const Size(900, 3200);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues({});
     final c = AppController(StorageService());
     await c.load();
-    await tester.pumpWidget(YouAndMeApp(controller: c, auth: AuthController(FakeAuthService(true))));
+    await tester.pumpWidget(
+      YouAndMeApp(
+        controller: c,
+        auth: AuthController(FakeAuthService(true)),
+        dynamics: fake ?? FakeDynamicsService(),
+      ),
+    );
     await tester.pumpAndSettle();
     return c;
   }
@@ -62,5 +82,81 @@ void main() {
     expect(c.members, hasLength(1));
     expect(c.members[0].species, 'bunny');
     expect(c.members[0].isPetLike, isTrue);
+  });
+
+  testWidgets('creating the dynamic links this account to it', (tester) async {
+    final fake = FakeDynamicsService();
+    final c = await openSetup(tester, fake);
+    await tester.tap(find.byType(FilledButton));
+    await tester.pumpAndSettle();
+    expect(fake.calls.single, startsWith('create:'));
+    expect(fake.calls.single, endsWith(':handler'));
+    expect(c.settings.dynamicId, 'dyn-1');
+  });
+
+  testWidgets('joining with a code uses the dynamic name from the server', (
+    tester,
+  ) async {
+    final fake = FakeDynamicsService()..joinedName = 'Nuestra manada';
+    final c = await openSetup(tester, fake);
+    await tester.tap(find.text('Join with a code'));
+    await tester.pump();
+    await tester.enterText(
+      find.widgetWithText(TextField, 'Invite code'),
+      'abcd1234',
+    );
+    await tester.tap(find.byType(FilledButton));
+    await tester.pumpAndSettle();
+    expect(fake.calls.single, 'redeem:abcd1234');
+    expect(c.settings.dynamicId, 'dyn-1');
+    expect(c.settings.dynamicName, 'Nuestra manada');
+    expect(c.members, hasLength(1));
+  });
+
+  testWidgets('an invalid code shows an error and stays on setup', (
+    tester,
+  ) async {
+    final fake = FakeDynamicsService()
+      ..failNext = DynamicsFailure.invalidInvite;
+    final c = await openSetup(tester, fake);
+    await tester.tap(find.text('Join with a code'));
+    await tester.pump();
+    await tester.enterText(
+      find.widgetWithText(TextField, 'Invite code'),
+      'WRONG',
+    );
+    await tester.tap(find.byType(FilledButton));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('not valid or has expired'), findsOneWidget);
+    expect(c.needsSetup, isTrue);
+  });
+
+  testWidgets('an empty code asks for it without calling the server', (
+    tester,
+  ) async {
+    final fake = FakeDynamicsService();
+    await openSetup(tester, fake);
+    await tester.tap(find.text('Join with a code'));
+    await tester.pump();
+    await tester.tap(find.byType(FilledButton));
+    await tester.pumpAndSettle();
+    expect(find.text('Enter the invite code.'), findsOneWidget);
+    expect(fake.calls, isEmpty);
+  });
+
+  testWidgets('settings can create an invite code once linked', (tester) async {
+    final fake = FakeDynamicsService();
+    await openSetup(tester, fake);
+    await tester.tap(find.byType(FilledButton));
+    await tester.pumpAndSettle();
+    final ctx = tester.element(find.byType(NavigationRail));
+    GoRouter.of(ctx).go('/settings');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Invite your partner'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Create code'));
+    await tester.pumpAndSettle();
+    expect(find.text('ABCD1234'), findsOneWidget);
+    expect(fake.calls.last, 'invite:dyn-1:pet');
   });
 }
