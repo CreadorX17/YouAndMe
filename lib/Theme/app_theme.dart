@@ -84,9 +84,10 @@ abstract final class AppTheme {
           ? hsl.withLightness(0.26).withSaturation(0.35).toColor()
           : hsl.withLightness(0.94).withSaturation(0.85).toColor(),
       onPrimaryContainer: dark ? hsl.withLightness(0.88).toColor() : hsl.withLightness(0.32).withSaturation(0.5).toColor(),
-      surface: dark ? const Color(0xFF1B1822) : hsl.withLightness(0.985).withSaturation(1).toColor(),
-      surfaceContainerHigh: dark ? const Color(0xFF26222F) : Colors.white,
-      surfaceContainerHighest: dark ? const Color(0xFF302B3B) : hsl.withLightness(0.93).withSaturation(0.7).toColor(),
+      // Modo claro: nada de blanco puro (cansa la vista); fondo lavanda suave y tarjetas un punto más claras.
+      surface: dark ? const Color(0xFF1B1822) : hsl.withLightness(0.935).withSaturation(0.45).toColor(),
+      surfaceContainerHigh: dark ? const Color(0xFF26222F) : hsl.withLightness(0.965).withSaturation(0.5).toColor(),
+      surfaceContainerHighest: dark ? const Color(0xFF302B3B) : hsl.withLightness(0.89).withSaturation(0.4).toColor(),
     );
 
     final tones = dark ? AppTones._dark : AppTones._light;

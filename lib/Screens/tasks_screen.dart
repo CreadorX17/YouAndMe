@@ -198,10 +198,16 @@ Future<void> editTask(BuildContext context, {TaskItem? task}) async {
             options: [Opt('mandatory', l.kindMandatory), Opt('extra', l.kindExtra)]),
       FieldSpec('recurrence', l.taskRepeat, FieldKind.choice,
           initial: task?.recurrence ?? 'daily',
-          options: [Opt('daily', l.repDaily), Opt('weekly', l.repWeekly), Opt('once', l.repOnce)]),
+          options: [Opt('daily', l.repDaily), Opt('weekly', l.repWeekly), Opt('monthly', l.repMonthly), Opt('once', l.repOnce)]),
       FieldSpec('weekdays', l.taskWeekdays, FieldKind.chips,
           initial: [for (final d in task?.weekdays ?? const <int>[]) '$d'],
-          options: [for (var d = 1; d <= 7; d++) Opt('$d', weekdayLetter(l, d))]),
+          options: [for (var d = 1; d <= 7; d++) Opt('$d', weekdayLetter(l, d))],
+          visibleIf: (key: 'recurrence', any: {'weekly'})),
+      FieldSpec('monthDay', l.taskMonthDay, FieldKind.number,
+          initial: (task != null && task.monthDay > 0) ? task.monthDay : (task?.createdAt.day ?? DateTime.now().day),
+          visibleIf: (key: 'recurrence', any: {'monthly'})),
+      FieldSpec('dueDay', l.taskDueDay, FieldKind.date, initial: task?.dueDay ?? dateOnly(DateTime.now()),
+          visibleIf: (key: 'recurrence', any: {'once'})),
       if (handler) FieldSpec('points', l.taskPointsField, FieldKind.number, initial: task?.points ?? 1),
       if (handler) FieldSpec('penalty', l.taskPenaltyField, FieldKind.number, initial: task?.penalty ?? 0, hint: l.taskPenaltyNote),
       if (handler)
@@ -216,10 +222,13 @@ Future<void> editTask(BuildContext context, {TaskItem? task}) async {
     return;
   }
   final weekdays = [for (final s in (r['weekdays'] as List<String>)) int.parse(s)]..sort();
+  if (r['recurrence'] == 'weekly' && weekdays.isEmpty) weekdays.add(DateTime.now().weekday);
   final extra = handler ? r['kind'] == 'extra' : false;
   final points = handler ? ((r['points'] as int).clamp(0, 9999)) : 1;
   final penalty = handler && !extra ? ((r['penalty'] as int).clamp(0, 9999)) : 0;
   final recurrence = r['recurrence'] as String;
+  final monthDay = (r['monthDay'] as int).clamp(1, 31);
+  final dueDay = (r['dueDay'] as DateTime?) ?? dateOnly(DateTime.now());
   if (isNew) {
     app.addTask(TaskItem(
       title: r['title'] as String,
@@ -228,11 +237,12 @@ Future<void> editTask(BuildContext context, {TaskItem? task}) async {
       assigneeId: handler ? ((r['assignee'] as String?) ?? '') : (app.activeMember?.id ?? ''),
       recurrence: recurrence,
       weekdays: weekdays,
+      monthDay: monthDay,
       points: points,
       extra: extra,
       penalty: penalty,
       requiresApproval: handler ? r['approval'] == true : false,
-      dueDay: recurrence == 'once' ? dateOnly(DateTime.now()) : null,
+      dueDay: recurrence == 'once' ? dateOnly(dueDay) : null,
     ));
     toast(context, handler ? l.taskSaved : l.taskProposedToast);
   } else {
@@ -243,11 +253,12 @@ Future<void> editTask(BuildContext context, {TaskItem? task}) async {
       ..assigneeId = (r['assignee'] as String?) ?? task.assigneeId
       ..recurrence = recurrence
       ..weekdays = weekdays
+      ..monthDay = monthDay
       ..points = points
       ..extra = extra
       ..penalty = penalty
       ..requiresApproval = r['approval'] == true;
-    if (recurrence == 'once') task.dueDay ??= dateOnly(DateTime.now());
+    task.dueDay = recurrence == 'once' ? dateOnly(dueDay) : task.dueDay;
     app.commit();
   }
 }

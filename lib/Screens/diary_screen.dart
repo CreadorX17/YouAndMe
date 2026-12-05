@@ -37,6 +37,7 @@ class DiaryScreen extends StatelessWidget {
                       Text(e.text),
                     ]),
                     isThreeLine: true,
+                    onTap: e.authorId == me?.id ? () => _edit(context, e) : null,
                     trailing: e.authorId == me?.id
                         ? IconButton(
                             tooltip: l.delete,
@@ -50,6 +51,18 @@ class DiaryScreen extends StatelessWidget {
                 ),
             ]),
     );
+  }
+
+  Future<void> _edit(BuildContext context, JournalEntry e) async {
+    final l = context.l;
+    final app = context.appRead;
+    final r = await showFormSheet(context, title: l.editEntry, fields: [
+      FieldSpec('title', l.entryTitleField, FieldKind.text, initial: e.title, required: true),
+      FieldSpec('text', l.entryTextField, FieldKind.multiline, initial: e.text),
+      FieldSpec('shared', l.entrySharedSwitch, FieldKind.switcher, hint: l.entrySharedHint, initial: e.shared),
+    ]);
+    if (r == null) return;
+    app.editJournal(e, title: r['title'] as String, text: r['text'] as String, shared: r['shared'] == true);
   }
 
   Future<void> _add(BuildContext context) async {

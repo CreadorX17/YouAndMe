@@ -734,6 +734,24 @@ abstract class AppLocalizations {
   /// **'Semanal'**
   String get repWeekly;
 
+  /// No description provided for @repMonthly.
+  ///
+  /// In es, this message translates to:
+  /// **'Mensual'**
+  String get repMonthly;
+
+  /// No description provided for @taskMonthDay.
+  ///
+  /// In es, this message translates to:
+  /// **'Día del mes'**
+  String get taskMonthDay;
+
+  /// No description provided for @taskDueDay.
+  ///
+  /// In es, this message translates to:
+  /// **'Fecha'**
+  String get taskDueDay;
+
   /// No description provided for @taskWeekdays.
   ///
   /// In es, this message translates to:
@@ -1196,6 +1214,42 @@ abstract class AppLocalizations {
   /// **'Ajuste'**
   String get kindManual;
 
+  /// No description provided for @adjustPoints.
+  ///
+  /// In es, this message translates to:
+  /// **'Ajustar puntos'**
+  String get adjustPoints;
+
+  /// No description provided for @adjustAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Acción'**
+  String get adjustAction;
+
+  /// No description provided for @adjustAdd.
+  ///
+  /// In es, this message translates to:
+  /// **'Subir puntos'**
+  String get adjustAdd;
+
+  /// No description provided for @adjustRemove.
+  ///
+  /// In es, this message translates to:
+  /// **'Bajar puntos'**
+  String get adjustRemove;
+
+  /// No description provided for @adjustAmount.
+  ///
+  /// In es, this message translates to:
+  /// **'Cantidad'**
+  String get adjustAmount;
+
+  /// No description provided for @adjustReason.
+  ///
+  /// In es, this message translates to:
+  /// **'Motivo (opcional)'**
+  String get adjustReason;
+
   /// No description provided for @summaryTitle.
   ///
   /// In es, this message translates to:
@@ -1267,6 +1321,24 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Dónde se ganan los puntos'**
   String get chartCategories;
+
+  /// No description provided for @chartMoodCalendar.
+  ///
+  /// In es, this message translates to:
+  /// **'Calendario de ánimo'**
+  String get chartMoodCalendar;
+
+  /// No description provided for @moodNoCheckin.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin check-in'**
+  String get moodNoCheckin;
+
+  /// No description provided for @moodDayLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'{day}: {mood}'**
+  String moodDayLabel(String day, String mood);
 
   /// No description provided for @chartObligExtras.
   ///
@@ -1753,6 +1825,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Nueva nota'**
   String get newEntry;
+
+  /// No description provided for @editEntry.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar nota'**
+  String get editEntry;
 
   /// No description provided for @entryTitleField.
   ///

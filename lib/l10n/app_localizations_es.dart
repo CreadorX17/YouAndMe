@@ -383,6 +383,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get repWeekly => 'Semanal';
 
   @override
+  String get repMonthly => 'Mensual';
+
+  @override
+  String get taskMonthDay => 'Día del mes';
+
+  @override
+  String get taskDueDay => 'Fecha';
+
+  @override
   String get taskWeekdays => 'Días';
 
   @override
@@ -629,6 +638,24 @@ class AppLocalizationsEs extends AppLocalizations {
   String get kindManual => 'Ajuste';
 
   @override
+  String get adjustPoints => 'Ajustar puntos';
+
+  @override
+  String get adjustAction => 'Acción';
+
+  @override
+  String get adjustAdd => 'Subir puntos';
+
+  @override
+  String get adjustRemove => 'Bajar puntos';
+
+  @override
+  String get adjustAmount => 'Cantidad';
+
+  @override
+  String get adjustReason => 'Motivo (opcional)';
+
+  @override
   String get summaryTitle => 'Resumen';
 
   @override
@@ -665,6 +692,17 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get chartCategories => 'Dónde se ganan los puntos';
+
+  @override
+  String get chartMoodCalendar => 'Calendario de ánimo';
+
+  @override
+  String get moodNoCheckin => 'Sin check-in';
+
+  @override
+  String moodDayLabel(String day, String mood) {
+    return '$day: $mood';
+  }
 
   @override
   String get chartObligExtras => 'Obligatorias y extras';
@@ -916,6 +954,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get newEntry => 'Nueva nota';
+
+  @override
+  String get editEntry => 'Editar nota';
 
   @override
   String get entryTitleField => 'Título';

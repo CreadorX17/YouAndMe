@@ -239,6 +239,14 @@ class AppController extends ChangeNotifier {
   List<LedgerEntry> ledgerOf(String memberId) =>
       data.ledger.where((e) => e.memberId == memberId).toList()..sort((a, b) => b.at.compareTo(a.at));
 
+  /// Ajuste manual del Dom: sube o baja los puntos de alguien sin pasar por una tarea.
+  /// Devuelve false si quien llama no es Dom o la cantidad no vale.
+  bool adjustPoints(String memberId, int delta, String reason) {
+    if (!activeIsHandler || delta == 0) return false;
+    addLedger(memberId, delta.clamp(-9999, 9999), reason.trim().isEmpty ? 'Ajuste' : reason.trim());
+    return true;
+  }
+
   void addLedger(String memberId, int delta, String reason, {String kind = 'manual', String category = ''}) {
     if (memberId.isEmpty || delta == 0) return;
     data.ledger.add(LedgerEntry(memberId: memberId, delta: delta, reason: reason, kind: kind, category: category));
@@ -573,6 +581,14 @@ class AppController extends ChangeNotifier {
     commit();
   }
 
+  /// Ánimo (1-5) de un día: media de los check-in de esa persona ese día, o null si no hubo.
+  int? moodOnDay(String memberId, DateTime day) {
+    final k = dayKey(day);
+    final list = data.checkIns.where((c) => c.memberId == memberId && dayKey(c.at) == k).toList();
+    if (list.isEmpty) return null;
+    return (list.fold(0, (a, c) => a + c.mood) / list.length).round().clamp(1, 5);
+  }
+
   List<CheckIn> checkInsOf(String memberId) =>
       data.checkIns.where((c) => c.memberId == memberId).toList()..sort((a, b) => b.at.compareTo(a.at));
 
@@ -582,6 +598,22 @@ class AppController extends ChangeNotifier {
 
   void addJournal(JournalEntry e) {
     data.journal.add(e);
+    commit();
+  }
+
+  /// Solo la autora o el autor edita su nota. Al hacer privada una nota compartida se borra
+  /// la compartida (el borrado sí llega al móvil de la otra persona) y queda una copia privada
+  /// con otro id: la base de datos no puede avisar de que una fila dejó de ser visible.
+  void editJournal(JournalEntry e, {required String title, required String text, bool? shared}) {
+    if (e.authorId != activeMember?.id) return;
+    if (shared == false && e.shared) {
+      data.journal.removeWhere((x) => x.id == e.id);
+      data.journal.add(JournalEntry(authorId: e.authorId, title: title, text: text, shared: false, at: e.at));
+    } else {
+      e.title = title;
+      e.text = text;
+      if (shared != null) e.shared = shared;
+    }
     commit();
   }
 

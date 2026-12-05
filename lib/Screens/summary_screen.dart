@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../Theme/app_theme.dart';
 import '../Widgets/app_scope.dart';
 import '../Widgets/charts.dart';
+import '../Widgets/mood_calendar.dart';
 import '../l10n/l10n_x.dart';
 
 class SummaryScreen extends StatefulWidget {
@@ -94,6 +95,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
               ? Text(l.summaryNoData)
               : BarChart(values: comp, labels: labels, semanticsLabel: l.semBarsChart),
         ),
+        _ChartCard(title: l.chartMoodCalendar, child: MoodCalendar(memberId: pet.id)),
         _ChartCard(
           title: l.chartCategories,
           child: catEntries.isEmpty

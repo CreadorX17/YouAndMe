@@ -74,11 +74,11 @@ class _CalendarScreenState extends State<CalendarScreen> {
                     selected: isSel,
                     label: DateFormat.MMMMd(locale).format(d),
                     child: InkWell(
-                      customBorder: const CircleBorder(),
+                      customBorder: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                       onTap: () => setState(() => selected = d),
                       child: Container(
                         decoration: BoxDecoration(
-                          shape: BoxShape.circle,
+                          borderRadius: BorderRadius.circular(10),
                           color: isSel ? context.scheme.primary : null,
                           border: isToday && !isSel ? Border.all(color: context.scheme.primary, width: 2) : null,
                         ),

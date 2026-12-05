@@ -29,8 +29,9 @@ class TaskItem {
     this.description = '',
     this.category = 'routine',
     this.assigneeId = '',
-    this.recurrence = 'daily', // once | daily | weekly
+    this.recurrence = 'daily', // once | daily | weekly | monthly
     this.weekdays = const [],
+    this.monthDay = 0,
     this.points = 1,
     this.extra = false, // true = opcional con bonus
     this.penalty = 0, // GPP que se descuentan si una obligatoria no se cumple
@@ -51,6 +52,7 @@ class TaskItem {
   String assigneeId;
   String recurrence;
   List<int> weekdays; // 1=lunes … 7=domingo
+  int monthDay; // mensual: día del mes (1-31); 0 = el día en que se creó
   int points;
   bool extra;
   int penalty;
@@ -70,6 +72,10 @@ class TaskItem {
         return dueDay != null && dayKey(dueDay!) == dayKey(d);
       case 'weekly':
         return weekdays.contains(d.weekday);
+      case 'monthly':
+        // En los meses más cortos toca el último día (el 31 cae el 28, 29 o 30).
+        final target = monthDay > 0 ? monthDay : createdAt.day;
+        return d.day == target.clamp(1, DateTime(d.year, d.month + 1, 0).day);
       default:
         return true;
     }
@@ -111,6 +117,7 @@ class TaskItem {
         'assigneeId': assigneeId,
         'recurrence': recurrence,
         'weekdays': weekdays,
+        'monthDay': monthDay,
         'points': points,
         'extra': extra,
         'penalty': penalty,
@@ -129,6 +136,7 @@ class TaskItem {
         assigneeId: jStr(j, 'assigneeId'),
         recurrence: jStr(j, 'recurrence', 'daily'),
         weekdays: ((j['weekdays'] as List?) ?? const []).map((e) => (e as num).toInt()).toList(),
+        monthDay: jInt(j, 'monthDay'),
         points: jInt(j, 'points', 1),
         extra: jBool(j, 'extra'),
         penalty: jInt(j, 'penalty'),

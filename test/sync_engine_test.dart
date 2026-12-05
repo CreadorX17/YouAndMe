@@ -133,6 +133,22 @@ void main() {
     expect(dom.app.data.tasks.map((e) => e.title), pet.app.data.tasks.map((e) => e.title));
   });
 
+  test('making a shared note private removes it from the other phone', () async {
+    final e = JournalEntry(authorId: pet.me.id, title: 'Para los dos', text: 'hola', shared: true);
+    pet.app.addJournal(e);
+    await pet.sync();
+    await dom.sync();
+    expect(dom.app.data.journal.map((x) => x.title), ['Para los dos']);
+
+    pet.app.editJournal(e, title: 'Para los dos', text: 'hola', shared: false);
+    await pet.sync();
+    await dom.sync();
+    // El servidor de pruebas no aplica las reglas de lectura (el real oculta la copia privada);
+    // lo que importa es que la compartida original ya no está.
+    expect(dom.app.data.journal.where((x) => x.id == e.id), isEmpty);
+    expect(pet.app.data.journal.single.shared, false);
+  });
+
   test('deleting travels to the other phone', () async {
     final t = TaskItem(title: 'Borrar', assigneeId: pet.me.id);
     dom.app.addTask(t);

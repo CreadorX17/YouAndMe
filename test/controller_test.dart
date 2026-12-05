@@ -115,6 +115,64 @@ void main() {
     expect(c.tryUnlock('1234'), isTrue);
   });
 
+  test('only the author edits a note; unsharing replaces it with a private copy', () {
+    c.setActiveMember(pet.id);
+    final e = JournalEntry(authorId: pet.id, title: 'a', text: 'x');
+    c.addJournal(e);
+    c.editJournal(e, title: 'b', text: 'y', shared: true);
+    expect((e.title, e.text, e.shared), ('b', 'y', true));
+    expect(c.journalFor(c.members.first.id).map((x) => x.title), ['b']);
+
+    c.editJournal(e, title: 'b', text: 'z', shared: false);
+    final mine = c.data.journal.single;
+    expect((mine.title, mine.text, mine.shared), ('b', 'z', false));
+    expect(mine.id, isNot(e.id)); // el borrado de la compartida viaja como tumba
+    expect(c.journalFor(c.members.first.id), isEmpty);
+
+    c.setActiveMember(c.members.first.id);
+    c.editJournal(mine, title: 'hack', text: 'hack');
+    expect(mine.title, 'b');
+  });
+
+  test('recurrence: daily, weekly, monthly and once are due on the right days', () {
+    final daily = TaskItem(title: 'd', recurrence: 'daily');
+    final weekly = TaskItem(title: 'w', recurrence: 'weekly', weekdays: [1, 4]);
+    final monthly = TaskItem(title: 'm', recurrence: 'monthly', monthDay: 31);
+    final once = TaskItem(title: 'o', recurrence: 'once', dueDay: DateTime(2027, 3, 9));
+    expect(daily.isDueOn(DateTime(2027, 3, 10)), true);
+    expect(weekly.isDueOn(DateTime(2027, 3, 8)), true); // lunes
+    expect(weekly.isDueOn(DateTime(2027, 3, 9)), false);
+    expect(monthly.isDueOn(DateTime(2027, 3, 31)), true);
+    expect(monthly.isDueOn(DateTime(2027, 4, 30)), true); // abril no tiene 31
+    expect(monthly.isDueOn(DateTime(2027, 4, 29)), false);
+    expect(monthly.isDueOn(DateTime(2028, 2, 29)), true); // bisiesto
+    expect(once.isDueOn(DateTime(2027, 3, 9)), true);
+    expect(once.isDueOn(DateTime(2027, 3, 10)), false);
+    expect(TaskItem.fromJson(monthly.toJson()).monthDay, 31);
+  });
+
+  test('mood of a day is the average of the check-ins of that day', () {
+    final day = DateTime(2027, 3, 9, 10);
+    expect(c.moodOnDay(pet.id, day), isNull);
+    c.addCheckIn(CheckIn(memberId: pet.id, mood: 1, at: day));
+    c.addCheckIn(CheckIn(memberId: pet.id, mood: 4, at: day.add(const Duration(hours: 5))));
+    c.addCheckIn(CheckIn(memberId: pet.id, mood: 5, at: day.add(const Duration(days: 1))));
+    expect(c.moodOnDay(pet.id, day), 3); // (1+4)/2 = 2.5 → 3
+    expect(c.moodOnDay(pet.id, day.add(const Duration(days: 1))), 5);
+    expect(c.moodOnDay(c.members.first.id, day), isNull);
+  });
+
+  test('only the dom adjusts points by hand, up or down', () {
+    expect(c.adjustPoints(pet.id, 10, 'Buen trabajo'), true);
+    expect(c.adjustPoints(pet.id, -4, ''), true);
+    expect(c.balance(pet.id), 6);
+    expect(c.ledgerOf(pet.id).map((e) => e.kind).toSet(), {'manual'});
+    expect(c.adjustPoints(pet.id, 0, 'nada'), false);
+    c.setActiveMember(pet.id);
+    expect(c.adjustPoints(pet.id, 50, 'trampa'), false);
+    expect(c.balance(pet.id), 6);
+  });
+
   test('private journal entries are hidden from the other person', () {
     final dom = c.members.first;
     c.addJournal(JournalEntry(authorId: pet.id, title: 'secret', text: 'x'));

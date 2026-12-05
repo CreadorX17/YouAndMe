@@ -383,6 +383,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get repWeekly => 'Weekly';
 
   @override
+  String get repMonthly => 'Monthly';
+
+  @override
+  String get taskMonthDay => 'Day of the month';
+
+  @override
+  String get taskDueDay => 'Date';
+
+  @override
   String get taskWeekdays => 'Days';
 
   @override
@@ -629,6 +638,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kindManual => 'Adjustment';
 
   @override
+  String get adjustPoints => 'Adjust points';
+
+  @override
+  String get adjustAction => 'Action';
+
+  @override
+  String get adjustAdd => 'Add points';
+
+  @override
+  String get adjustRemove => 'Remove points';
+
+  @override
+  String get adjustAmount => 'Amount';
+
+  @override
+  String get adjustReason => 'Reason (optional)';
+
+  @override
   String get summaryTitle => 'Summary';
 
   @override
@@ -665,6 +692,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chartCategories => 'Where points come from';
+
+  @override
+  String get chartMoodCalendar => 'Mood calendar';
+
+  @override
+  String get moodNoCheckin => 'No check-in';
+
+  @override
+  String moodDayLabel(String day, String mood) {
+    return '$day: $mood';
+  }
 
   @override
   String get chartObligExtras => 'Mandatory and extras';
@@ -916,6 +954,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get newEntry => 'New note';
+
+  @override
+  String get editEntry => 'Edit note';
 
   @override
   String get entryTitleField => 'Title';
