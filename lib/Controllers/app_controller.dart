@@ -46,6 +46,13 @@ class AppController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Sustituye los datos por los que resultan de sincronizar con la pareja.
+  void applyRemote(AppData next) {
+    data = next;
+    notifyListeners();
+    _storage.save(data);
+  }
+
   void commit() {
     notifyListeners();
     _storage.save(data);
