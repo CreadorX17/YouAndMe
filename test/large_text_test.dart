@@ -65,4 +65,69 @@ void main() {
       expect(broken, isEmpty);
     });
   }
+
+  Future<void> phone(WidgetTester tester, double scale) async {
+    tester.view.physicalSize = const Size(360, 740);
+    tester.view.devicePixelRatio = 1;
+    tester.platformDispatcher.textScaleFactorTestValue = scale;
+    addTearDown(() {
+      tester.view.reset();
+      tester.platformDispatcher.clearTextScaleFactorTestValue();
+    });
+    SharedPreferences.setMockInitialValues({});
+  }
+
+  testWidgets('sign in, sign up and setup fit at text scale 2.0', (tester) async {
+    await phone(tester, 2.0);
+    final c = AppController(StorageService());
+    await c.load();
+    final auth = AuthController(FakeAuthService(false));
+    await tester.pumpWidget(YouAndMeApp(controller: c, auth: auth, dynamics: FakeDynamicsService(), sync: syncFor(c)));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull); // inicio de sesión
+    await tester.scrollUntilVisible(find.text('Create account'), 200, scrollable: find.byType(Scrollable).first);
+    await tester.tap(find.text('Create account'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull); // registro
+  });
+
+  testWidgets('setup fits at text scale 2.0, creating and joining', (tester) async {
+    await phone(tester, 2.0);
+    final c = AppController(StorageService());
+    await c.load();
+    await tester.pumpWidget(YouAndMeApp(
+        controller: c, auth: AuthController(FakeAuthService(true)), dynamics: FakeDynamicsService(), sync: syncFor(c)));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    await tester.scrollUntilVisible(find.text('Join with a code'), 200, scrollable: find.byType(Scrollable).first);
+    await tester.tap(find.text('Join with a code'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('the task form sheet fits at text scale 2.0', (tester) async {
+    await phone(tester, 2.0);
+    final c = AppController(StorageService(), initial: AppData.seeded());
+    final dom = Member(name: 'Tay', role: MemberRole.handler);
+    final pet = Member(name: 'Luna', role: MemberRole.pet);
+    c.data.members.addAll([dom, pet]);
+    c.settings
+      ..activeMemberId = dom.id
+      ..onboarded = true;
+    c.addTask(TaskItem(title: 'Pasear', assigneeId: pet.id));
+    await tester.pumpWidget(YouAndMeApp(
+        controller: c, auth: AuthController(FakeAuthService(true)), dynamics: FakeDynamicsService(), sync: syncFor(c)));
+    await tester.pumpAndSettle();
+    GoRouter.of(tester.element(find.byType(Scaffold).first)).go(Routes.tasks);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(Tab).at(1)); // «Todas»: ahí se editan
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.edit_outlined).first);
+    await tester.pumpAndSettle();
+    expect(find.byType(BottomSheet), findsOneWidget); // la hoja de edición de verdad se abrió
+    expect(tester.takeException(), isNull);
+    await tester.drag(find.byType(SingleChildScrollView).last, const Offset(0, -3000));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull); // también los botones del final (Eliminar, Cancelar, Guardar)
+  });
 }
