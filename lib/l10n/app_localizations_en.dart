@@ -883,6 +883,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get activeProfile => 'Active profile';
 
   @override
+  String showingPet(String name) {
+    return 'Showing $name';
+  }
+
+  @override
   String get moreTitle => 'More';
 
   @override
@@ -1762,6 +1767,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fontPixel => 'Pixel (retro)';
+
+  @override
+  String get textSizeTitle => 'Text size';
+
+  @override
+  String get textSizeNormal => 'Normal';
+
+  @override
+  String get textSizeLarge => 'Large';
+
+  @override
+  String get textSizeXLarge => 'Extra large';
 
   @override
   String get fontPixelNote =>

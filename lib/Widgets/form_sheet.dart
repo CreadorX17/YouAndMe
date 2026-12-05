@@ -301,19 +301,27 @@ class _FormSheetState extends State<_FormSheet> {
               padding: const EdgeInsets.only(bottom: 8),
               child: Text(error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
             ),
-          Row(children: [
-            if (widget.canDelete)
-              TextButton.icon(
+          if (widget.canDelete)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
                 onPressed: () => Navigator.pop(context, {deleteKey: true}),
                 icon: const Icon(Icons.delete_outline),
                 label: Text(AppLocalizations.of(context).delete),
                 style: TextButton.styleFrom(foregroundColor: Theme.of(context).colorScheme.error),
               ),
-            const Spacer(),
-            TextButton(onPressed: () => Navigator.pop(context), child: Text(AppLocalizations.of(context).cancel)),
-            const SizedBox(width: 8),
-            FilledButton(onPressed: _save, child: Text(widget.saveLabel ?? AppLocalizations.of(context).save)),
-          ]),
+            ),
+          // Cancelar y Guardar en una fila; si no caben (texto grande) pasan a columna con Guardar abajo, al alcance del pulgar.
+          OverflowBar(
+            alignment: MainAxisAlignment.end,
+            spacing: 8,
+            overflowSpacing: 8,
+            overflowAlignment: OverflowBarAlignment.end,
+            children: [
+              TextButton(onPressed: () => Navigator.pop(context), child: Text(AppLocalizations.of(context).cancel)),
+              FilledButton(onPressed: _save, child: Text(widget.saveLabel ?? AppLocalizations.of(context).save)),
+            ],
+          ),
         ]),
       ),
     );

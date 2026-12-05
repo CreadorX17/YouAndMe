@@ -80,7 +80,17 @@ class _YouAndMeAppState extends State<YouAndMeApp> with WidgetsBindingObserver {
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
-          builder: (context, child) => c.locked ? const LockScreen() : (child ?? const SizedBox.shrink()),
+          builder: (context, child) {
+            // Tamaño de texto de la app, además del que ya pide el sistema.
+            final mq = MediaQuery.of(context);
+            final extra = switch (c.settings.textSize) { 'large' => 1.15, 'xlarge' => 1.3, _ => 1.0 };
+            final body = c.locked ? const LockScreen() : (child ?? const SizedBox.shrink());
+            if (extra == 1.0) return body;
+            return MediaQuery(
+              data: mq.copyWith(textScaler: TextScaler.linear(mq.textScaler.scale(1) * extra)),
+              child: body,
+            );
+          },
         );
       }),
     );

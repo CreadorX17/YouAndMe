@@ -26,6 +26,7 @@ class ConsequencesScreen extends StatelessWidget {
           bottom: TabBar(tabs: [Tab(text: l.tabAgreed), Tab(text: l.tabIdeas), Tab(text: l.tabSuggestions)]),
         ),
         floatingActionButton: FloatingActionButton.extended(
+        heroTag: null,
           onPressed: () => addConsequence(context),
           icon: const Icon(Icons.add_rounded),
           label: Text(handler ? l.newConsequence : l.suggestConsequence),

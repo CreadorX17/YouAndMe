@@ -24,6 +24,7 @@ class ProfilesScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l.profilesTitle)),
       floatingActionButton: FloatingActionButton.extended(
+        heroTag: null,
         onPressed: () => _edit(context),
         icon: const Icon(Icons.person_add_alt_1_rounded),
         label: Text(l.addPerson),
@@ -34,7 +35,7 @@ class ProfilesScreen extends StatelessWidget {
             child: ListTile(
               leading: CircleAvatar(backgroundColor: Color(m.color).withValues(alpha: 0.3), child: Text(m.emoji)),
               title: Text(m.display, style: const TextStyle(fontWeight: FontWeight.w800)),
-              subtitle: Text({role(m.role), memberTitle(l, m)}.join(' · ')),
+              subtitle: Text([if (m.id == app.settings.activeMemberId) l.setupYou, ...{role(m.role), memberTitle(l, m)}].join(' · ')),
               trailing: const Icon(Icons.edit_outlined),
               onTap: () => _edit(context, m),
             ),

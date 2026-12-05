@@ -25,3 +25,12 @@ Las pantallas reservan un recuadro de imagen para cuando existan los dibujos.
 |---|---|
 | < 840 px | Barra inferior |
 | ≥ 840 px | Barra lateral (PC / tablet) |
+
+## Comodidad de uso
+
+- **Tamaño del texto:** además del ajuste del sistema, *Ajustes → Apariencia* permite elegir Normal, Grande o Muy grande (es de cada dispositivo).
+- **Texto grande sin desbordes:** una prueba automática (`test/large_text_test.dart`) recorre todas las pantallas, las de entrada y las hojas de formulario en un móvil de 360 px con el texto a 1,5× y 2×. Las cuadrículas de celdas fijas (Más, Calendario) crecen o limitan el texto en lugar de recortarlo.
+- **Botones al alcance del pulgar:** en las hojas, Guardar queda abajo a la derecha; si no caben dos botones en una fila pasan a columna. Eliminar va aparte, lejos de Guardar.
+- **Deslizar entre pestañas** en el móvil (inicio, tareas, entrenar, más).
+- **Fondo claro suave:** lavanda en lugar de blanco puro, que cansa la vista.
+- **Selección sin depender del color:** el semáforo, los chips y el calendario de ánimo llevan además forma, número o icono, y avisan a los lectores de pantalla.

@@ -44,6 +44,40 @@ begin
   exception when others then
     if sqlerrm like 'FAIL%' then raise; end if;
   end;
+  -- Borrar la nota del Dom (tumba con data vacía) no está permitido a otra persona.
+  begin
+    insert into public.records (dynamic_id, collection, id, data, deleted) values (dyn, 'journal', 'jShared', '{}', true)
+      on conflict (dynamic_id, collection, id) do update set data = excluded.data, deleted = excluded.deleted;
+    raise exception 'FAIL: pet deleted a note of the Dom';
+  exception when others then
+    if sqlerrm like 'FAIL%' then raise; end if;
+  end;
+  -- Imágenes: un miembro sube a la carpeta de su dinámica y a ninguna otra.
+  insert into storage.objects (bucket_id, name) values ('task-images', dyn::text || '/ok.jpg');
+  begin
+    insert into storage.objects (bucket_id, name) values ('task-images', gen_random_uuid()::text || '/ajena.jpg');
+    raise exception 'FAIL: pet uploaded to another dynamic folder';
+  exception when others then
+    if sqlerrm like 'FAIL%' then raise; end if;
+  end;
+  reset role;
+
+  -- La autora sí puede borrar su nota (tumba con data vacía) y la otra persona recibe la tumba.
+  perform set_config('request.jwt.claims', json_build_object('sub', u_dom, 'role', 'authenticated')::text, true);
+  set local role authenticated;
+  insert into public.records (dynamic_id, collection, id, data, deleted) values (dyn, 'journal', 'jPriv', '{}', true)
+    on conflict (dynamic_id, collection, id) do update set data = excluded.data, deleted = excluded.deleted;
+  insert into public.records (dynamic_id, collection, id, data, deleted) values (dyn, 'journal', 'jShared', '{}', true)
+    on conflict (dynamic_id, collection, id) do update set data = excluded.data, deleted = excluded.deleted;
+  reset role;
+  perform set_config('request.jwt.claims', json_build_object('sub', u_pet, 'role', 'authenticated')::text, true);
+  set local role authenticated;
+  select count(*) into n from public.records where id = 'jShared' and deleted and data = '{}'::jsonb;
+  if n <> 1 then raise exception 'FAIL: pet did not receive the deleted-note tombstone'; end if;
+  select count(*) into n from public.records where id = 'jPriv';
+  if n <> 1 then raise exception 'FAIL: pet should only see an empty tombstone of the deleted private note'; end if;
+  select count(*) into n from public.records where id = 'jPriv' and data <> '{}'::jsonb;
+  if n <> 0 then raise exception 'FAIL: pet can read the content of a private note'; end if;
   reset role;
 
   perform set_config('request.jwt.claims', json_build_object('sub', u_out, 'role', 'authenticated')::text, true);
@@ -52,6 +86,12 @@ begin
   if n <> 0 then raise exception 'FAIL: outsider sees % records', n; end if;
   select count(*) into n from public.dynamics;
   if n <> 0 then raise exception 'FAIL: outsider sees dynamics'; end if;
+  begin
+    insert into storage.objects (bucket_id, name) values ('task-images', dyn::text || '/intruso.jpg');
+    raise exception 'FAIL: outsider uploaded an image';
+  exception when others then
+    if sqlerrm like 'FAIL%' then raise; end if;
+  end;
   begin
     perform public.redeem_invite(code, 'mOut');
     raise exception 'FAIL: used invite worked twice';

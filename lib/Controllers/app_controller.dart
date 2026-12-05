@@ -75,6 +75,19 @@ class AppController extends ChangeNotifier {
     commit();
   }
 
+  /// Mascota que se está viendo (solo en esta sesión del Dom). Nulo = la primera.
+  String? focusPetId;
+
+  void setFocusPet(String id) {
+    focusPetId = id;
+    notifyListeners();
+  }
+
+  void setTextSize(String size) {
+    settings.textSize = size;
+    commit();
+  }
+
   void setThemeMode(String mode) {
     settings.themeMode = mode;
     commit();

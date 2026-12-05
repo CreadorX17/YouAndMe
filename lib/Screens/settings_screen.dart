@@ -200,6 +200,23 @@ class SettingsScreen extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(20, 6, 20, 0),
           child: Text(l.fontPixelNote, style: context.text.bodySmall),
         ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
+          child: Text(l.textSizeTitle, style: context.text.bodySmall),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: SegmentedButton<String>(
+            showSelectedIcon: false,
+            segments: [
+              ButtonSegment(value: 'normal', label: Text(l.textSizeNormal)),
+              ButtonSegment(value: 'large', label: Text(l.textSizeLarge)),
+              ButtonSegment(value: 'xlarge', label: Text(l.textSizeXLarge)),
+            ],
+            selected: {s.textSize},
+            onSelectionChanged: (v) => app.setTextSize(v.first),
+          ),
+        ),
         title(l.security),
         ListTile(
           leading: const Icon(Icons.lock_outline_rounded),

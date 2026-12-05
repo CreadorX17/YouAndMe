@@ -1670,6 +1670,12 @@ abstract class AppLocalizations {
   /// **'Perfil activo'**
   String get activeProfile;
 
+  /// No description provided for @showingPet.
+  ///
+  /// In es, this message translates to:
+  /// **'Mostrando a {name}'**
+  String showingPet(String name);
+
   /// No description provided for @moreTitle.
   ///
   /// In es, this message translates to:
@@ -3355,6 +3361,30 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Pixel (retro)'**
   String get fontPixel;
+
+  /// No description provided for @textSizeTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Tamaño del texto'**
+  String get textSizeTitle;
+
+  /// No description provided for @textSizeNormal.
+  ///
+  /// In es, this message translates to:
+  /// **'Normal'**
+  String get textSizeNormal;
+
+  /// No description provided for @textSizeLarge.
+  ///
+  /// In es, this message translates to:
+  /// **'Grande'**
+  String get textSizeLarge;
+
+  /// No description provided for @textSizeXLarge.
+  ///
+  /// In es, this message translates to:
+  /// **'Muy grande'**
+  String get textSizeXLarge;
 
   /// No description provided for @fontPixelNote.
   ///

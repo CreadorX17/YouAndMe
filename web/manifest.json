@@ -1,12 +1,12 @@
 {
-    "name": "you_and_me",
-    "short_name": "you_and_me",
+    "name": "YouAndMe",
+    "short_name": "YouAndMe",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "background_color": "#F2EEFA",
+    "theme_color": "#BDA8EE",
+    "description": "Tareas, puntos, premios y seguridad para vuestra dinámica.",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {
