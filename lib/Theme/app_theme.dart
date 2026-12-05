@@ -154,7 +154,7 @@ abstract final class AppTheme {
         checkmarkColor: scheme.onPrimary,
         labelStyle: WidgetStateTextStyle.resolveWith((states) => TextStyle(
               fontWeight: FontWeight.w700,
-              color: states.contains(WidgetState.selected) ? scheme.onPrimary : scheme.onSurface,
+              color: states.contains(WidgetState.selected) ? scheme.onPrimary : tones.accentText,
             )),
       ),
       snackBarTheme: const SnackBarThemeData(behavior: SnackBarBehavior.floating),
