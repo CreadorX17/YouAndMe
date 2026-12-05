@@ -60,7 +60,7 @@ Usar `records` genérico evita una migración por cada campo nuevo y encaja con 
 | 2.5 | **Hecho:** motor de sincronización. Compara cada registro con su huella de la última sincronización (3 vías): si solo cambió en el servidor se adopta, si solo cambió aquí se sube y si cambió en ambos gana el último en sincronizar; en la primera sincronización de un móvil gana el servidor. Sin conexión los cambios quedan pendientes. Los cambios que el servidor rechaza por permisos se revierten y se avisa en Ajustes. Se lanza 2 s después de un cambio, al volver a abrir la app y con el botón «Sincronizar ahora». |
 | 2.6 | **Hecho:** escucha en vivo de la tabla `records` (cambios de la pareja al momento, con una consulta de seguridad cada 60 s), indicador «En vivo» en Ajustes y recuperar la dinámica al entrar con la misma cuenta en otro dispositivo. |
 | 2.7 | Tests de conflictos (dos móviles editando a la vez). |
-| 2.8 | Exportar datos y borrar cuenta. |
+| 2.8 | **Hecho:** exportar datos (copia de seguridad en Ajustes → Datos) y borrar la cuenta (Ajustes → Zona de peligro, pide escribir el correo). Al borrar, la dinámica sigue con la pareja y la propiedad pasa a ella; si estabas solo, se borra la dinámica entera; tus notas privadas del diario se borran siempre. Función `delete_my_account` verificada en `supabase/tests/delete_account_check.sql`. |
 
 ## Decisiones pendientes (propuesta entre paréntesis)
 

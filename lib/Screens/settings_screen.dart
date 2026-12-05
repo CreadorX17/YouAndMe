@@ -227,9 +227,30 @@ class SettingsScreen extends StatelessWidget {
             if (context.mounted) toast(context, l.copied);
           },
         ),
+        title(l.dangerZone),
+        ListTile(
+          leading: Icon(Icons.delete_forever_outlined, color: context.scheme.error),
+          title: Text(l.deleteAccountTitle, style: TextStyle(color: context.scheme.error)),
+          subtitle: Text(l.deleteAccountHint),
+          onTap: () => _deleteAccount(context),
+        ),
         const SizedBox(height: 24),
       ]),
     );
+  }
+
+  Future<void> _deleteAccount(BuildContext context) async {
+    final l = context.l;
+    final auth = context.read<AuthController>();
+    final app = context.appRead;
+    final email = auth.email ?? '';
+    final ok = await showDialog<bool>(context: context, builder: (_) => _DeleteAccountDialog(email: email));
+    if (ok != true) return;
+    if (await auth.deleteAccount()) {
+      await app.wipeAll();
+    } else if (context.mounted) {
+      toast(context, auth.error == null ? l.errUnknown : authFailureText(l, auth.error!));
+    }
   }
 
   Future<void> _setPin(BuildContext context) async {
@@ -309,6 +330,56 @@ class _SyncTile extends StatelessWidget {
         onPressed: sync.status == SyncStatus.syncing ? null : sync.syncNow,
         child: Text(l.syncNow),
       ),
+    );
+  }
+}
+
+/// Pide escribir el correo de la cuenta antes de permitir el borrado definitivo.
+class _DeleteAccountDialog extends StatefulWidget {
+  const _DeleteAccountDialog({required this.email});
+  final String email;
+  @override
+  State<_DeleteAccountDialog> createState() => _DeleteAccountDialogState();
+}
+
+class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
+  final typed = TextEditingController();
+
+  @override
+  void dispose() {
+    typed.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final scheme = Theme.of(context).colorScheme;
+    final matches = widget.email.isNotEmpty && typed.text.trim().toLowerCase() == widget.email.toLowerCase();
+    return AlertDialog(
+      title: Text(l.deleteAccountTitle),
+      content: SingleChildScrollView(
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(l.deleteAccountBody),
+          const SizedBox(height: 12),
+          Text(l.deleteAccountType(widget.email), style: Theme.of(context).textTheme.bodySmall),
+          const SizedBox(height: 8),
+          TextField(
+            controller: typed,
+            keyboardType: TextInputType.emailAddress,
+            onChanged: (_) => setState(() {}),
+            decoration: InputDecoration(labelText: l.emailField),
+          ),
+        ]),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context, false), child: Text(l.cancel)),
+        FilledButton(
+          style: FilledButton.styleFrom(backgroundColor: scheme.error, foregroundColor: scheme.onError),
+          onPressed: matches ? () => Navigator.pop(context, true) : null,
+          child: Text(l.deleteAccountAction),
+        ),
+      ],
     );
   }
 }

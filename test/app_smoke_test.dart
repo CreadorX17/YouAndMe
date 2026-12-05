@@ -1,3 +1,4 @@
+import 'package:you_and_me/Services/auth_service.dart';
 import 'package:you_and_me/Services/dynamics_service.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter/material.dart';
@@ -191,5 +192,75 @@ void main() {
   testWidgets('without an existing dynamic there is no restore card', (tester) async {
     await openSetup(tester);
     expect(find.text('Restore my dynamic'), findsNothing);
+  });
+
+  testWidgets('deleting the account needs the typed email and wipes this device', (tester) async {
+    final auth = FakeAuthService(true);
+    tester.view.physicalSize = const Size(900, 3200);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    SharedPreferences.setMockInitialValues({});
+    final c = AppController(StorageService());
+    await c.load();
+    await tester.pumpWidget(YouAndMeApp(
+      controller: c,
+      auth: AuthController(auth),
+      dynamics: FakeDynamicsService(),
+      sync: syncFor(c),
+    ));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(FilledButton));
+    await tester.pumpAndSettle();
+    expect(c.needsSetup, isFalse);
+    GoRouter.of(tester.element(find.byType(NavigationRail))).go('/settings');
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Delete my account'), 300, scrollable: find.byType(Scrollable).first);
+    await tester.tap(find.text('Delete my account'));
+    await tester.pumpAndSettle();
+
+    FilledButton button() => tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Delete forever'));
+    expect(button().onPressed, isNull);
+    await tester.enterText(find.byType(TextField).last, 'otro@test.invalid');
+    await tester.pump();
+    expect(button().onPressed, isNull);
+    await tester.enterText(find.byType(TextField).last, 'ME@test.invalid');
+    await tester.pump();
+    expect(button().onPressed, isNotNull);
+    await tester.tap(find.widgetWithText(FilledButton, 'Delete forever'));
+    await tester.pumpAndSettle();
+
+    expect(auth.calls, contains('delete'));
+    expect(c.needsSetup, isTrue);
+    expect(find.text('Sign in to YouAndMe'), findsOneWidget);
+  });
+
+  testWidgets('a failed account deletion keeps the data', (tester) async {
+    final auth = FakeAuthService(true)..failNext = AuthFailure.network;
+    tester.view.physicalSize = const Size(900, 3200);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    SharedPreferences.setMockInitialValues({});
+    final c = AppController(StorageService());
+    await c.load();
+    await tester.pumpWidget(YouAndMeApp(
+      controller: c,
+      auth: AuthController(auth),
+      dynamics: FakeDynamicsService(),
+      sync: syncFor(c),
+    ));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(FilledButton));
+    await tester.pumpAndSettle();
+    GoRouter.of(tester.element(find.byType(NavigationRail))).go('/settings');
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Delete my account'), 300, scrollable: find.byType(Scrollable).first);
+    await tester.tap(find.text('Delete my account'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, 'me@test.invalid');
+    await tester.pump();
+    await tester.tap(find.widgetWithText(FilledButton, 'Delete forever'));
+    await tester.pumpAndSettle();
+    expect(c.needsSetup, isFalse);
+    expect(find.text("Can't reach the server. Try again."), findsOneWidget);
   });
 }

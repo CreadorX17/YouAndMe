@@ -747,5 +747,12 @@
   "@restoreTitle": {"placeholders": {"name": {"type": "String"}}},
   "restoreBody": "Esta cuenta ya pertenece a una dinámica. Recupérala para traer aquí todos vuestros datos.",
   "restoreAction": "Recuperar mi dinámica",
-  "syncLive": "En vivo"
+  "syncLive": "En vivo",
+  "dangerZone": "Zona de peligro",
+  "deleteAccountTitle": "Borrar mi cuenta",
+  "deleteAccountHint": "Elimina tu cuenta y los datos de este dispositivo. No se puede deshacer.",
+  "deleteAccountBody": "Se borrará tu cuenta para siempre y tus notas privadas del diario. Si tu pareja sigue en la dinámica, ella conserva lo compartido y la dinámica continúa; si estabas solo, la dinámica se elimina entera. Antes puedes copiar tus datos en «Copiar copia de seguridad».",
+  "deleteAccountAction": "Borrar para siempre",
+  "deleteAccountType": "Para confirmar, escribe tu correo: {email}",
+  "@deleteAccountType": {"placeholders": {"email": {"type": "String"}}}
 }

@@ -1693,4 +1693,26 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get syncLive => 'En vivo';
+
+  @override
+  String get dangerZone => 'Zona de peligro';
+
+  @override
+  String get deleteAccountTitle => 'Borrar mi cuenta';
+
+  @override
+  String get deleteAccountHint =>
+      'Elimina tu cuenta y los datos de este dispositivo. No se puede deshacer.';
+
+  @override
+  String get deleteAccountBody =>
+      'Se borrará tu cuenta para siempre y tus notas privadas del diario. Si tu pareja sigue en la dinámica, ella conserva lo compartido y la dinámica continúa; si estabas solo, la dinámica se elimina entera. Antes puedes copiar tus datos en «Copiar mis datos».';
+
+  @override
+  String get deleteAccountAction => 'Borrar para siempre';
+
+  @override
+  String deleteAccountType(String email) {
+    return 'Para confirmar, escribe tu correo: $email';
+  }
 }

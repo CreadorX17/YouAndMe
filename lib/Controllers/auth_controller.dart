@@ -61,6 +61,14 @@ class AuthController extends ChangeNotifier {
 
   Future<void> signOut() => _run(_service.signOut);
 
+  /// Devuelve true si la cuenta se borró.
+  Future<bool> deleteAccount() async =>
+      await _run(() async {
+        await _service.deleteAccount();
+        return true;
+      }) ??
+      false;
+
   void clearError() {
     error = null;
     notifyListeners();
