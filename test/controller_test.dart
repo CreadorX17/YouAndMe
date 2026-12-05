@@ -340,4 +340,17 @@ void main() {
     c.cancelScene(s);
     expect(c.scenesOn(day), isEmpty);
   });
+
+  test('deleting a task reports its image so storage can be cleaned', () {
+    final gone = <String>[];
+    c.onImageOrphaned = gone.add;
+    final withImg = TaskItem(title: 'A', assigneeId: pet.id, imagePath: 'dyn/a.jpg');
+    final noImg = TaskItem(title: 'B', assigneeId: pet.id);
+    c.addTask(withImg);
+    c.addTask(noImg);
+    c.deleteTask(noImg.id);
+    expect(gone, isEmpty);
+    c.deleteTask(withImg.id);
+    expect(gone, ['dyn/a.jpg']);
+  });
 }

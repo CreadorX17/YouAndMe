@@ -260,9 +260,7 @@ Future<void> editTask(BuildContext context, {TaskItem? task}) async {
   );
   if (r == null || !context.mounted) return;
   if (r[deleteKey] == true) {
-    final old = task!.imagePath;
-    app.deleteTask(task.id);
-    if (old.isNotEmpty) context.read<TaskImageService>().remove(old);
+    app.deleteTask(task!.id);
     return;
   }
   var imagePath = task?.imagePath ?? '';
