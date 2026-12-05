@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 
 import '../Controllers/auth_controller.dart';
 import '../Models/presets.dart';
+import '../Services/dynamics_service.dart';
 import '../Theme/app_theme.dart';
 import '../Widgets/app_scope.dart';
 import '../Widgets/form_sheet.dart';
@@ -23,6 +24,64 @@ class SettingsScreen extends StatelessWidget {
         'sky' => l.palette_sky,
         _ => l.palette_butter,
       };
+
+  String _myRole(BuildContext context) => context.appRead.activeIsHandler ? 'handler' : 'pet';
+
+  Future<void> _run(BuildContext context, Future<void> Function() action) async {
+    final l = context.l;
+    try {
+      await action();
+    } on DynamicsException catch (e) {
+      if (context.mounted) toast(context, dynamicsFailureText(l, e.failure));
+    }
+  }
+
+  Future<void> _link(BuildContext context) => _run(context, () async {
+        final app = context.appRead;
+        final me = app.activeMember;
+        if (me == null) return;
+        final id = await context.read<DynamicsService>().createDynamic(app.settings.dynamicName, me.id, _myRole(context));
+        app.linkDynamic(id);
+      });
+
+  Future<void> _invite(BuildContext context) async {
+    final l = context.l;
+    final mine = _myRole(context);
+    final r = await showFormSheet(context, title: l.inviteTitle, saveLabel: l.inviteCreate, fields: [
+      FieldSpec('role', l.inviteRoleQ, FieldKind.choice,
+          initial: mine == 'handler' ? 'pet' : 'handler',
+          options: [Opt('handler', l.roleDom), Opt('pet', l.roleSub)]),
+    ]);
+    if (r == null || !context.mounted) return;
+    final app = context.appRead;
+    final service = context.read<DynamicsService>();
+    await _run(context, () async {
+      final code = await service.createInvite(app.settings.dynamicId, r['role'] as String);
+      if (!context.mounted) return;
+      await showDialog<void>(
+        context: context,
+        builder: (c) => AlertDialog(
+          title: Text(l.inviteCodeTitle),
+          content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+            SelectableText(code,
+                style: Theme.of(c).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 4)),
+            const SizedBox(height: 12),
+            Text(l.inviteCodeBody),
+          ]),
+          actions: [
+            TextButton(
+              onPressed: () async {
+                await Clipboard.setData(ClipboardData(text: code));
+                if (c.mounted) toast(c, l.codeCopied);
+              },
+              child: Text(l.copyCode),
+            ),
+            FilledButton(onPressed: () => Navigator.pop(c), child: Text(l.close)),
+          ],
+        ),
+      );
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -43,6 +102,26 @@ class SettingsScreen extends StatelessWidget {
           title: Text(l.signedInAs(context.watch<AuthController>().email ?? '')),
           trailing: TextButton(onPressed: () => context.read<AuthController>().signOut(), child: Text(l.signOut)),
         ),
+        title(l.dynamicSection),
+        if (s.dynamicId.isEmpty)
+          ListTile(
+            leading: const Icon(Icons.link_rounded),
+            title: Text(l.linkTitle),
+            subtitle: Text(l.linkSubtitle),
+            onTap: () => _link(context),
+          )
+        else ...[
+          ListTile(
+            leading: const Icon(Icons.cloud_done_outlined),
+            title: Text(l.dynamicLinked),
+          ),
+          ListTile(
+            leading: const Icon(Icons.person_add_alt_1_rounded),
+            title: Text(l.inviteTitle),
+            subtitle: Text(l.inviteSubtitle),
+            onTap: () => _invite(context),
+          ),
+        ],
         title(l.language),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
