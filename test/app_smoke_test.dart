@@ -10,6 +10,7 @@ import 'package:you_and_me/app.dart';
 
 import 'fake_auth.dart';
 import 'fake_dynamics.dart';
+import 'fake_sync_remote.dart';
 
 void main() {
   testWidgets('first run shows setup and completing it opens home', (
@@ -26,6 +27,7 @@ void main() {
         controller: c,
         auth: AuthController(FakeAuthService(true)),
         dynamics: FakeDynamicsService(),
+        sync: syncFor(c),
       ),
     );
     await tester.pumpAndSettle();
@@ -51,6 +53,7 @@ void main() {
         controller: c,
         auth: AuthController(FakeAuthService(true)),
         dynamics: fake ?? FakeDynamicsService(),
+        sync: syncFor(c),
       ),
     );
     await tester.pumpAndSettle();
