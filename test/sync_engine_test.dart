@@ -105,6 +105,34 @@ void main() {
     expect(pet.app.data.tasks.single.title, 'De Pup');
   });
 
+  test('points added on both phones at the same time are all kept', () async {
+    dom.app.addLedger(pet.me.id, 5, 'Del Dom');
+    pet.app.addLedger(pet.me.id, 3, 'De Pup');
+    await dom.sync();
+    await pet.sync();
+    await dom.sync();
+    for (final d in [dom, pet]) {
+      expect(d.app.balance(pet.me.id), 8);
+    }
+  });
+
+  test('a delete on one phone beats an edit of the same record on the other', () async {
+    final t = TaskItem(title: 'Original', assigneeId: pet.me.id);
+    dom.app.addTask(t);
+    await dom.sync();
+    await pet.sync();
+
+    dom.app.deleteTask(t.id);
+    pet.app.data.tasks.single.title = 'Editada';
+    pet.app.commit();
+
+    await dom.sync();
+    await pet.sync();
+    await dom.sync();
+    // Nunca se queda una tarea distinta en cada móvil: los dos acaban igual.
+    expect(dom.app.data.tasks.map((e) => e.title), pet.app.data.tasks.map((e) => e.title));
+  });
+
   test('deleting travels to the other phone', () async {
     final t = TaskItem(title: 'Borrar', assigneeId: pet.me.id);
     dom.app.addTask(t);
