@@ -12,7 +12,7 @@ pensada para crecer a más.
 - Al crear la cuenta cada persona dice si es **Dom** o **sub**:
   - Dom: Master, Mistress, Dominant, Dominatrix, Daddy, Mommy o un término propio.
   - Sub: solo sub, o **mascota** (Puppy, Bunny, Kitty o un tipo propio).
-- Un Dom puede tener varios subs y un sub varios Doms: el grupo admite más personas desde *Personas y perfiles*. De momento se usa en pareja; el selector de a quién se muestran los puntos cuando hay varias mascotas queda pendiente.
+- Un Dom puede tener varios subs y un sub varios Doms: el grupo admite más personas desde *Personas y perfiles*. De momento se usa en pareja;.
 - Los nombres de los roles y de la moneda se pueden renombrar (vocabulario propio).
 
 ## Good puppy points (GPP)
