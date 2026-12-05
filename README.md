@@ -9,7 +9,7 @@ App móvil para parejas y grupos que viven una dinámica BDSM, pensada para el *
 - **Android, web y PC** desde el mismo código. iPhone llegará como PWA.
 - **Solo para personas adultas.** La app pide confirmar la mayoría de edad al crear la cuenta.
 
-> Estado: uso personal en pruebas (versión 0.3). Funciona de principio a fin, pero la sincronización entre dos móviles reales todavía se está probando.
+> Estado: uso personal en pruebas (versión 0.4). Funciona de principio a fin y ya está probada en dos móviles reales con sincronización.
 
 ## Qué incluye
 
@@ -121,7 +121,6 @@ Ramas pequeñas por tema, commits pequeños con prefijo (`feat:`, `fix:`, `test:
 
 ## Qué falta
 
-- Probar la sincronización con dos móviles reales y repasar los conflictos.
 - Publicar la versión web (PWA) para iPhone y PC, y fijar el *Site URL* definitivo.
 - Icono propio de la app.
 - Juego a distancia: órdenes con plazo, pruebas en foto o vídeo y chat.

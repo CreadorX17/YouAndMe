@@ -35,8 +35,7 @@ Reglas:
 
 Cada persona usa su propio dispositivo, así que hace falta un servidor: **Supabase**
 (Postgres + autenticación por correo + tiempo real + reglas de acceso por fila + Storage para las imágenes),
-con invitación a la pareja mediante un código. Está implementada y probada con simulaciones; falta repetir las
-pruebas con dos móviles reales. El detalle del motor está en [plan-sincronizacion.md](plan-sincronizacion.md).
+con invitación a la pareja mediante un código. Está implementada y probada con simulaciones y con dos móviles reales. El detalle del motor está en [plan-sincronizacion.md](plan-sincronizacion.md).
 
 - Datos íntimos y pruebas en foto/vídeo: cifrado de extremo a extremo y borrado automático opcional.
 - El modelo de datos actual ya usa identificadores propios (`newId()`) pensados para fusionar entre dispositivos.
