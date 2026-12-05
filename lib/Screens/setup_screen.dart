@@ -129,13 +129,16 @@ class _SetupScreenState extends State<SetupScreen> {
       dynamicName: dynamicName,
       people: [me],
       dynamicId: dynamicId,
-      starterRewards: [
-        Reward(title: l.rewardFavTreat, emoji: '🍪', cost: 5),
-        Reward(title: l.rewardCuddle, emoji: '🫶', cost: 8),
-        Reward(title: l.rewardMovie, emoji: '🎬', cost: 10),
-        Reward(title: l.rewardPlayTime, emoji: '🎾', cost: 12),
-        Reward(title: l.rewardDinner, emoji: '🍽️', cost: 15),
-      ],
+      // Quien se une recibe las recompensas que ya creó su pareja.
+      starterRewards: joining
+          ? []
+          : [
+              Reward(title: l.rewardFavTreat, emoji: '🍪', cost: 5),
+              Reward(title: l.rewardCuddle, emoji: '🫶', cost: 8),
+              Reward(title: l.rewardMovie, emoji: '🎬', cost: 10),
+              Reward(title: l.rewardPlayTime, emoji: '🎾', cost: 12),
+              Reward(title: l.rewardDinner, emoji: '🍽️', cost: 15),
+            ],
       locale: locale,
       safewordRed: l.safewordRedDefault,
       safewordYellow: l.safewordYellowDefault,

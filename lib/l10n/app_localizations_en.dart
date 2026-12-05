@@ -1628,4 +1628,41 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get linkSubtitle =>
       'Saves this dynamic to your account so you can invite your partner.';
+
+  @override
+  String get syncTitle => 'Sync';
+
+  @override
+  String get syncIdle => 'Up to date';
+
+  @override
+  String get syncSyncing => 'Syncing…';
+
+  @override
+  String get syncOffline => 'Offline: it will be sent when you reconnect';
+
+  @override
+  String get syncError => 'Could not sync';
+
+  @override
+  String get syncDisabled => 'Link the dynamic to sync';
+
+  @override
+  String get syncNow => 'Sync now';
+
+  @override
+  String syncLast(String time) {
+    return 'Last time: $time';
+  }
+
+  @override
+  String syncRejected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changes were not accepted (permissions)',
+      one: 'One change was not accepted (permissions)',
+    );
+    return '$_temp0';
+  }
 }

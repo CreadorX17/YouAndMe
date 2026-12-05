@@ -6,6 +6,8 @@ import 'Controllers/auth_controller.dart';
 import 'Services/auth_service.dart';
 import 'Services/dynamics_service.dart';
 import 'Services/storage_service.dart';
+import 'Services/sync_engine.dart';
+import 'Services/sync_remote.dart';
 import 'app.dart';
 
 Future<void> main() async {
@@ -17,5 +19,6 @@ Future<void> main() async {
     controller: controller,
     auth: AuthController(authService),
     dynamics: SupabaseDynamicsService(sb.Supabase.instance.client),
+    sync: SyncEngine(controller, SupabaseSyncRemote(sb.Supabase.instance.client)),
   ));
 }

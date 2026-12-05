@@ -7,15 +7,17 @@ import 'Controllers/app_controller.dart';
 import 'Controllers/auth_controller.dart';
 import 'Navigation/app_router.dart';
 import 'Services/dynamics_service.dart';
+import 'Services/sync_engine.dart';
 import 'Screens/lock_screen.dart';
 import 'Theme/app_theme.dart';
 import 'l10n/app_localizations.dart';
 
 class YouAndMeApp extends StatefulWidget {
-  const YouAndMeApp({super.key, required this.controller, required this.auth, required this.dynamics});
+  const YouAndMeApp({super.key, required this.controller, required this.auth, required this.dynamics, required this.sync});
   final AppController controller;
   final AuthController auth;
   final DynamicsService dynamics;
+  final SyncEngine sync;
 
   @override
   State<YouAndMeApp> createState() => _YouAndMeAppState();
@@ -28,6 +30,7 @@ class _YouAndMeAppState extends State<YouAndMeApp> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    widget.sync.start();
   }
 
   @override
@@ -41,7 +44,10 @@ class _YouAndMeAppState extends State<YouAndMeApp> with WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState state) {
     final c = widget.controller;
     if (state == AppLifecycleState.paused) c.lockNow();
-    if (state == AppLifecycleState.resumed) c.processMissed();
+    if (state == AppLifecycleState.resumed) {
+      c.processMissed();
+      widget.sync.syncNow();
+    }
   }
 
   @override
@@ -51,6 +57,7 @@ class _YouAndMeAppState extends State<YouAndMeApp> with WidgetsBindingObserver {
         ChangeNotifierProvider.value(value: widget.controller),
         ChangeNotifierProvider.value(value: widget.auth),
         Provider<DynamicsService>.value(value: widget.dynamics),
+        ChangeNotifierProvider.value(value: widget.sync),
       ],
       child: Consumer<AppController>(builder: (context, c, _) {
         final seed = c.settings.seed;
