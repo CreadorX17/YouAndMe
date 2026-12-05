@@ -149,8 +149,13 @@ abstract final class AppTheme {
       chipTheme: ChipThemeData(
         side: BorderSide.none,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
+        backgroundColor: scheme.surfaceContainerHighest,
         selectedColor: scheme.primary,
-        labelStyle: const TextStyle(fontWeight: FontWeight.w700),
+        checkmarkColor: scheme.onPrimary,
+        labelStyle: WidgetStateTextStyle.resolveWith((states) => TextStyle(
+              fontWeight: FontWeight.w700,
+              color: states.contains(WidgetState.selected) ? scheme.onPrimary : scheme.onSurface,
+            )),
       ),
       snackBarTheme: const SnackBarThemeData(behavior: SnackBarBehavior.floating),
     );
