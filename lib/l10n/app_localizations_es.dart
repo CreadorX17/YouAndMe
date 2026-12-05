@@ -638,6 +638,24 @@ class AppLocalizationsEs extends AppLocalizations {
   String get kindManual => 'Ajuste';
 
   @override
+  String get adjustPoints => 'Ajustar puntos';
+
+  @override
+  String get adjustAction => 'Acción';
+
+  @override
+  String get adjustAdd => 'Subir puntos';
+
+  @override
+  String get adjustRemove => 'Bajar puntos';
+
+  @override
+  String get adjustAmount => 'Cantidad';
+
+  @override
+  String get adjustReason => 'Motivo (opcional)';
+
+  @override
   String get summaryTitle => 'Resumen';
 
   @override

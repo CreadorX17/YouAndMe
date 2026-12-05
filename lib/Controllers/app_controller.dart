@@ -239,6 +239,14 @@ class AppController extends ChangeNotifier {
   List<LedgerEntry> ledgerOf(String memberId) =>
       data.ledger.where((e) => e.memberId == memberId).toList()..sort((a, b) => b.at.compareTo(a.at));
 
+  /// Ajuste manual del Dom: sube o baja los puntos de alguien sin pasar por una tarea.
+  /// Devuelve false si quien llama no es Dom o la cantidad no vale.
+  bool adjustPoints(String memberId, int delta, String reason) {
+    if (!activeIsHandler || delta == 0) return false;
+    addLedger(memberId, delta.clamp(-9999, 9999), reason.trim().isEmpty ? 'Ajuste' : reason.trim());
+    return true;
+  }
+
   void addLedger(String memberId, int delta, String reason, {String kind = 'manual', String category = ''}) {
     if (memberId.isEmpty || delta == 0) return;
     data.ledger.add(LedgerEntry(memberId: memberId, delta: delta, reason: reason, kind: kind, category: category));

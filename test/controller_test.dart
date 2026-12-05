@@ -156,6 +156,17 @@ void main() {
     expect(c.moodOnDay(c.members.first.id, day), isNull);
   });
 
+  test('only the dom adjusts points by hand, up or down', () {
+    expect(c.adjustPoints(pet.id, 10, 'Buen trabajo'), true);
+    expect(c.adjustPoints(pet.id, -4, ''), true);
+    expect(c.balance(pet.id), 6);
+    expect(c.ledgerOf(pet.id).map((e) => e.kind).toSet(), {'manual'});
+    expect(c.adjustPoints(pet.id, 0, 'nada'), false);
+    c.setActiveMember(pet.id);
+    expect(c.adjustPoints(pet.id, 50, 'trampa'), false);
+    expect(c.balance(pet.id), 6);
+  });
+
   test('private journal entries are hidden from the other person', () {
     final dom = c.members.first;
     c.addJournal(JournalEntry(authorId: pet.id, title: 'secret', text: 'x'));

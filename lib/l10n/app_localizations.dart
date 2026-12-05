@@ -1214,6 +1214,42 @@ abstract class AppLocalizations {
   /// **'Ajuste'**
   String get kindManual;
 
+  /// No description provided for @adjustPoints.
+  ///
+  /// In es, this message translates to:
+  /// **'Ajustar puntos'**
+  String get adjustPoints;
+
+  /// No description provided for @adjustAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Acción'**
+  String get adjustAction;
+
+  /// No description provided for @adjustAdd.
+  ///
+  /// In es, this message translates to:
+  /// **'Subir puntos'**
+  String get adjustAdd;
+
+  /// No description provided for @adjustRemove.
+  ///
+  /// In es, this message translates to:
+  /// **'Bajar puntos'**
+  String get adjustRemove;
+
+  /// No description provided for @adjustAmount.
+  ///
+  /// In es, this message translates to:
+  /// **'Cantidad'**
+  String get adjustAmount;
+
+  /// No description provided for @adjustReason.
+  ///
+  /// In es, this message translates to:
+  /// **'Motivo (opcional)'**
+  String get adjustReason;
+
   /// No description provided for @summaryTitle.
   ///
   /// In es, this message translates to:

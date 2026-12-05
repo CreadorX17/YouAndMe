@@ -67,6 +67,26 @@ Future<void> _askDelete(BuildContext context, String name, VoidCallback onYes) a
   if (await confirm(context, l.deleteItemTitle(name), l.deleteItemBody, ok: l.delete)) onYes();
 }
 
+/// El Dom sube o baja puntos a mano, sin tarea de por medio.
+Future<void> adjustPoints(BuildContext context, String petId) async {
+  final l = context.l;
+  final app = context.appRead;
+  final r = await showFormSheet(context, title: l.adjustPoints, fields: [
+    FieldSpec('dir', l.adjustAction, FieldKind.choice,
+        initial: 'add', options: [Opt('add', l.adjustAdd), Opt('remove', l.adjustRemove)]),
+    FieldSpec('amount', l.adjustAmount, FieldKind.number, initial: 1),
+    FieldSpec('reason', l.adjustReason, FieldKind.text),
+  ]);
+  if (r == null || !context.mounted) return;
+  final amount = (r['amount'] as int).clamp(0, 9999);
+  if (amount == 0) return;
+  final reason = (r['reason'] as String).trim();
+  final delta = r['dir'] == 'remove' ? -amount : amount;
+  if (app.adjustPoints(petId, delta, reason.isEmpty ? l.kindManual : reason)) {
+    toast(context, delta > 0 ? l.ptsPlus(delta, context.unit) : l.ptsMinus(delta.abs(), context.unit));
+  }
+}
+
 class _Rewards extends StatelessWidget {
   const _Rewards({required this.petId});
   final String petId;
@@ -85,7 +105,13 @@ class _Rewards extends StatelessWidget {
         child: Row(children: [
           StarBadge(size: 48, label: '$bal'),
           const SizedBox(width: 12),
-          Text(l.ptsAmount(bal, unit), style: context.text.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
+          Expanded(child: Text(l.ptsAmount(bal, unit), style: context.text.titleLarge?.copyWith(fontWeight: FontWeight.w800))),
+          if (app.activeIsHandler)
+            OutlinedButton.icon(
+              onPressed: () => adjustPoints(context, petId),
+              icon: const Icon(Icons.tune_rounded),
+              label: Text(l.adjustPoints),
+            ),
         ]),
       ),
       for (final r in rewards)
@@ -177,7 +203,20 @@ class _Ledger extends StatelessWidget {
     final app = context.app;
     final unit = context.unit;
     final entries = app.ledgerOf(petId);
-    if (entries.isEmpty) return Center(child: Text(l.ledgerEmpty));
+    final adjust = app.activeIsHandler
+        ? Padding(
+            padding: const EdgeInsets.all(12),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: OutlinedButton.icon(
+                onPressed: () => adjustPoints(context, petId),
+                icon: const Icon(Icons.tune_rounded),
+                label: Text(l.adjustPoints),
+              ),
+            ),
+          )
+        : const SizedBox.shrink();
+    if (entries.isEmpty) return ListView(children: [adjust, Padding(padding: const EdgeInsets.all(24), child: Center(child: Text(l.ledgerEmpty)))]);
     String kind(String k) => switch (k) {
           'task' => l.kindTask,
           'extra' => l.kindExtraLedger,
@@ -187,6 +226,7 @@ class _Ledger extends StatelessWidget {
           _ => l.kindManual,
         };
     return ListView(children: [
+      adjust,
       for (final e in entries)
         ListTile(
           title: Text(e.reason),
