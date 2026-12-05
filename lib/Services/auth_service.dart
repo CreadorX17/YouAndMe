@@ -70,13 +70,16 @@ class SupabaseAuthService implements AuthService {
     }
   }
 
+  /// En el móvil los enlaces de correo abren la app (enlace profundo); en la web usan el Site URL.
+  String? get _mobileRedirect => kIsWeb ? null : SupabaseConfig.mobileRedirect;
+
   @override
   Future<void> signIn(String email, String password) =>
       _guard(() => _auth.signInWithPassword(email: email.trim(), password: password));
 
   @override
   Future<SignUpResult> signUp(String email, String password) => _guard(() async {
-        final r = await _auth.signUp(email: email.trim(), password: password);
+        final r = await _auth.signUp(email: email.trim(), password: password, emailRedirectTo: _mobileRedirect);
         return r.session != null ? SignUpResult.signedIn : SignUpResult.confirmEmail;
       });
 
@@ -84,13 +87,13 @@ class SupabaseAuthService implements AuthService {
   Future<void> signInWithGoogle() => _guard(() async {
         await _auth.signInWithOAuth(
           sb.OAuthProvider.google,
-          redirectTo: kIsWeb ? null : SupabaseConfig.mobileRedirect,
+          redirectTo: _mobileRedirect,
         );
       });
 
   @override
   Future<void> sendPasswordReset(String email) =>
-      _guard(() => _auth.resetPasswordForEmail(email.trim()));
+      _guard(() => _auth.resetPasswordForEmail(email.trim(), redirectTo: _mobileRedirect));
 
   @override
   Future<void> signOut() => _guard(() => _auth.signOut());

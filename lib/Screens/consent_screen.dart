@@ -83,7 +83,11 @@ class _ItemCard extends StatelessWidget {
             IconButton(
               tooltip: l.delete,
               icon: const Icon(Icons.delete_outline),
-              onPressed: () => app.deleteConsentItem(item.id),
+              onPressed: () async {
+                if (await confirm(context, l.deleteItemTitle(item.label), l.deleteItemBody, ok: l.delete)) {
+                  app.deleteConsentItem(item.id);
+                }
+              },
             ),
           ]),
           Container(
