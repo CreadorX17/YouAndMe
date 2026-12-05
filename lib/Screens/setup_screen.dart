@@ -236,6 +236,7 @@ class _PersonCard extends StatelessWidget {
           for (final id in ids)
             ChoiceChip(
                 label: Text(id == _custom ? l.titleCustom : titleLabel(l, id)),
+                labelStyle: context.chipLabel(selected == id),
                 selected: selected == id,
                 onSelected: (_) {
                   onPick(id);
