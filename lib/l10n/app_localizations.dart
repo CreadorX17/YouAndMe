@@ -734,6 +734,24 @@ abstract class AppLocalizations {
   /// **'Semanal'**
   String get repWeekly;
 
+  /// No description provided for @repMonthly.
+  ///
+  /// In es, this message translates to:
+  /// **'Mensual'**
+  String get repMonthly;
+
+  /// No description provided for @taskMonthDay.
+  ///
+  /// In es, this message translates to:
+  /// **'Día del mes'**
+  String get taskMonthDay;
+
+  /// No description provided for @taskDueDay.
+  ///
+  /// In es, this message translates to:
+  /// **'Fecha'**
+  String get taskDueDay;
+
   /// No description provided for @taskWeekdays.
   ///
   /// In es, this message translates to:

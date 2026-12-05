@@ -383,6 +383,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get repWeekly => 'Weekly';
 
   @override
+  String get repMonthly => 'Monthly';
+
+  @override
+  String get taskMonthDay => 'Day of the month';
+
+  @override
+  String get taskDueDay => 'Date';
+
+  @override
   String get taskWeekdays => 'Days';
 
   @override

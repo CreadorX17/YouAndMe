@@ -128,6 +128,23 @@ void main() {
     expect(e.title, 'b');
   });
 
+  test('recurrence: daily, weekly, monthly and once are due on the right days', () {
+    final daily = TaskItem(title: 'd', recurrence: 'daily');
+    final weekly = TaskItem(title: 'w', recurrence: 'weekly', weekdays: [1, 4]);
+    final monthly = TaskItem(title: 'm', recurrence: 'monthly', monthDay: 31);
+    final once = TaskItem(title: 'o', recurrence: 'once', dueDay: DateTime(2027, 3, 9));
+    expect(daily.isDueOn(DateTime(2027, 3, 10)), true);
+    expect(weekly.isDueOn(DateTime(2027, 3, 8)), true); // lunes
+    expect(weekly.isDueOn(DateTime(2027, 3, 9)), false);
+    expect(monthly.isDueOn(DateTime(2027, 3, 31)), true);
+    expect(monthly.isDueOn(DateTime(2027, 4, 30)), true); // abril no tiene 31
+    expect(monthly.isDueOn(DateTime(2027, 4, 29)), false);
+    expect(monthly.isDueOn(DateTime(2028, 2, 29)), true); // bisiesto
+    expect(once.isDueOn(DateTime(2027, 3, 9)), true);
+    expect(once.isDueOn(DateTime(2027, 3, 10)), false);
+    expect(TaskItem.fromJson(monthly.toJson()).monthDay, 31);
+  });
+
   test('private journal entries are hidden from the other person', () {
     final dom = c.members.first;
     c.addJournal(JournalEntry(authorId: pet.id, title: 'secret', text: 'x'));
