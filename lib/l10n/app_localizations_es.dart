@@ -1678,4 +1678,19 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get fontPixelNote =>
       'La letra pixel no trae tildes ni ñ: esas letras se ven con la tipografía normal.';
+
+  @override
+  String restoreTitle(String name) {
+    return 'Ya tienes la dinámica «$name»';
+  }
+
+  @override
+  String get restoreBody =>
+      'Esta cuenta ya pertenece a una dinámica. Recupérala para traer aquí todos vuestros datos.';
+
+  @override
+  String get restoreAction => 'Recuperar mi dinámica';
+
+  @override
+  String get syncLive => 'En vivo';
 }

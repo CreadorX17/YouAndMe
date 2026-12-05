@@ -16,10 +16,19 @@ class JoinedDynamic {
   final String id, name;
 }
 
+/// Dinámica a la que ya pertenece esta cuenta (por ejemplo, al entrar desde otro dispositivo).
+class LinkedDynamic {
+  const LinkedDynamic(this.id, this.name, this.memberId, this.role);
+  final String id, name, memberId, role;
+}
+
 /// Crear una dinámica, invitar a otra persona y unirse con un código.
 /// [role] usa los nombres del servidor: `handler` o `pet`.
 abstract class DynamicsService {
   Future<String> createDynamic(String name, String memberId, String role);
+
+  /// La dinámica a la que ya pertenece la cuenta, o null si no tiene ninguna.
+  Future<LinkedDynamic?> myDynamic();
   Future<String> createInvite(String dynamicId, String role);
   Future<JoinedDynamic> redeemInvite(String code, String memberId);
 }
@@ -47,6 +56,22 @@ class SupabaseDynamicsService implements DynamicsService {
   Future<String> createDynamic(String name, String memberId, String role) => _guard(() async {
         final id = await _client.rpc('create_dynamic', params: {'p_name': name, 'p_member_id': memberId, 'p_role': role});
         return id as String;
+      });
+
+  @override
+  Future<LinkedDynamic?> myDynamic() => _guard(() async {
+        final uid = _client.auth.currentUser?.id;
+        if (uid == null) return null;
+        final rows = await _client
+            .from('memberships')
+            .select('dynamic_id, member_id, role, dynamics(name)')
+            .eq('user_id', uid)
+            .order('joined_at')
+            .limit(1);
+        if (rows.isEmpty) return null;
+        final r = rows.first;
+        final d = r['dynamics'] as Map?;
+        return LinkedDynamic(r['dynamic_id'] as String, (d?['name'] as String?) ?? '', r['member_id'] as String, r['role'] as String);
       });
 
   @override

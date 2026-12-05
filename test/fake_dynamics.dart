@@ -5,6 +5,7 @@ class FakeDynamicsService implements DynamicsService {
   DynamicsFailure? failNext;
   final calls = <String>[];
   String joinedName = 'Manada';
+  LinkedDynamic? existing;
 
   void _maybeFail() {
     final f = failNext;
@@ -19,6 +20,12 @@ class FakeDynamicsService implements DynamicsService {
     calls.add('create:$name:$role');
     _maybeFail();
     return 'dyn-1';
+  }
+
+  @override
+  Future<LinkedDynamic?> myDynamic() async {
+    calls.add('mine');
+    return existing;
   }
 
   @override

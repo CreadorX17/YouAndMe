@@ -5,6 +5,7 @@ import '../Models/entities.dart';
 import '../Models/member.dart';
 import '../Models/presets.dart';
 import '../Services/dynamics_service.dart';
+import '../Services/sync_engine.dart';
 import '../Theme/app_theme.dart';
 import '../Widgets/app_scope.dart';
 import '../Widgets/star_badge.dart';
@@ -75,11 +76,37 @@ class _SetupScreenState extends State<SetupScreen> {
   bool joining = false;
   bool busy = false;
   String? error;
+  LinkedDynamic? existing; // la cuenta ya pertenece a una dinámica (otro dispositivo)
   late String locale = _initialLocale();
 
   String _initialLocale() {
     final c = WidgetsBinding.instance.platformDispatcher.locale.languageCode;
     return c == 'en' ? 'en' : 'es';
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _findExisting();
+  }
+
+  Future<void> _findExisting() async {
+    try {
+      final found = await context.read<DynamicsService>().myDynamic();
+      if (mounted) setState(() => existing = found);
+    } on DynamicsException {
+      // sin conexión: se puede crear o unirse igualmente
+    }
+  }
+
+  Future<void> _restore() async {
+    final found = existing;
+    if (found == null) return;
+    final app = context.appRead;
+    final sync = context.read<SyncEngine>();
+    setState(() => busy = true);
+    app.restoreFromDynamic(dynamicId: found.id, dynamicName: found.name, memberId: found.memberId, locale: locale);
+    await sync.syncNow();
   }
 
   @override
@@ -162,6 +189,21 @@ class _SetupScreenState extends State<SetupScreen> {
               const SizedBox(height: 8),
               Text(l.setupSubtitle, textAlign: TextAlign.center, style: context.text.bodyMedium),
               const SizedBox(height: 24),
+              if (existing != null)
+                Card(
+                  margin: const EdgeInsets.only(bottom: 16),
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text(l.restoreTitle(existing!.name.isEmpty ? l.setupDynamicDefault : existing!.name),
+                          style: context.text.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
+                      const SizedBox(height: 6),
+                      Text(l.restoreBody),
+                      const SizedBox(height: 12),
+                      FilledButton(onPressed: busy ? null : _restore, child: Text(l.restoreAction)),
+                    ]),
+                  ),
+                ),
               Text(l.setupLanguage, style: context.text.labelLarge),
               const SizedBox(height: 8),
               SegmentedButton<String>(

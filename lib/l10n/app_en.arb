@@ -547,5 +547,10 @@
   "fontTitle": "Typeface",
   "fontDefault": "Normal",
   "fontPixel": "Pixel (retro)",
-  "fontPixelNote": "The pixel font has no accented letters or ñ: those characters use the normal typeface."
+  "fontPixelNote": "The pixel font has no accented letters or ñ: those characters use the normal typeface.",
+  "restoreTitle": "You already have the dynamic \"{name}\"",
+  "@restoreTitle": {"placeholders": {"name": {"type": "String"}}},
+  "restoreBody": "This account already belongs to a dynamic. Restore it to bring all your data here.",
+  "restoreAction": "Restore my dynamic",
+  "syncLive": "Live"
 }
