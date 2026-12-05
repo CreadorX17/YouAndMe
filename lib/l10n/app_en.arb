@@ -514,5 +514,23 @@
         "type": "String"
       }
     }
-  }
+  },
+  "setupModeCreate": "Create our dynamic",
+  "setupModeJoin": "Join with a code",
+  "joinCodeField": "Invite code",
+  "joinCodeHelp": "Your partner gets it from Settings → Invite your partner.",
+  "joinCodeMissing": "Enter the invite code.",
+  "errInviteInvalid": "The code is not valid or has expired. Ask your partner for a new one.",
+  "dynamicSection": "Dynamic",
+  "dynamicLinked": "Linked to your account",
+  "inviteTitle": "Invite your partner",
+  "inviteSubtitle": "Creates a single-use code, valid for 48 hours.",
+  "inviteRoleQ": "What will your partner be?",
+  "inviteCreate": "Create code",
+  "inviteCodeTitle": "Invite code",
+  "inviteCodeBody": "Give it to your partner. They must create their account, choose \"Join with a code\" and type it in. It expires in 48 hours and works once.",
+  "copyCode": "Copy code",
+  "codeCopied": "Code copied",
+  "linkTitle": "Link to your account",
+  "linkSubtitle": "Saves this dynamic to your account so you can invite your partner."
 }

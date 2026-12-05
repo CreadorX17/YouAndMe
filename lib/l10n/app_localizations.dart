@@ -3019,6 +3019,114 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'La contraseña necesita al menos 8 caracteres.'**
   String get passwordShort;
+
+  /// No description provided for @setupModeCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear nuestra dinámica'**
+  String get setupModeCreate;
+
+  /// No description provided for @setupModeJoin.
+  ///
+  /// In es, this message translates to:
+  /// **'Unirme con un código'**
+  String get setupModeJoin;
+
+  /// No description provided for @joinCodeField.
+  ///
+  /// In es, this message translates to:
+  /// **'Código de invitación'**
+  String get joinCodeField;
+
+  /// No description provided for @joinCodeHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Te lo da tu pareja desde Ajustes → Invitar a tu pareja.'**
+  String get joinCodeHelp;
+
+  /// No description provided for @joinCodeMissing.
+  ///
+  /// In es, this message translates to:
+  /// **'Escribe el código de invitación.'**
+  String get joinCodeMissing;
+
+  /// No description provided for @errInviteInvalid.
+  ///
+  /// In es, this message translates to:
+  /// **'El código no es válido o ha caducado. Pide uno nuevo a tu pareja.'**
+  String get errInviteInvalid;
+
+  /// No description provided for @dynamicSection.
+  ///
+  /// In es, this message translates to:
+  /// **'Dinámica'**
+  String get dynamicSection;
+
+  /// No description provided for @dynamicLinked.
+  ///
+  /// In es, this message translates to:
+  /// **'Vinculada a tu cuenta'**
+  String get dynamicLinked;
+
+  /// No description provided for @inviteTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Invitar a tu pareja'**
+  String get inviteTitle;
+
+  /// No description provided for @inviteSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Crea un código de un solo uso, válido 48 horas.'**
+  String get inviteSubtitle;
+
+  /// No description provided for @inviteRoleQ.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Qué será tu pareja?'**
+  String get inviteRoleQ;
+
+  /// No description provided for @inviteCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear código'**
+  String get inviteCreate;
+
+  /// No description provided for @inviteCodeTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Código de invitación'**
+  String get inviteCodeTitle;
+
+  /// No description provided for @inviteCodeBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Dáselo a tu pareja. Debe crear su cuenta, elegir «Unirme con un código» y escribirlo. Caduca en 48 horas y solo sirve una vez.'**
+  String get inviteCodeBody;
+
+  /// No description provided for @copyCode.
+  ///
+  /// In es, this message translates to:
+  /// **'Copiar código'**
+  String get copyCode;
+
+  /// No description provided for @codeCopied.
+  ///
+  /// In es, this message translates to:
+  /// **'Código copiado'**
+  String get codeCopied;
+
+  /// No description provided for @linkTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Vincular a tu cuenta'**
+  String get linkTitle;
+
+  /// No description provided for @linkSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Guarda esta dinámica en tu cuenta para poder invitar a tu pareja.'**
+  String get linkSubtitle;
 }
 
 class _AppLocalizationsDelegate

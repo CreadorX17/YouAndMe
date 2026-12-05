@@ -1569,4 +1569,63 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get passwordShort => 'La contraseña necesita al menos 8 caracteres.';
+
+  @override
+  String get setupModeCreate => 'Crear nuestra dinámica';
+
+  @override
+  String get setupModeJoin => 'Unirme con un código';
+
+  @override
+  String get joinCodeField => 'Código de invitación';
+
+  @override
+  String get joinCodeHelp =>
+      'Te lo da tu pareja desde Ajustes → Invitar a tu pareja.';
+
+  @override
+  String get joinCodeMissing => 'Escribe el código de invitación.';
+
+  @override
+  String get errInviteInvalid =>
+      'El código no es válido o ha caducado. Pide uno nuevo a tu pareja.';
+
+  @override
+  String get dynamicSection => 'Dinámica';
+
+  @override
+  String get dynamicLinked => 'Vinculada a tu cuenta';
+
+  @override
+  String get inviteTitle => 'Invitar a tu pareja';
+
+  @override
+  String get inviteSubtitle =>
+      'Crea un código de un solo uso, válido 48 horas.';
+
+  @override
+  String get inviteRoleQ => '¿Qué será tu pareja?';
+
+  @override
+  String get inviteCreate => 'Crear código';
+
+  @override
+  String get inviteCodeTitle => 'Código de invitación';
+
+  @override
+  String get inviteCodeBody =>
+      'Dáselo a tu pareja. Debe crear su cuenta, elegir «Unirme con un código» y escribirlo. Caduca en 48 horas y solo sirve una vez.';
+
+  @override
+  String get copyCode => 'Copiar código';
+
+  @override
+  String get codeCopied => 'Código copiado';
+
+  @override
+  String get linkTitle => 'Vincular a tu cuenta';
+
+  @override
+  String get linkSubtitle =>
+      'Guarda esta dinámica en tu cuenta para poder invitar a tu pareja.';
 }

@@ -1570,4 +1570,62 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get passwordShort => 'The password needs at least 8 characters.';
+
+  @override
+  String get setupModeCreate => 'Create our dynamic';
+
+  @override
+  String get setupModeJoin => 'Join with a code';
+
+  @override
+  String get joinCodeField => 'Invite code';
+
+  @override
+  String get joinCodeHelp =>
+      'Your partner gets it from Settings → Invite your partner.';
+
+  @override
+  String get joinCodeMissing => 'Enter the invite code.';
+
+  @override
+  String get errInviteInvalid =>
+      'The code is not valid or has expired. Ask your partner for a new one.';
+
+  @override
+  String get dynamicSection => 'Dynamic';
+
+  @override
+  String get dynamicLinked => 'Linked to your account';
+
+  @override
+  String get inviteTitle => 'Invite your partner';
+
+  @override
+  String get inviteSubtitle => 'Creates a single-use code, valid for 48 hours.';
+
+  @override
+  String get inviteRoleQ => 'What will your partner be?';
+
+  @override
+  String get inviteCreate => 'Create code';
+
+  @override
+  String get inviteCodeTitle => 'Invite code';
+
+  @override
+  String get inviteCodeBody =>
+      'Give it to your partner. They must create their account, choose \"Join with a code\" and type it in. It expires in 48 hours and works once.';
+
+  @override
+  String get copyCode => 'Copy code';
+
+  @override
+  String get codeCopied => 'Code copied';
+
+  @override
+  String get linkTitle => 'Link to your account';
+
+  @override
+  String get linkSubtitle =>
+      'Saves this dynamic to your account so you can invite your partner.';
 }

@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../Models/member.dart';
 import '../Services/auth_service.dart';
+import '../Services/dynamics_service.dart';
 import 'app_localizations.dart';
 
 extension L10nX on BuildContext {
@@ -98,6 +99,12 @@ String gearTypeLabel(AppLocalizations l, String id) => switch (id) {
       'bowl' => l.gtBowl,
       'other' || 'Otro' => l.gtOther,
       _ => id,
+    };
+
+String dynamicsFailureText(AppLocalizations l, DynamicsFailure f) => switch (f) {
+      DynamicsFailure.invalidInvite => l.errInviteInvalid,
+      DynamicsFailure.network => l.errNetwork,
+      DynamicsFailure.unknown => l.errUnknown,
     };
 
 String authFailureText(AppLocalizations l, AuthFailure f) => switch (f) {
