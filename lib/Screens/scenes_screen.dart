@@ -26,8 +26,8 @@ class ScenesScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l.scenesTitle)),
       floatingActionButton: FloatingActionButton.extended(
-        heroTag: null,
-        onPressed: () => editScene(context),
+          heroTag: null,
+          onPressed: () => editScene(context),
         icon: const Icon(Icons.add_rounded),
         label: Text(l.newScene),
       ),

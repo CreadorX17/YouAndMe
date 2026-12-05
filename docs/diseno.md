@@ -34,3 +34,5 @@ Las pantallas reservan un recuadro de imagen para cuando existan los dibujos.
 - **Deslizar entre pestañas** en el móvil (inicio, tareas, entrenar, más).
 - **Fondo claro suave:** lavanda en lugar de blanco puro, que cansa la vista.
 - **Selección sin depender del color:** el semáforo, los chips y el calendario de ánimo llevan además forma, número o icono, y avisan a los lectores de pantalla.
+- **Equivocarse sale barato:** marcar una tarea, registrar un entrenamiento o canjear un premio muestran un aviso con **Deshacer**. Borrar algo pide confirmación, tanto con una pulsación larga como con el botón *Eliminar* de las hojas de edición.
+- **Varias mascotas:** el Dom elige a cuál ve con un selector en la barra superior (solo aparece si hay más de una).

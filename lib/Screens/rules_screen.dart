@@ -20,7 +20,8 @@ class RulesScreen extends StatelessWidget {
       appBar: AppBar(title: Text(l.rulesTitle)),
       floatingActionButton: handler
           ? FloatingActionButton.extended(
-        heroTag: null,onPressed: () => _edit(context), icon: const Icon(Icons.add_rounded), label: Text(l.newRule))
+          heroTag: null,
+          onPressed: () => _edit(context), icon: const Icon(Icons.add_rounded), label: Text(l.newRule))
           : null,
       body: ListView(padding: const EdgeInsets.only(bottom: 96), children: [
         Padding(padding: const EdgeInsets.fromLTRB(20, 8, 20, 8), child: Text(l.rulesIntro)),

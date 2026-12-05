@@ -21,8 +21,8 @@ class TrainingScreen extends StatelessWidget {
       appBar: AppBar(title: Text(l.trainTitle), actions: const [PetSwitcher()]),
       floatingActionButton: handler
           ? FloatingActionButton.extended(
-        heroTag: null,
-              onPressed: () => _editCommand(context),
+          heroTag: null,
+          onPressed: () => _editCommand(context),
               icon: const Icon(Icons.add_rounded),
               label: Text(l.newCommand))
           : null,
@@ -80,7 +80,9 @@ class TrainingScreen extends StatelessWidget {
                         ]),
                         onPressed: () {
                           final err = app.logTraining(c, petId, v);
-                          err != null ? context.showError(err) : toast(context, l.trainLogged);
+                          if (err != null) return context.showError(err);
+                          final log = app.data.trainingLogs.last;
+                          toast(context, l.trainLogged, actionLabel: l.undo, onAction: () => app.undoTraining(log, c));
                         },
                       ),
                     ),

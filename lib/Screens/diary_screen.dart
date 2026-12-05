@@ -19,8 +19,8 @@ class DiaryScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l.diaryTitle)),
       floatingActionButton: FloatingActionButton.extended(
-        heroTag: null,
-        onPressed: () => _add(context),
+          heroTag: null,
+          onPressed: () => _add(context),
         icon: const Icon(Icons.edit_rounded),
         label: Text(l.newEntry),
       ),

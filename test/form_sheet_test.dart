@@ -35,4 +35,38 @@ void main() {
     await tester.pumpAndSettle();
     expect(result?['rep'], 'weekly');
   });
+
+  testWidgets('deleting from a form sheet asks first, and cancelling keeps the item', (tester) async {
+    Map<String, dynamic>? result;
+    var closed = false;
+    await tester.pumpWidget(MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      locale: const Locale('es'),
+      home: Builder(
+        builder: (c) => TextButton(
+          onPressed: () async {
+            result = await showFormSheet(c, title: 'T', canDelete: true, fields: [FieldSpec('a', 'A', FieldKind.text)]);
+            closed = true;
+          },
+          child: const Text('open'),
+        ),
+      ),
+    ));
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Eliminar'));
+    await tester.pumpAndSettle();
+    expect(find.text('¿Eliminar esto?'), findsOneWidget);
+    await tester.tap(find.descendant(of: find.byType(AlertDialog), matching: find.text('Cancelar')));
+    await tester.pumpAndSettle();
+    expect(closed, false); // la hoja sigue abierta y no se borró nada
+
+    await tester.tap(find.text('Eliminar'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.descendant(of: find.byType(AlertDialog), matching: find.text('Eliminar')));
+    await tester.pumpAndSettle();
+    expect(closed, true);
+    expect(result, {deleteKey: true});
+  });
 }

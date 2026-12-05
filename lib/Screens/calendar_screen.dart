@@ -35,8 +35,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(l.calendarTitle)),
       floatingActionButton: FloatingActionButton.extended(
-        heroTag: null,
-        onPressed: () => editScene(context, date: selected),
+          heroTag: null,
+          onPressed: () => editScene(context, date: selected),
         icon: const Icon(Icons.add_rounded),
         label: Text(l.newScene),
       ),

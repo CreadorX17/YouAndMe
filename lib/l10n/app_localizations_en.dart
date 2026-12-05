@@ -24,6 +24,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get confirm => 'Confirm';
 
   @override
+  String get undo => 'Undo';
+
+  @override
   String get continueLabel => 'Continue';
 
   @override
@@ -1033,6 +1036,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteItemBody => 'This cannot be undone.';
+
+  @override
+  String get deleteThisTitle => 'Delete this?';
 
   @override
   String get checkinTitle => 'Check-in';

@@ -24,8 +24,8 @@ class ProfilesScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l.profilesTitle)),
       floatingActionButton: FloatingActionButton.extended(
-        heroTag: null,
-        onPressed: () => _edit(context),
+          heroTag: null,
+          onPressed: () => _edit(context),
         icon: const Icon(Icons.person_add_alt_1_rounded),
         label: Text(l.addPerson),
       ),
@@ -53,7 +53,7 @@ class ProfilesScreen extends StatelessWidget {
       MemberRole.switcher: l.roleSwitch,
       MemberRole.other: l.roleOther,
     };
-    final r = await showFormSheet(context, title: m == null ? l.addPerson : l.editPerson, canDelete: m != null && app.members.length > 1, fields: [
+    final r = await showFormSheet(context, title: m == null ? l.addPerson : l.editPerson, canDelete: m != null && app.members.length > 1, confirmDelete: false, fields: [
       FieldSpec('name', l.personName, FieldKind.text, initial: m?.name, required: true),
       FieldSpec('emoji', l.personEmoji, FieldKind.choice,
           initial: m?.emoji ?? '🐾', options: [for (final e in {..._emojis, if (m != null) m.emoji}) Opt(e, e)]),

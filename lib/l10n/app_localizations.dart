@@ -128,6 +128,12 @@ abstract class AppLocalizations {
   /// **'Confirmar'**
   String get confirm;
 
+  /// No description provided for @undo.
+  ///
+  /// In es, this message translates to:
+  /// **'Deshacer'**
+  String get undo;
+
   /// No description provided for @continueLabel.
   ///
   /// In es, this message translates to:
@@ -1963,6 +1969,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'No se puede deshacer.'**
   String get deleteItemBody;
+
+  /// No description provided for @deleteThisTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Eliminar esto?'**
+  String get deleteThisTitle;
 
   /// No description provided for @checkinTitle.
   ///

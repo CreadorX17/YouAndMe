@@ -33,7 +33,7 @@ class RewardsScreen extends StatelessWidget {
           ]),
         ),
         floatingActionButton: FloatingActionButton.extended(
-        heroTag: null,
+          heroTag: null,
           onPressed: () => addReward(context),
           icon: const Icon(Icons.add_rounded),
           label: Text(handler ? l.newReward : l.suggestReward),
@@ -135,7 +135,8 @@ class _Rewards extends StatelessWidget {
                   ? null
                   : () {
                       final err = app.redeem(petId, r);
-                      err != null ? context.showError(err) : toast(context, l.redeemedToast(r.title));
+                      if (err != null) return context.showError(err);
+                      toast(context, l.redeemedToast(r.title), actionLabel: l.undo, onAction: () => app.undoRedeem(petId, r));
                     },
               child: Text(l.redeem),
             ),

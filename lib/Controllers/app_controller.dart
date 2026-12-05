@@ -490,6 +490,15 @@ class AppController extends ChangeNotifier {
     return null;
   }
 
+  /// Deshace el último canje de ese premio y devuelve los puntos.
+  void undoRedeem(String memberId, Reward r) {
+    final i = data.ledger.lastIndexWhere(
+        (e) => e.kind == 'redeem' && e.memberId == memberId && e.reason == r.title && e.delta == -r.cost);
+    if (i < 0) return;
+    data.ledger.removeAt(i);
+    commit();
+  }
+
   // ───────────── entrenamiento ─────────────
   List<Command> commandsFor(String memberId) =>
       data.commands.where((c) => c.memberIds.isEmpty || c.memberIds.contains(memberId)).toList();
@@ -526,6 +535,17 @@ class AppController extends ChangeNotifier {
     }
     commit();
     return null;
+  }
+
+  /// Deshace el último registro de entrenamiento: quita el registro y los puntos que dio.
+  void undoTraining(TrainingLog log, Command c) {
+    data.trainingLogs.removeWhere((x) => x.id == log.id);
+    if (log.result == 2 && c.points > 0) {
+      final i = data.ledger.lastIndexWhere(
+          (e) => e.kind == 'training' && e.memberId == log.memberId && e.reason == c.name && e.delta == c.points);
+      if (i >= 0) data.ledger.removeAt(i);
+    }
+    commit();
   }
 
   // ───────────── estadísticas para el resumen ─────────────

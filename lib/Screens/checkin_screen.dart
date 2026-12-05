@@ -41,8 +41,8 @@ class CheckinScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l.checkinTitle)),
       floatingActionButton: FloatingActionButton.extended(
-        heroTag: null,
-        onPressed: () => _add(context),
+          heroTag: null,
+          onPressed: () => _add(context),
         icon: const Icon(Icons.favorite_rounded),
         label: Text(l.checkinNew),
       ),

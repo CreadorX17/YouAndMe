@@ -193,6 +193,33 @@ void main() {
     expect(c.focusPet?.id, pet.id); // quien es mascota se ve a sí misma
   });
 
+  test('undoing a training log removes the log and the points it gave', () {
+    final cmd = Command(name: 'Sit', points: 3);
+    c.addCommand(cmd);
+    expect(c.logTraining(cmd, pet.id, 2), isNull);
+    expect(c.balance(pet.id), 3);
+    c.undoTraining(c.data.trainingLogs.last, cmd);
+    expect(c.balance(pet.id), 0);
+    expect(c.data.trainingLogs, isEmpty);
+    // un intento fallido no daba puntos: deshacerlo no toca el saldo
+    c.addLedger(pet.id, 5, 'otro');
+    expect(c.logTraining(cmd, pet.id, 0), isNull);
+    c.undoTraining(c.data.trainingLogs.last, cmd);
+    expect(c.balance(pet.id), 5);
+  });
+
+  test('undoing a redeem gives the points back', () {
+    final r = Reward(title: 'Peli', cost: 4);
+    c.addReward(r);
+    c.addLedger(pet.id, 10, 'base');
+    expect(c.redeem(pet.id, r), isNull);
+    expect(c.balance(pet.id), 6);
+    c.undoRedeem(pet.id, r);
+    expect(c.balance(pet.id), 10);
+    c.undoRedeem(pet.id, r); // sin canje que deshacer: no cambia nada
+    expect(c.balance(pet.id), 10);
+  });
+
   test('private journal entries are hidden from the other person', () {
     final dom = c.members.first;
     c.addJournal(JournalEntry(authorId: pet.id, title: 'secret', text: 'x'));
