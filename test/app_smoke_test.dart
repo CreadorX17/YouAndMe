@@ -162,4 +162,18 @@ void main() {
     expect(find.text('ABCD1234'), findsOneWidget);
     expect(fake.calls.last, 'invite:dyn-1:pet');
   });
+
+  testWidgets('settings can switch to the pixel font', (tester) async {
+    final c = await openSetup(tester);
+    await tester.tap(find.byType(FilledButton));
+    await tester.pumpAndSettle();
+    GoRouter.of(tester.element(find.byType(NavigationRail))).go('/settings');
+    await tester.pumpAndSettle();
+    expect(Theme.of(tester.element(find.byType(Scaffold).last)).textTheme.bodyMedium?.fontFamily, isNot('PkmnPixel'));
+    await tester.scrollUntilVisible(find.text('Pixel (retro)'), 300, scrollable: find.byType(Scrollable).first);
+    await tester.tap(find.text('Pixel (retro)'));
+    await tester.pumpAndSettle();
+    expect(c.settings.fontStyle, 'pixel');
+    expect(Theme.of(tester.element(find.byType(Scaffold).last)).textTheme.bodyMedium?.fontFamily, 'PkmnPixel');
+  });
 }

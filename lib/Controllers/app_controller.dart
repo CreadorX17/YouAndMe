@@ -70,6 +70,11 @@ class AppController extends ChangeNotifier {
     commit();
   }
 
+  void setFontStyle(String style) {
+    settings.fontStyle = style;
+    commit();
+  }
+
   void setThemeMode(String mode) {
     settings.themeMode = mode;
     commit();

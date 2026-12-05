@@ -177,6 +177,25 @@ class SettingsScreen extends StatelessWidget {
             onSelectionChanged: (v) => app.setThemeMode(v.first),
           ),
         ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
+          child: Text(l.fontTitle, style: context.text.bodySmall),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: SegmentedButton<String>(
+            segments: [
+              ButtonSegment(value: 'default', label: Text(l.fontDefault)),
+              ButtonSegment(value: 'pixel', label: Text(l.fontPixel)),
+            ],
+            selected: {s.fontStyle},
+            onSelectionChanged: (v) => app.setFontStyle(v.first),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 6, 20, 0),
+          child: Text(l.fontPixelNote, style: context.text.bodySmall),
+        ),
         title(l.security),
         ListTile(
           leading: const Icon(Icons.lock_outline_rounded),

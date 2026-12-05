@@ -1665,4 +1665,17 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get fontTitle => 'Tipografía';
+
+  @override
+  String get fontDefault => 'Normal';
+
+  @override
+  String get fontPixel => 'Pixel (retro)';
+
+  @override
+  String get fontPixelNote =>
+      'La letra pixel no trae tildes ni ñ: esas letras se ven con la tipografía normal.';
 }
