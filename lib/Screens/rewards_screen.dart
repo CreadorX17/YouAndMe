@@ -135,7 +135,8 @@ class _Rewards extends StatelessWidget {
                   ? null
                   : () {
                       final err = app.redeem(petId, r);
-                      err != null ? context.showError(err) : toast(context, l.redeemedToast(r.title));
+                      if (err != null) return context.showError(err);
+                      toast(context, l.redeemedToast(r.title), actionLabel: l.undo, onAction: () => app.undoRedeem(petId, r));
                     },
               child: Text(l.redeem),
             ),

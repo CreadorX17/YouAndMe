@@ -208,6 +208,18 @@ void main() {
     expect(c.balance(pet.id), 5);
   });
 
+  test('undoing a redeem gives the points back', () {
+    final r = Reward(title: 'Peli', cost: 4);
+    c.addReward(r);
+    c.addLedger(pet.id, 10, 'base');
+    expect(c.redeem(pet.id, r), isNull);
+    expect(c.balance(pet.id), 6);
+    c.undoRedeem(pet.id, r);
+    expect(c.balance(pet.id), 10);
+    c.undoRedeem(pet.id, r); // sin canje que deshacer: no cambia nada
+    expect(c.balance(pet.id), 10);
+  });
+
   test('private journal entries are hidden from the other person', () {
     final dom = c.members.first;
     c.addJournal(JournalEntry(authorId: pet.id, title: 'secret', text: 'x'));

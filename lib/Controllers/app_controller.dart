@@ -490,6 +490,15 @@ class AppController extends ChangeNotifier {
     return null;
   }
 
+  /// Deshace el último canje de ese premio y devuelve los puntos.
+  void undoRedeem(String memberId, Reward r) {
+    final i = data.ledger.lastIndexWhere(
+        (e) => e.kind == 'redeem' && e.memberId == memberId && e.reason == r.title && e.delta == -r.cost);
+    if (i < 0) return;
+    data.ledger.removeAt(i);
+    commit();
+  }
+
   // ───────────── entrenamiento ─────────────
   List<Command> commandsFor(String memberId) =>
       data.commands.where((c) => c.memberIds.isEmpty || c.memberIds.contains(memberId)).toList();
