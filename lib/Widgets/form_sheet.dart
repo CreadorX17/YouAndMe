@@ -1,15 +1,19 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 
 import '../l10n/app_localizations.dart';
 import '../Models/util.dart';
+import '../Services/task_image_service.dart';
 import '../Theme/app_theme.dart';
+import 'task_image.dart';
 
 class Opt {
   const Opt(this.value, this.label);
   final String value, label;
 }
 
-enum FieldKind { text, multiline, number, choice, switcher, chips, tags, date }
+enum FieldKind { text, multiline, number, choice, switcher, chips, tags, date, image }
 
 class FieldSpec {
   const FieldSpec(
@@ -88,6 +92,10 @@ class _FormSheetState extends State<_FormSheet> {
           if (values[f.key] == null && f.options.isNotEmpty) values[f.key] = f.options.first.value;
         case FieldKind.date:
           values[f.key] = f.initial as DateTime?;
+        case FieldKind.image:
+          // Ruta ya guardada (String), imagen nueva (PickedImage) o ninguna (null).
+          final init = f.initial;
+          values[f.key] = (init is String && init.isEmpty) ? null : init;
       }
     }
   }
@@ -140,6 +148,62 @@ class _FormSheetState extends State<_FormSheet> {
         FieldKind.chips || FieldKind.tags => <String>[...((f.initial as List?) ?? const []).map((e) => e.toString())],
         _ => f.initial,
       };
+
+  Future<void> _pickImage(FieldSpec f, ImageSource source) async {
+    final l = AppLocalizations.of(context);
+    try {
+      final x = await ImagePicker().pickImage(source: source, maxWidth: 1280, imageQuality: 80);
+      if (x == null) return;
+      final bytes = await x.readAsBytes();
+      if (bytes.length > maxTaskImageBytes) return setState(() => error = l.imageErrorTooBig);
+      final name = x.name.toLowerCase();
+      final ext = name.endsWith('.png') ? 'png' : (name.endsWith('.webp') ? 'webp' : 'jpg');
+      setState(() {
+        values[f.key] = PickedImage(bytes, ext);
+        error = null;
+      });
+    } catch (_) {
+      if (mounted) setState(() => error = l.imagePickError);
+    }
+  }
+
+  Widget _imageField(FieldSpec f) {
+    final l = AppLocalizations.of(context);
+    final v = values[f.key];
+    final cameraOk = !kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS);
+    final Widget? preview = switch (v) {
+      PickedImage p => ClipRRect(
+          borderRadius: BorderRadius.circular(12),
+          child: Image.memory(p.bytes, height: 160, width: double.infinity, fit: BoxFit.cover, semanticLabel: f.label),
+        ),
+      String path => TaskImageView(path: path, semanticLabel: f.label, height: 160, width: double.infinity),
+      _ => null,
+    };
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text(f.label, style: Theme.of(context).textTheme.labelLarge),
+      const SizedBox(height: 8),
+      if (preview != null) ...[preview, const SizedBox(height: 8)],
+      Wrap(spacing: 8, runSpacing: 4, children: [
+        OutlinedButton.icon(
+          onPressed: () => _pickImage(f, ImageSource.gallery),
+          icon: const Icon(Icons.photo_library_outlined),
+          label: Text(l.imageFromGallery),
+        ),
+        if (cameraOk)
+          OutlinedButton.icon(
+            onPressed: () => _pickImage(f, ImageSource.camera),
+            icon: const Icon(Icons.photo_camera_outlined),
+            label: Text(l.imageFromCamera),
+          ),
+        if (v != null)
+          TextButton.icon(
+            onPressed: () => setState(() => values[f.key] = null),
+            icon: const Icon(Icons.delete_outline),
+            label: Text(l.imageRemove),
+          ),
+      ]),
+    ]);
+  }
 
   Future<void> _pickDate(FieldSpec f) async {
     final now = DateTime.now();
@@ -204,6 +268,8 @@ class _FormSheetState extends State<_FormSheet> {
               ),
           ]),
         ]);
+      case FieldKind.image:
+        return _imageField(f);
       case FieldKind.date:
         final d = values[f.key] as DateTime?;
         return ListTile(

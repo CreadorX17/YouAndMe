@@ -374,6 +374,45 @@ class AppLocalizationsEn extends AppLocalizations {
   String get taskRepeat => 'Repeat';
 
   @override
+  String get taskImage => 'Image';
+
+  @override
+  String get imageFromGallery => 'Gallery';
+
+  @override
+  String get imageFromCamera => 'Camera';
+
+  @override
+  String get imageRemove => 'Remove image';
+
+  @override
+  String get imageLoadError => 'The image could not load. Tap to retry.';
+
+  @override
+  String imageViewLabel(String title) {
+    return 'Image of $title';
+  }
+
+  @override
+  String get imageUploading => 'Uploading image…';
+
+  @override
+  String get imageErrorTooBig =>
+      'The image is larger than 3 MB. Pick a smaller one.';
+
+  @override
+  String get imageErrorOffline =>
+      'The image could not be uploaded. Check your connection and edit the task again; everything else was saved.';
+
+  @override
+  String get imageErrorDenied =>
+      'You are not allowed to upload images in this dynamic.';
+
+  @override
+  String get imagePickError =>
+      'That image could not be opened. Try another one.';
+
+  @override
   String get repOnce => 'Once';
 
   @override

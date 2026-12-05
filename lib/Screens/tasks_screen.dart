@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../Models/entities.dart';
 import '../Models/presets.dart';
 import '../Models/util.dart';
+import '../Services/task_image_service.dart';
 import '../Theme/app_theme.dart';
 import '../Widgets/app_scope.dart';
 import '../Widgets/form_sheet.dart';
@@ -172,6 +174,43 @@ Future<void> acceptProposal(BuildContext context, TaskItem t) async {
       points: (r['points'] as int).clamp(0, 9999), penalty: (r['penalty'] as int).clamp(0, 9999), extra: r['kind'] == 'extra');
 }
 
+/// Sube la imagen con un aviso de progreso. Devuelve la ruta guardada, o null si falló (ya avisó).
+Future<String?> _uploadTaskImage(BuildContext context, PickedImage image) async {
+  final l = context.l;
+  final service = context.read<TaskImageService>();
+  final dynamicId = context.appRead.settings.dynamicId;
+  showDialog<void>(
+    context: context,
+    barrierDismissible: false,
+    builder: (_) => PopScope(
+      canPop: false,
+      child: AlertDialog(
+        content: Row(children: [
+          const SizedBox.square(dimension: 24, child: CircularProgressIndicator(strokeWidth: 3)),
+          const SizedBox(width: 16),
+          Expanded(child: Text(l.imageUploading)),
+        ]),
+      ),
+    ),
+  );
+  String? path;
+  String? problem;
+  try {
+    if (dynamicId.isEmpty) throw TaskImageException(TaskImageFailure.offline);
+    path = await service.upload(dynamicId, image);
+  } on TaskImageException catch (e) {
+    problem = switch (e.failure) {
+      TaskImageFailure.tooBig => l.imageErrorTooBig,
+      TaskImageFailure.denied => l.imageErrorDenied,
+      TaskImageFailure.offline => l.imageErrorOffline,
+    };
+  } finally {
+    if (context.mounted) Navigator.of(context, rootNavigator: true).pop();
+  }
+  if (problem != null && context.mounted) toast(context, problem);
+  return path;
+}
+
 /// Crea o edita una tarea. Quien obedece solo propone: sin descuento y sin elegir a quién.
 Future<void> editTask(BuildContext context, {TaskItem? task}) async {
   final l = context.l;
@@ -189,6 +228,7 @@ Future<void> editTask(BuildContext context, {TaskItem? task}) async {
       FieldSpec('category', l.taskCategory, FieldKind.choice,
           initial: task?.category ?? 'routine',
           options: [for (final c in taskCategoryIds) Opt(c, categoryLabel(l, c))]),
+      if (handler) FieldSpec('image', l.taskImage, FieldKind.image, initial: task?.imagePath),
       if (handler && pets.isNotEmpty)
         FieldSpec('assignee', l.taskAssignee, FieldKind.choice,
             initial: task?.assigneeId ?? pets.first.id, options: [for (final m in pets) Opt(m.id, m.display)]),
@@ -218,8 +258,25 @@ Future<void> editTask(BuildContext context, {TaskItem? task}) async {
   );
   if (r == null || !context.mounted) return;
   if (r[deleteKey] == true) {
-    app.deleteTask(task!.id);
+    final old = task!.imagePath;
+    app.deleteTask(task.id);
+    if (old.isNotEmpty) context.read<TaskImageService>().remove(old);
     return;
+  }
+  var imagePath = task?.imagePath ?? '';
+  if (handler) {
+    final img = r['image'];
+    if (img is PickedImage) {
+      final uploaded = await _uploadTaskImage(context, img);
+      if (!context.mounted) return;
+      if (uploaded != null) {
+        if (imagePath.isNotEmpty) context.read<TaskImageService>().remove(imagePath);
+        imagePath = uploaded;
+      }
+    } else if (img == null && imagePath.isNotEmpty) {
+      context.read<TaskImageService>().remove(imagePath);
+      imagePath = '';
+    }
   }
   final weekdays = [for (final s in (r['weekdays'] as List<String>)) int.parse(s)]..sort();
   if (r['recurrence'] == 'weekly' && weekdays.isEmpty) weekdays.add(DateTime.now().weekday);
@@ -238,6 +295,7 @@ Future<void> editTask(BuildContext context, {TaskItem? task}) async {
       recurrence: recurrence,
       weekdays: weekdays,
       monthDay: monthDay,
+      imagePath: imagePath,
       points: points,
       extra: extra,
       penalty: penalty,
@@ -254,6 +312,7 @@ Future<void> editTask(BuildContext context, {TaskItem? task}) async {
       ..recurrence = recurrence
       ..weekdays = weekdays
       ..monthDay = monthDay
+      ..imagePath = imagePath
       ..points = points
       ..extra = extra
       ..penalty = penalty

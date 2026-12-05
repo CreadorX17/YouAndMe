@@ -32,6 +32,7 @@ class TaskItem {
     this.recurrence = 'daily', // once | daily | weekly | monthly
     this.weekdays = const [],
     this.monthDay = 0,
+    this.imagePath = '',
     this.points = 1,
     this.extra = false, // true = opcional con bonus
     this.penalty = 0, // GPP que se descuentan si una obligatoria no se cumple
@@ -52,6 +53,7 @@ class TaskItem {
   String assigneeId;
   String recurrence;
   List<int> weekdays; // 1=lunes … 7=domingo
+  String imagePath; // ruta en Supabase Storage; vacío = sin imagen
   int monthDay; // mensual: día del mes (1-31); 0 = el día en que se creó
   int points;
   bool extra;
@@ -118,6 +120,7 @@ class TaskItem {
         'recurrence': recurrence,
         'weekdays': weekdays,
         'monthDay': monthDay,
+        'imagePath': imagePath,
         'points': points,
         'extra': extra,
         'penalty': penalty,
@@ -137,6 +140,7 @@ class TaskItem {
         recurrence: jStr(j, 'recurrence', 'daily'),
         weekdays: ((j['weekdays'] as List?) ?? const []).map((e) => (e as num).toInt()).toList(),
         monthDay: jInt(j, 'monthDay'),
+        imagePath: jStr(j, 'imagePath'),
         points: jInt(j, 'points', 1),
         extra: jBool(j, 'extra'),
         penalty: jInt(j, 'penalty'),
