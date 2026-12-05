@@ -2990,6 +2990,24 @@ abstract class AppLocalizations {
   /// **'Cancelar escena'**
   String get sceneCancel;
 
+  /// No description provided for @sceneRatingOf.
+  ///
+  /// In es, this message translates to:
+  /// **'Valoración {n} de 5'**
+  String sceneRatingOf(int n);
+
+  /// No description provided for @sceneCancelTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cancelar esta escena?'**
+  String get sceneCancelTitle;
+
+  /// No description provided for @sceneCancelBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Quedará marcada como cancelada.'**
+  String get sceneCancelBody;
+
   /// No description provided for @sceneSafetyNote.
   ///
   /// In es, this message translates to:

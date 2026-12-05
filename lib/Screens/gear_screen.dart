@@ -32,19 +32,23 @@ class GearScreen extends StatelessWidget {
                     leading: Icon(g.favorite ? Icons.star_rounded : Icons.checkroom_rounded,
                         color: g.favorite ? context.scheme.primary : null, semanticLabel: g.favorite ? l.gearFavorite : null),
                     title: Text(g.name, style: const TextStyle(fontWeight: FontWeight.w800)),
-                    subtitle: Text([
-                      gearTypeLabel(l, g.type),
-                      if (g.ownerId.isNotEmpty) app.nameOf(g.ownerId),
-                      g.lastCleaned == null ? l.gearNeverCleaned : fmtDate(g.lastCleaned!),
-                    ].join(' · ')),
-                    trailing: app.needsCleaning(g)
-                        ? ActionChip(
-                            avatar: Icon(Icons.cleaning_services_rounded, size: 18, color: context.tones.peach.fg),
-                            label: Text(l.gearMarkCleaned, style: TextStyle(color: context.tones.peach.fg)),
-                            backgroundColor: context.tones.peach.bg,
-                            onPressed: () => app.markCleaned(g),
-                          )
-                        : Text(l.gearClean, style: TextStyle(color: context.tones.mint.fg, fontWeight: FontWeight.w800)),
+                    subtitle: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text([
+                        gearTypeLabel(l, g.type),
+                        if (g.ownerId.isNotEmpty) app.nameOf(g.ownerId),
+                        g.lastCleaned == null ? l.gearNeverCleaned : fmtDate(g.lastCleaned!),
+                      ].join(' · ')),
+                      const SizedBox(height: 6),
+                      if (app.needsCleaning(g))
+                        ActionChip(
+                          avatar: Icon(Icons.cleaning_services_rounded, size: 18, color: context.tones.peach.fg),
+                          label: Text(l.gearMarkCleaned, style: TextStyle(color: context.tones.peach.fg)),
+                          backgroundColor: context.tones.peach.bg,
+                          onPressed: () => app.markCleaned(g),
+                        )
+                      else
+                        Text(l.gearClean, style: TextStyle(color: context.tones.mint.fg, fontWeight: FontWeight.w800)),
+                    ]),
                     onTap: () => _edit(context, g),
                   ),
                 ),

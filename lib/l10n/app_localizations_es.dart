@@ -1563,6 +1563,17 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sceneCancel => 'Cancelar escena';
 
   @override
+  String sceneRatingOf(int n) {
+    return 'Valoración $n de 5';
+  }
+
+  @override
+  String get sceneCancelTitle => '¿Cancelar esta escena?';
+
+  @override
+  String get sceneCancelBody => 'Quedará marcada como cancelada.';
+
+  @override
   String get sceneSafetyNote =>
       'Antes de empezar, repasad el consentimiento y la palabra de seguridad.';
 
