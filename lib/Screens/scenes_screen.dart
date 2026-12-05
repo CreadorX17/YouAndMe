@@ -74,7 +74,17 @@ class _SceneCard extends StatelessWidget {
                 '${s.participants.isEmpty ? '' : ' · ${s.participants.map(app.nameOf).join(', ')}'}'),
             if (s.plan.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 6), child: Text(s.plan)),
             if (s.status == 'done') ...[
-              if (s.rating > 0) Text('${'★' * s.rating}${'☆' * (5 - s.rating)}'),
+              if (s.rating > 0)
+                Semantics(
+                  label: l.sceneRatingOf(s.rating),
+                  child: ExcludeSemantics(
+                    child: Row(children: [
+                      for (var i = 1; i <= 5; i++)
+                        Icon(i <= s.rating ? Icons.star_rounded : Icons.star_border_rounded,
+                            size: 22, color: context.tones.accentText),
+                    ]),
+                  ),
+                ),
               if (s.log.isNotEmpty) Text(s.log),
               CheckboxListTile(
                 contentPadding: EdgeInsets.zero,
@@ -85,9 +95,12 @@ class _SceneCard extends StatelessWidget {
               ),
             ],
             if (s.status == 'planned')
-              Row(mainAxisAlignment: MainAxisAlignment.end, children: [
-                TextButton(onPressed: () => app.cancelScene(s), child: Text(l.sceneCancel)),
-                const SizedBox(width: 8),
+              OverflowBar(alignment: MainAxisAlignment.end, spacing: 8, overflowSpacing: 8, overflowAlignment: OverflowBarAlignment.end, children: [
+                TextButton(
+                    onPressed: () async {
+                      if (await confirm(context, l.sceneCancelTitle, l.sceneCancelBody, ok: l.sceneCancel)) app.cancelScene(s);
+                    },
+                    child: Text(l.sceneCancel)),
                 FilledButton(onPressed: () => _done(context, s), child: Text(l.sceneMarkDone)),
               ]),
           ]),

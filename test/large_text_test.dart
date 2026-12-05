@@ -41,6 +41,8 @@ void main() {
       c.addLedger(pet.id, 12, 'Buen trabajo con la correa');
       c.addJournal(JournalEntry(authorId: dom.id, title: 'Primera nota', text: 'Un texto largo ' * 12, shared: true));
       c.addCheckIn(CheckIn(memberId: pet.id, mood: 4));
+      c.addScene(Scene(title: 'Tarde de juegos con una escena de nombre bastante largo', participants: [dom.id, pet.id], plan: 'Plan ' * 20));
+      c.addScene(Scene(title: 'Pasada', status: 'done', rating: 4, log: 'Salió muy bien', date: DateTime.now().subtract(const Duration(days: 3))));
 
       await tester.pumpWidget(YouAndMeApp(
         controller: c,
