@@ -166,6 +166,10 @@ class SettingsScreen extends StatelessWidget {
           ]),
         ),
         Padding(
+          padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
+          child: Text(l.themeMode, style: context.text.bodySmall),
+        ),
+        Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: SegmentedButton<String>(
             segments: [

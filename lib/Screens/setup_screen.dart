@@ -214,7 +214,7 @@ class _SetupScreenState extends State<SetupScreen> {
                 selected: {locale},
                 onSelectionChanged: (s) => _setLocale(s.first),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 28),
               SegmentedButton<bool>(
                 showSelectedIcon: false,
                 segments: [
@@ -232,13 +232,16 @@ class _SetupScreenState extends State<SetupScreen> {
                 TextField(
                   controller: codeCtl,
                   textCapitalization: TextCapitalization.characters,
-                  decoration: InputDecoration(labelText: l.joinCodeField, helperText: l.joinCodeHelp),
+                  decoration: InputDecoration(labelText: l.joinCodeField, helperText: l.joinCodeHelp, helperMaxLines: 2),
                 )
               else
                 TextField(
                   controller: dynamicCtl,
                   decoration: InputDecoration(
-                      labelText: l.setupDynamicName, hintText: l.setupDynamicDefault, helperText: l.setupDynamicHelp),
+                      labelText: l.setupDynamicName,
+                      hintText: l.setupDynamicDefault,
+                      helperText: l.setupDynamicHelp,
+                      helperMaxLines: 2),
                 ),
               const SizedBox(height: 16),
               _PersonCard(title: l.setupYou, draft: you, onChanged: () => setState(() {})),
