@@ -58,7 +58,7 @@ Usar `records` genérico evita una migración por cada campo nuevo y encaja con 
 | 2.3 | **Hecho:** cuenta obligatoria con registro, entrada con correo y con Google, recuperar contraseña y cerrar sesión. |
 | 2.4 | **Hecho:** crear la dinámica al configurar, invitar desde Ajustes (código de un solo uso, 48 h) y unirse con el código. Pendiente para 2.5: al entrar en otro dispositivo con una cuenta ya vinculada, descargar la dinámica en lugar de pedir la configuración. |
 | 2.5 | **Hecho:** motor de sincronización. Compara cada registro con su huella de la última sincronización (3 vías): si solo cambió en el servidor se adopta, si solo cambió aquí se sube y si cambió en ambos gana el último en sincronizar; en la primera sincronización de un móvil gana el servidor. Sin conexión los cambios quedan pendientes. Los cambios que el servidor rechaza por permisos se revierten y se avisa en Ajustes. Se lanza 2 s después de un cambio, al volver a abrir la app y con el botón «Sincronizar ahora». |
-| 2.6 | Realtime y estado de conexión en la interfaz. |
+| 2.6 | **Hecho:** escucha en vivo de la tabla `records` (cambios de la pareja al momento, con una consulta de seguridad cada 60 s), indicador «En vivo» en Ajustes y recuperar la dinámica al entrar con la misma cuenta en otro dispositivo. |
 | 2.7 | Tests de conflictos (dos móviles editando a la vez). |
 | 2.8 | Exportar datos y borrar cuenta. |
 
