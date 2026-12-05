@@ -147,7 +147,9 @@ abstract final class AppTheme {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
       ),
       chipTheme: ChipThemeData(
-        side: BorderSide.none,
+        side: WidgetStateBorderSide.resolveWith((states) => states.contains(WidgetState.selected)
+            ? BorderSide.none
+            : BorderSide(color: tones.accentText.withValues(alpha: 0.55))),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
         backgroundColor: scheme.surfaceContainerHighest,
         selectedColor: scheme.primary,
