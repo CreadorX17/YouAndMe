@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../Theme/app_theme.dart';
 import '../Widgets/app_scope.dart';
+import '../Widgets/pet_switcher.dart';
 import '../Widgets/charts.dart';
 import '../Widgets/mood_calendar.dart';
 import '../l10n/l10n_x.dart';
@@ -61,7 +62,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
     ];
 
     return Scaffold(
-      appBar: AppBar(title: Text(l.summaryWho(pet.display))),
+      appBar: AppBar(title: Text(l.summaryWho(pet.display)), actions: const [PetSwitcher()]),
       body: ListView(padding: const EdgeInsets.fromLTRB(12, 0, 12, 24), children: [
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 8),

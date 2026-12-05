@@ -262,6 +262,7 @@
   "exportData": "Copy backup",
   "exportHint": "Copied without your PIN. Keep it somewhere private.",
   "activeProfile": "Active profile",
+  "showingPet": "Showing {name}",
   "moreTitle": "More",
   "moreSubtitle": "Everything for your dynamic",
   "modSummary": "Summary and charts",

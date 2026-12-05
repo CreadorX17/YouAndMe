@@ -459,6 +459,8 @@
   "exportData": "Copiar copia de seguridad",
   "exportHint": "Se copia sin tu PIN. Guárdala en un lugar privado.",
   "activeProfile": "Perfil activo",
+  "showingPet": "Mostrando a {name}",
+  "@showingPet": {"placeholders": {"name": {"type": "String"}}},
   "moreTitle": "Más",
   "moreSubtitle": "Todo lo de vuestra dinámica",
   "modSummary": "Resumen y gráficas",

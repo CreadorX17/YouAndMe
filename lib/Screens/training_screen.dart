@@ -4,6 +4,7 @@ import '../Models/entities.dart';
 import '../Models/presets.dart';
 import '../Theme/app_theme.dart';
 import '../Widgets/app_scope.dart';
+import '../Widgets/pet_switcher.dart';
 import '../Widgets/form_sheet.dart';
 import '../l10n/l10n_x.dart';
 
@@ -17,7 +18,7 @@ class TrainingScreen extends StatelessWidget {
     final pet = app.focusPet;
     final handler = app.activeIsHandler;
     return Scaffold(
-      appBar: AppBar(title: Text(l.trainTitle)),
+      appBar: AppBar(title: Text(l.trainTitle), actions: const [PetSwitcher()]),
       floatingActionButton: handler
           ? FloatingActionButton.extended(
         heroTag: null,

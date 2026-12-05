@@ -6,6 +6,7 @@ import 'package:you_and_me/Models/entities.dart';
 import 'package:you_and_me/Models/member.dart';
 import 'package:you_and_me/Models/util.dart';
 import 'package:you_and_me/Services/storage_service.dart';
+import 'package:you_and_me/Widgets/app_scope.dart';
 
 AppController build() {
   final c = AppController(StorageService(), initial: AppData.seeded());
@@ -177,6 +178,19 @@ void main() {
     expect(c.settings.textSize, 'normal');
     c.setTextSize('large');
     expect(Settings.fromJson(c.settings.toJson()).textSize, 'large');
+  });
+
+  test('the dom chooses which pet to look at when there are several', () {
+    final second = Member(name: 'Milo', role: MemberRole.pet);
+    c.data.members.add(second);
+    expect(c.focusPet?.id, pet.id); // por defecto, la primera
+    c.setFocusPet(second.id);
+    expect(c.focusPet?.id, second.id);
+    c.setFocusPet('no-existe');
+    expect(c.focusPet?.id, pet.id); // un id viejo vuelve a la primera
+    c.setFocusPet(second.id);
+    c.setActiveMember(pet.id);
+    expect(c.focusPet?.id, pet.id); // quien es mascota se ve a sí misma
   });
 
   test('private journal entries are hidden from the other person', () {

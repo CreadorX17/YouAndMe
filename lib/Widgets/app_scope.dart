@@ -32,11 +32,12 @@ String actionErrorText(AppLocalizations l, ActionError e) => switch (e) {
 String ptsPlus(AppLocalizations l, int n, String unit) => l.ptsPlus(n, unit);
 
 extension FocusMember on AppController {
-  /// A quién se muestran los puntos: la persona activa si es mascota, si no la primera mascota.
+  /// A quién se muestran los puntos: la persona activa si es mascota; si no, la mascota elegida o la primera.
   Member? get focusPet {
     final a = activeMember;
     if (a != null && a.isPetLike) return a;
     final pets = petLike;
-    return pets.isEmpty ? a : pets.first;
+    if (pets.isEmpty) return a;
+    return pets.firstWhere((m) => m.id == focusPetId, orElse: () => pets.first);
   }
 }

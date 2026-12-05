@@ -7,6 +7,7 @@ import '../Models/util.dart';
 import '../Services/task_image_service.dart';
 import '../Theme/app_theme.dart';
 import '../Widgets/app_scope.dart';
+import '../Widgets/pet_switcher.dart';
 import '../Widgets/form_sheet.dart';
 import '../l10n/l10n_x.dart';
 import 'task_tile.dart';
@@ -24,7 +25,7 @@ class TasksScreen extends StatelessWidget {
       key: ValueKey(tabs.length),
       length: tabs.length,
       child: Scaffold(
-        appBar: AppBar(title: Text(l.tasksTitle), bottom: TabBar(tabs: [for (final t in tabs) Tab(text: t)])),
+        appBar: AppBar(title: Text(l.tasksTitle), actions: const [PetSwitcher()], bottom: TabBar(tabs: [for (final t in tabs) Tab(text: t)])),
         floatingActionButton: FloatingActionButton.extended(
         heroTag: null,
           onPressed: () => editTask(context),

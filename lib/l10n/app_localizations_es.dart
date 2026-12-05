@@ -883,6 +883,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get activeProfile => 'Perfil activo';
 
   @override
+  String showingPet(String name) {
+    return 'Mostrando a $name';
+  }
+
+  @override
   String get moreTitle => 'Más';
 
   @override

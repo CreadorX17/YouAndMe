@@ -5,6 +5,7 @@ import '../Models/entities.dart';
 import '../Navigation/app_router.dart';
 import '../Theme/app_theme.dart';
 import '../Widgets/app_scope.dart';
+import '../Widgets/pet_switcher.dart';
 import '../Widgets/profile_menu.dart';
 import '../Widgets/star_badge.dart';
 import '../l10n/l10n_x.dart';
@@ -35,6 +36,7 @@ class HomeScreen extends StatelessWidget {
                   style: context.text.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
             ]),
           ),
+          const PetSwitcher(),
           IconButton(
             tooltip: l.trafficLight,
             icon: Icon(app.isPaused ? Icons.pause_circle_rounded : Icons.traffic_rounded),

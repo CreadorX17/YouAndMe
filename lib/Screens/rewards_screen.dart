@@ -4,6 +4,7 @@ import '../Models/entities.dart';
 import '../Models/util.dart';
 import '../Theme/app_theme.dart';
 import '../Widgets/app_scope.dart';
+import '../Widgets/pet_switcher.dart';
 import '../Widgets/form_sheet.dart';
 import '../Widgets/notes_sheet.dart';
 import '../Widgets/star_badge.dart';
@@ -23,6 +24,7 @@ class RewardsScreen extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(
           title: Text(l.rewardsTitle),
+          actions: const [PetSwitcher()],
           bottom: TabBar(isScrollable: true, tabAlignment: TabAlignment.start, tabs: [
             Tab(text: l.tabRewards),
             Tab(text: l.tabIdeas),

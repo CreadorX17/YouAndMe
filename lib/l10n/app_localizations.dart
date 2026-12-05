@@ -1670,6 +1670,12 @@ abstract class AppLocalizations {
   /// **'Perfil activo'**
   String get activeProfile;
 
+  /// No description provided for @showingPet.
+  ///
+  /// In es, this message translates to:
+  /// **'Mostrando a {name}'**
+  String showingPet(String name);
+
   /// No description provided for @moreTitle.
   ///
   /// In es, this message translates to:
