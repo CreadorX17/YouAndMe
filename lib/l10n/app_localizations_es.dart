@@ -176,10 +176,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get setupSubtitle =>
-      'Un espacio privado para vuestra dinámica. Todo se guarda solo en este dispositivo.';
+      'Un espacio privado para vuestra dinámica. Primero cuéntanos sobre ti.';
 
   @override
   String get setupDynamicName => 'Nombre de vuestra dinámica';
+
+  @override
+  String get setupDynamicHelp =>
+      'Un nombre para vuestro espacio compartido, por ejemplo \"Nuestra manada\".';
 
   @override
   String get setupDynamicDefault => 'Nuestra dinámica';
@@ -1166,7 +1170,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get setupMorePeople =>
-      'Más adelante podéis añadir más personas en Personas y perfiles.';
+      'Tu pareja se unirá desde su propia cuenta con un código de invitación.';
 
   @override
   String get personTitle => 'Título (Master, Daddy, Puppy…)';

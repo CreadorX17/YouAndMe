@@ -395,7 +395,7 @@ abstract class AppLocalizations {
   /// No description provided for @setupSubtitle.
   ///
   /// In es, this message translates to:
-  /// **'Un espacio privado para vuestra dinámica. Todo se guarda solo en este dispositivo.'**
+  /// **'Un espacio privado para vuestra dinámica. Primero cuéntanos sobre ti.'**
   String get setupSubtitle;
 
   /// No description provided for @setupDynamicName.
@@ -403,6 +403,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Nombre de vuestra dinámica'**
   String get setupDynamicName;
+
+  /// No description provided for @setupDynamicHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Un nombre para vuestro espacio compartido, por ejemplo \"Nuestra manada\".'**
+  String get setupDynamicHelp;
 
   /// No description provided for @setupDynamicDefault.
   ///
@@ -2237,7 +2243,7 @@ abstract class AppLocalizations {
   /// No description provided for @setupMorePeople.
   ///
   /// In es, this message translates to:
-  /// **'Más adelante podéis añadir más personas en Personas y perfiles.'**
+  /// **'Tu pareja se unirá desde su propia cuenta con un código de invitación.'**
   String get setupMorePeople;
 
   /// No description provided for @personTitle.

@@ -25,7 +25,7 @@ void main() {
     expect(find.byType(NavigationRail), findsOneWidget);
   });
 
-  testWidgets('setup stores the chosen dom title and pet kind', (tester) async {
+  Future<AppController> openSetup(WidgetTester tester) async {
     tester.view.physicalSize = const Size(900, 3200);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -34,7 +34,24 @@ void main() {
     await c.load();
     await tester.pumpWidget(YouAndMeApp(controller: c, auth: AuthController(FakeAuthService(true))));
     await tester.pumpAndSettle();
+    return c;
+  }
+
+  testWidgets('setup stores the chosen dom title', (tester) async {
+    final c = await openSetup(tester);
+    expect(find.text('Your partner'), findsNothing);
     await tester.tap(find.text('Daddy'));
+    await tester.pump();
+    await tester.tap(find.byType(FilledButton));
+    await tester.pumpAndSettle();
+    expect(c.members, hasLength(1));
+    expect(c.members[0].title, 'daddy');
+    expect(c.members[0].isHandlerLike, isTrue);
+  });
+
+  testWidgets('setup stores the chosen pet kind', (tester) async {
+    final c = await openSetup(tester);
+    await tester.tap(find.text('Sub'));
     await tester.pump();
     await tester.tap(find.text('Pet'));
     await tester.pump();
@@ -42,9 +59,8 @@ void main() {
     await tester.pump();
     await tester.tap(find.byType(FilledButton));
     await tester.pumpAndSettle();
-    expect(c.members[0].title, 'daddy');
-    expect(c.members[0].isHandlerLike, isTrue);
-    expect(c.members[1].species, 'bunny');
-    expect(c.members[1].isPetLike, isTrue);
+    expect(c.members, hasLength(1));
+    expect(c.members[0].species, 'bunny');
+    expect(c.members[0].isPetLike, isTrue);
   });
 }
