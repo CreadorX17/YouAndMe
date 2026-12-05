@@ -1678,4 +1678,19 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get fontPixelNote =>
       'The pixel font has no accented letters or ñ: those characters use the normal typeface.';
+
+  @override
+  String restoreTitle(String name) {
+    return 'You already have the dynamic \"$name\"';
+  }
+
+  @override
+  String get restoreBody =>
+      'This account already belongs to a dynamic. Restore it to bring all your data here.';
+
+  @override
+  String get restoreAction => 'Restore my dynamic';
+
+  @override
+  String get syncLive => 'Live';
 }

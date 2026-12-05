@@ -3205,6 +3205,30 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'La letra pixel no trae tildes ni ñ: esas letras se ven con la tipografía normal.'**
   String get fontPixelNote;
+
+  /// No description provided for @restoreTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya tienes la dinámica «{name}»'**
+  String restoreTitle(String name);
+
+  /// No description provided for @restoreBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Esta cuenta ya pertenece a una dinámica. Recupérala para traer aquí todos vuestros datos.'**
+  String get restoreBody;
+
+  /// No description provided for @restoreAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Recuperar mi dinámica'**
+  String get restoreAction;
+
+  /// No description provided for @syncLive.
+  ///
+  /// In es, this message translates to:
+  /// **'En vivo'**
+  String get syncLive;
 }
 
 class _AppLocalizationsDelegate

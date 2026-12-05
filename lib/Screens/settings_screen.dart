@@ -296,6 +296,7 @@ class _SyncTile extends StatelessWidget {
     };
     final last = sync.lastSyncedAt;
     final lines = [
+      if (sync.live && sync.status != SyncStatus.offline) l.syncLive,
       if (last != null && sync.status == SyncStatus.idle) l.syncLast(TimeOfDay.fromDateTime(last).format(context)),
       if (sync.rejectedCount > 0) l.syncRejected(sync.rejectedCount),
     ];

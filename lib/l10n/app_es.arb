@@ -742,5 +742,10 @@
   "fontTitle": "Tipografía",
   "fontDefault": "Normal",
   "fontPixel": "Pixel (retro)",
-  "fontPixelNote": "La letra pixel no trae tildes ni ñ: esas letras se ven con la tipografía normal."
+  "fontPixelNote": "La letra pixel no trae tildes ni ñ: esas letras se ven con la tipografía normal.",
+  "restoreTitle": "Ya tienes la dinámica «{name}»",
+  "@restoreTitle": {"placeholders": {"name": {"type": "String"}}},
+  "restoreBody": "Esta cuenta ya pertenece a una dinámica. Recupérala para traer aquí todos vuestros datos.",
+  "restoreAction": "Recuperar mi dinámica",
+  "syncLive": "En vivo"
 }
