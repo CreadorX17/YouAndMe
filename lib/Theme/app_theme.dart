@@ -68,10 +68,13 @@ extension AppThemeX on BuildContext {
 }
 
 abstract final class AppTheme {
+  static const pixelFont = 'PkmnPixel';
+
   /// Tema claro u oscuro a partir del color base (pastel) elegido en la personalización.
-  static ThemeData build(int seed, Brightness brightness) {
+  static ThemeData build(int seed, Brightness brightness, {String font = 'default'}) {
     final base = ColorScheme.fromSeed(seedColor: Color(seed), brightness: brightness);
     final dark = brightness == Brightness.dark;
+    final pixel = font == 'pixel';
     final hsl = HSLColor.fromColor(Color(seed));
     final scheme = base.copyWith(
       // Relleno pastel con texto oscuro (buen contraste) en lugar del tono medio por defecto.
@@ -87,12 +90,19 @@ abstract final class AppTheme {
     );
 
     final tones = dark ? AppTones._dark : AppTones._light;
-    final text = (dark ? Typography.material2021().white : Typography.material2021().black).apply(
+    final typography = Typography.material2021();
+    final text = typography.englishLike.merge(dark ? typography.white : typography.black).apply(
       bodyColor: dark ? const Color(0xFFEDE8F7) : const Color(0xFF2B2440),
       displayColor: dark ? const Color(0xFFEDE8F7) : const Color(0xFF2B2440),
+      // La fuente pixel no trae letras con tilde ni ñ: esas salen con la fuente normal.
+      fontFamily: pixel ? pixelFont : null,
+      fontFamilyFallback: pixel ? const ['Roboto', 'sans-serif'] : null,
+      fontSizeFactor: pixel ? 1.25 : 1,
     );
 
     return ThemeData(
+      fontFamily: pixel ? pixelFont : null,
+      fontFamilyFallback: pixel ? const ['Roboto', 'sans-serif'] : null,
       colorScheme: scheme,
       textTheme: text,
       scaffoldBackgroundColor: scheme.surface,

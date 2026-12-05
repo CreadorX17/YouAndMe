@@ -30,6 +30,7 @@ class Settings {
     this.lastPenaltyDay = '',
     this.locale = '',
     this.dynamicId = '',
+    this.fontStyle = 'default',
   })  : modules = modules ?? moduleIds.toSet(),
         terms = terms ?? {};
 
@@ -45,6 +46,7 @@ class Settings {
   PauseState? pause;
   String lastPenaltyDay; // último día ya evaluado para descuentos
   String locale; // '' = idioma del dispositivo
+  String fontStyle; // default | pixel (de cada dispositivo, no se sincroniza)
   String dynamicId; // dinámica del servidor a la que está vinculada esta cuenta ('' = sin vincular)
 
   Map<String, dynamic> toJson() => {
@@ -63,6 +65,7 @@ class Settings {
         'lastPenaltyDay': lastPenaltyDay,
         'locale': locale,
         'dynamicId': dynamicId,
+        'fontStyle': fontStyle,
       };
 
   factory Settings.fromJson(Map<String, dynamic> j) => Settings(
@@ -81,6 +84,7 @@ class Settings {
         lastPenaltyDay: jStr(j, 'lastPenaltyDay'),
         locale: jStr(j, 'locale'),
         dynamicId: jStr(j, 'dynamicId'),
+        fontStyle: jStr(j, 'fontStyle', 'default'),
       );
 }
 
