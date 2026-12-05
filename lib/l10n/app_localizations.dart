@@ -128,6 +128,12 @@ abstract class AppLocalizations {
   /// **'Confirmar'**
   String get confirm;
 
+  /// No description provided for @undo.
+  ///
+  /// In es, this message translates to:
+  /// **'Deshacer'**
+  String get undo;
+
   /// No description provided for @continueLabel.
   ///
   /// In es, this message translates to:

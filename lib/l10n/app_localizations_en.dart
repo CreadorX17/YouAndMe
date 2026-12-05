@@ -24,6 +24,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get confirm => 'Confirm';
 
   @override
+  String get undo => 'Undo';
+
+  @override
   String get continueLabel => 'Continue';
 
   @override

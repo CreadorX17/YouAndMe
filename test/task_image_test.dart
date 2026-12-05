@@ -76,4 +76,17 @@ void main() {
     expect(find.byIcon(Icons.refresh_rounded), findsOneWidget);
     expect(find.bySemanticsLabel('No se pudo cargar la imagen. Toca para reintentar.'), findsOneWidget);
   });
+
+  testWidgets('marking a task done offers Undo, and undoing clears the completion', (tester) async {
+    final t = TaskItem(title: 'Pasear', assigneeId: 'x', points: 4);
+    final c = await _pump(tester, _ControlledImages(), t);
+    c.data.tasks.add(t);
+    await tester.tap(find.byIcon(Icons.check_rounded));
+    await tester.pumpAndSettle();
+    expect(find.text('Deshacer'), findsOneWidget);
+    expect(t.completions, hasLength(1));
+    await tester.tap(find.text('Deshacer'));
+    await tester.pumpAndSettle();
+    expect(t.completions, isEmpty);
+  });
 }

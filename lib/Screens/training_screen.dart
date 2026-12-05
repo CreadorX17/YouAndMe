@@ -80,7 +80,9 @@ class TrainingScreen extends StatelessWidget {
                         ]),
                         onPressed: () {
                           final err = app.logTraining(c, petId, v);
-                          err != null ? context.showError(err) : toast(context, l.trainLogged);
+                          if (err != null) return context.showError(err);
+                          final log = app.data.trainingLogs.last;
+                          toast(context, l.trainLogged, actionLabel: l.undo, onAction: () => app.undoTraining(log, c));
                         },
                       ),
                     ),

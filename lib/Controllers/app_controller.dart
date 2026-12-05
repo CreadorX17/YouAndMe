@@ -528,6 +528,17 @@ class AppController extends ChangeNotifier {
     return null;
   }
 
+  /// Deshace el último registro de entrenamiento: quita el registro y los puntos que dio.
+  void undoTraining(TrainingLog log, Command c) {
+    data.trainingLogs.removeWhere((x) => x.id == log.id);
+    if (log.result == 2 && c.points > 0) {
+      final i = data.ledger.lastIndexWhere(
+          (e) => e.kind == 'training' && e.memberId == log.memberId && e.reason == c.name && e.delta == c.points);
+      if (i >= 0) data.ledger.removeAt(i);
+    }
+    commit();
+  }
+
   // ───────────── estadísticas para el resumen ─────────────
   /// Saldo acumulado al final de cada uno de los últimos [days] días.
   List<int> balanceSeries(String memberId, int days, {DateTime? now}) {

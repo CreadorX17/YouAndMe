@@ -79,7 +79,9 @@ class TaskTile extends StatelessWidget {
                   if (err != null) {
                     context.showError(err);
                   } else {
-                    toast(context, task.requiresApproval ? l.taskPendingApproval : l.taskDoneToast);
+                    final c = task.completionOn(day);
+                    toast(context, task.requiresApproval ? l.taskPendingApproval : l.taskDoneToast,
+                        actionLabel: l.undo, onAction: c == null ? null : () => app.undoCompletion(task, c));
                   }
                 },
               ),

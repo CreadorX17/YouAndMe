@@ -349,8 +349,13 @@ Future<bool> confirm(BuildContext context, String title, String body, {String? o
   return r ?? false;
 }
 
-void toast(BuildContext context, String msg) {
+void toast(BuildContext context, String msg, {String? actionLabel, VoidCallback? onAction}) {
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(content: Text(msg)));
+    ..showSnackBar(SnackBar(
+      content: Text(msg),
+      // Con «Deshacer» el aviso dura más: da tiempo a leerlo y a llegar con el pulgar.
+      duration: onAction == null ? const Duration(seconds: 4) : const Duration(seconds: 7),
+      action: onAction == null || actionLabel == null ? null : SnackBarAction(label: actionLabel, onPressed: onAction),
+    ));
 }
