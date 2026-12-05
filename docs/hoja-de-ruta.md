@@ -4,7 +4,7 @@
 |---|---|---|
 | 0 | Mockup (25 pantallas) y decisiones de producto | Hecho |
 | 1 | Núcleo local: tema, i18n es/en, tareas obligatorias/extra, puntos, entrenamiento, premios, resumen, seguridad | En curso |
-| 2 | Cuentas y sincronización entre dispositivos (Supabase) | Pendiente |
+| 2 | Cuentas y sincronización entre dispositivos (Supabase) | Hecho y probado con simulaciones; falta probar con dos móviles reales |
 | 3 | Juego a distancia: órdenes con plazo, permisos, pruebas en foto/vídeo, chat | Pendiente |
 | 4 | Resto de módulos: protocolos, consentimiento, escenas, diario, check-in, accesorios, calendario, perfil | Hecho (protocolos, consentimiento, diario, check-in, perfiles, consecuencias, escenas, accesorios, calendario); falta el perfil de mascota con dibujos |
 | 5 | Publicación (PWA para iPhone y PC; tiendas si se decide) | Pendiente |

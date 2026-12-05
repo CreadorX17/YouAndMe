@@ -33,6 +33,16 @@ La moneda de la app. Se muestra con una estrella gordita cuyo color sigue la pal
 - El Dom puede **perdonar** un descuento ya aplicado.
 - Quien obedece no puede fijar descuentos ni puntos; sus propuestas llegan sin penalización.
 
+## Tareas
+
+- **Repetición:** una sola vez (con fecha), cada día, semanal (se eligen los días) o mensual (se elige el día del mes; si el mes es más corto, toca el último día).
+- **Imagen:** el Dom puede añadir una imagen a cada tarea (galería o cámara). Se guarda en un bucket privado de la dinámica, hasta 3 MB.
+- **Ajuste manual de puntos:** el Dom puede subir o bajar los puntos de alguien sin pasar por una tarea, con un motivo opcional. Queda en el historial como «Ajuste». Quien obedece no puede hacerlo.
+
+## Diario
+
+Las notas son compartidas o privadas (por nota). Quien las escribe puede editarlas y borrarlas. Si una nota compartida se vuelve privada, se borra la compartida (el borrado llega al otro móvil) y queda una copia privada.
+
 ## Módulos
 
 Tareas y rituales · Entrenamiento de comandos · Premios · Resumen con gráficas · Protocolos y contrato ·
