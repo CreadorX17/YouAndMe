@@ -67,4 +67,11 @@ class FakeAuthService implements AuthService {
     calls.add('signOut');
     _set(false);
   }
+
+  @override
+  Future<void> deleteAccount() async {
+    calls.add('delete');
+    _maybeFail();
+    _set(false);
+  }
 }
