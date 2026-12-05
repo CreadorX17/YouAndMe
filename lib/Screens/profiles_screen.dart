@@ -24,6 +24,7 @@ class ProfilesScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l.profilesTitle)),
       floatingActionButton: FloatingActionButton.extended(
+        heroTag: null,
         onPressed: () => _edit(context),
         icon: const Icon(Icons.person_add_alt_1_rounded),
         label: Text(l.addPerson),

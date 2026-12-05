@@ -26,6 +26,7 @@ class TasksScreen extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(title: Text(l.tasksTitle), bottom: TabBar(tabs: [for (final t in tabs) Tab(text: t)])),
         floatingActionButton: FloatingActionButton.extended(
+        heroTag: null,
           onPressed: () => editTask(context),
           icon: const Icon(Icons.add_rounded),
           label: Text(handler ? l.newTask : l.proposeTask),

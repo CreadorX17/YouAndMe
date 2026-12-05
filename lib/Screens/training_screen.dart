@@ -20,6 +20,7 @@ class TrainingScreen extends StatelessWidget {
       appBar: AppBar(title: Text(l.trainTitle)),
       floatingActionButton: handler
           ? FloatingActionButton.extended(
+        heroTag: null,
               onPressed: () => _editCommand(context),
               icon: const Icon(Icons.add_rounded),
               label: Text(l.newCommand))
