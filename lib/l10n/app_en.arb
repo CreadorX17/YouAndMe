@@ -543,5 +543,9 @@
   "syncLast": "Last time: {time}",
   "@syncLast": {"placeholders": {"time": {"type": "String"}}},
   "syncRejected": "{count, plural, =1{One change was not accepted (permissions)} other{{count} changes were not accepted (permissions)}}",
-  "@syncRejected": {"placeholders": {"count": {"type": "int"}}}
+  "@syncRejected": {"placeholders": {"count": {"type": "int"}}},
+  "fontTitle": "Typeface",
+  "fontDefault": "Normal",
+  "fontPixel": "Pixel (retro)",
+  "fontPixelNote": "The pixel font has no accented letters or ñ: those characters use the normal typeface."
 }

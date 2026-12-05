@@ -3181,6 +3181,30 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'{count, plural, =1{Un cambio no se aceptó por permisos} other{{count} cambios no se aceptaron por permisos}}'**
   String syncRejected(int count);
+
+  /// No description provided for @fontTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Tipografía'**
+  String get fontTitle;
+
+  /// No description provided for @fontDefault.
+  ///
+  /// In es, this message translates to:
+  /// **'Normal'**
+  String get fontDefault;
+
+  /// No description provided for @fontPixel.
+  ///
+  /// In es, this message translates to:
+  /// **'Pixel (retro)'**
+  String get fontPixel;
+
+  /// No description provided for @fontPixelNote.
+  ///
+  /// In es, this message translates to:
+  /// **'La letra pixel no trae tildes ni ñ: esas letras se ven con la tipografía normal.'**
+  String get fontPixelNote;
 }
 
 class _AppLocalizationsDelegate

@@ -1665,4 +1665,17 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get fontTitle => 'Typeface';
+
+  @override
+  String get fontDefault => 'Normal';
+
+  @override
+  String get fontPixel => 'Pixel (retro)';
+
+  @override
+  String get fontPixelNote =>
+      'The pixel font has no accented letters or ñ: those characters use the normal typeface.';
 }

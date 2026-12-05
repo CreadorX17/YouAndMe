@@ -738,5 +738,9 @@
   "syncLast": "Última vez: {time}",
   "@syncLast": {"placeholders": {"time": {"type": "String"}}},
   "syncRejected": "{count, plural, =1{Un cambio no se aceptó por permisos} other{{count} cambios no se aceptaron por permisos}}",
-  "@syncRejected": {"placeholders": {"count": {"type": "int"}}}
+  "@syncRejected": {"placeholders": {"count": {"type": "int"}}},
+  "fontTitle": "Tipografía",
+  "fontDefault": "Normal",
+  "fontPixel": "Pixel (retro)",
+  "fontPixelNote": "La letra pixel no trae tildes ni ñ: esas letras se ven con la tipografía normal."
 }
