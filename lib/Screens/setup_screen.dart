@@ -69,7 +69,6 @@ class SetupScreen extends StatefulWidget {
 class _SetupScreenState extends State<SetupScreen> {
   final dynamicCtl = TextEditingController();
   final you = _Draft(isDom: true);
-  final partner = _Draft(isDom: false);
   late String locale = _initialLocale();
 
   String _initialLocale() {
@@ -81,7 +80,6 @@ class _SetupScreenState extends State<SetupScreen> {
   void dispose() {
     dynamicCtl.dispose();
     you.dispose();
-    partner.dispose();
     super.dispose();
   }
 
@@ -94,7 +92,7 @@ class _SetupScreenState extends State<SetupScreen> {
     final l = context.l;
     context.appRead.completeSetup(
       dynamicName: dynamicCtl.text.trim().isEmpty ? l.setupDynamicDefault : dynamicCtl.text,
-      people: [you.toMember(0, l.setupYou), partner.toMember(1, l.setupPartner)],
+      people: [you.toMember(0, l.setupYou)],
       starterRewards: [
         Reward(title: l.rewardFavTreat, emoji: '🍪', cost: 5),
         Reward(title: l.rewardCuddle, emoji: '🫶', cost: 8),
@@ -138,11 +136,11 @@ class _SetupScreenState extends State<SetupScreen> {
               const SizedBox(height: 16),
               TextField(
                 controller: dynamicCtl,
-                decoration: InputDecoration(labelText: l.setupDynamicName, hintText: l.setupDynamicDefault),
+                decoration: InputDecoration(
+                    labelText: l.setupDynamicName, hintText: l.setupDynamicDefault, helperText: l.setupDynamicHelp),
               ),
               const SizedBox(height: 16),
               _PersonCard(title: l.setupYou, draft: you, onChanged: () => setState(() {})),
-              _PersonCard(title: l.setupPartner, draft: partner, onChanged: () => setState(() {})),
               const SizedBox(height: 8),
               Text(l.setupMorePeople, textAlign: TextAlign.center, style: context.text.bodySmall),
               const SizedBox(height: 4),
