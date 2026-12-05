@@ -30,6 +30,9 @@ abstract class AuthService {
   Future<void> signInWithGoogle();
   Future<void> sendPasswordReset(String email);
   Future<void> signOut();
+
+  /// Borra la cuenta en el servidor (y con ella la sesión de este dispositivo).
+  Future<void> deleteAccount();
 }
 
 class SupabaseAuthService implements AuthService {
@@ -91,4 +94,11 @@ class SupabaseAuthService implements AuthService {
 
   @override
   Future<void> signOut() => _guard(() => _auth.signOut());
+
+  @override
+  Future<void> deleteAccount() => _guard(() async {
+        await _client.rpc('delete_my_account');
+        // La cuenta ya no existe: solo se cierra la sesión de este dispositivo.
+        await _auth.signOut(scope: sb.SignOutScope.local);
+      });
 }
