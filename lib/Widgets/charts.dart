@@ -57,8 +57,9 @@ class _LinePainter extends CustomPainter {
       canvas.drawLine(Offset(pad, y), Offset(size.width - pad, y), _grid);
     }
     if (values.length < 2) return;
-    final mx = values.reduce(math.max).toDouble();
-    final mn = values.reduce(math.min).toDouble();
+    final nums = [for (final v in values) v.toDouble()];
+    final mx = nums.reduce(math.max);
+    final mn = nums.reduce(math.min);
     final span = (mx - mn) == 0 ? 1.0 : mx - mn;
     Offset at(int i) => Offset(
           pad + i * (size.width - 2 * pad) / (values.length - 1),
