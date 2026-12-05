@@ -59,7 +59,7 @@ class DiaryScreen extends StatelessWidget {
     final r = await showFormSheet(context, title: l.editEntry, fields: [
       FieldSpec('title', l.entryTitleField, FieldKind.text, initial: e.title, required: true),
       FieldSpec('text', l.entryTextField, FieldKind.multiline, initial: e.text),
-      if (!e.shared) FieldSpec('shared', l.entrySharedSwitch, FieldKind.switcher, hint: l.entrySharedHint, initial: false),
+      FieldSpec('shared', l.entrySharedSwitch, FieldKind.switcher, hint: l.entrySharedHint, initial: e.shared),
     ]);
     if (r == null) return;
     app.editJournal(e, title: r['title'] as String, text: r['text'] as String, shared: r['shared'] == true);

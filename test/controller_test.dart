@@ -115,17 +115,23 @@ void main() {
     expect(c.tryUnlock('1234'), isTrue);
   });
 
-  test('only the author edits a note, and a shared note never goes back to private', () {
+  test('only the author edits a note; unsharing replaces it with a private copy', () {
     c.setActiveMember(pet.id);
     final e = JournalEntry(authorId: pet.id, title: 'a', text: 'x');
     c.addJournal(e);
     c.editJournal(e, title: 'b', text: 'y', shared: true);
     expect((e.title, e.text, e.shared), ('b', 'y', true));
+    expect(c.journalFor(c.members.first.id).map((x) => x.title), ['b']);
+
     c.editJournal(e, title: 'b', text: 'z', shared: false);
-    expect(e.shared, true);
+    final mine = c.data.journal.single;
+    expect((mine.title, mine.text, mine.shared), ('b', 'z', false));
+    expect(mine.id, isNot(e.id)); // el borrado de la compartida viaja como tumba
+    expect(c.journalFor(c.members.first.id), isEmpty);
+
     c.setActiveMember(c.members.first.id);
-    c.editJournal(e, title: 'hack', text: 'hack');
-    expect(e.title, 'b');
+    c.editJournal(mine, title: 'hack', text: 'hack');
+    expect(mine.title, 'b');
   });
 
   test('recurrence: daily, weekly, monthly and once are due on the right days', () {
