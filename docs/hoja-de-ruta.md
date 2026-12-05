@@ -21,3 +21,7 @@
 - [x] Pruebas de lógica y de arranque
 - [x] Gestión de perfiles (editar personas, añadir más)
 - [ ] Probar en Android y pulir detalles visuales
+
+## Publicación web
+
+La web se construye con `flutter build web --release --base-href /YouAndMe/` y se publica en GitHub Pages con el flujo `.github/workflows/web.yml` (solo se lanza a mano). Requisitos antes de lanzarlo: activar Pages con origen «GitHub Actions» en el repositorio y poner en Supabase (Authentication > URL Configuration) la Site URL `https://creadorx17.github.io/YouAndMe/` y esa misma dirección en las Redirect URLs.
