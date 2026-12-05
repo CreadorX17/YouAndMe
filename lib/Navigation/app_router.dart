@@ -23,6 +23,7 @@ import '../Screens/soon_screen.dart';
 import '../Screens/summary_screen.dart';
 import '../Screens/tasks_screen.dart';
 import '../Screens/training_screen.dart';
+import '../Widgets/narrow.dart';
 import 'app_shell.dart';
 
 abstract final class Routes {
@@ -74,23 +75,23 @@ GoRouter buildRouter(AppController app, AuthController auth) => GoRouter(
             StatefulShellBranch(routes: [GoRoute(path: Routes.more, builder: (_, _) => const MoreScreen())]),
           ],
         ),
-        GoRoute(path: Routes.summary, parentNavigatorKey: _rootKey, builder: (_, _) => const SummaryScreen()),
-        GoRoute(path: Routes.rewards, parentNavigatorKey: _rootKey, builder: (_, _) => const RewardsScreen()),
-        GoRoute(path: Routes.settings, parentNavigatorKey: _rootKey, builder: (_, _) => const SettingsScreen()),
-        GoRoute(path: Routes.safety, parentNavigatorKey: _rootKey, builder: (_, _) => const SafetyScreen()),
-        GoRoute(path: Routes.profiles, parentNavigatorKey: _rootKey, builder: (_, _) => const ProfilesScreen()),
-        GoRoute(path: Routes.diary, parentNavigatorKey: _rootKey, builder: (_, _) => const DiaryScreen()),
-        GoRoute(path: Routes.consent, parentNavigatorKey: _rootKey, builder: (_, _) => const ConsentScreen()),
-        GoRoute(path: Routes.rules, parentNavigatorKey: _rootKey, builder: (_, _) => const RulesScreen()),
-        GoRoute(path: Routes.consequences, parentNavigatorKey: _rootKey, builder: (_, _) => const ConsequencesScreen()),
-        GoRoute(path: Routes.gear, parentNavigatorKey: _rootKey, builder: (_, _) => const GearScreen()),
-        GoRoute(path: Routes.scenes, parentNavigatorKey: _rootKey, builder: (_, _) => const ScenesScreen()),
-        GoRoute(path: Routes.calendar, parentNavigatorKey: _rootKey, builder: (_, _) => const CalendarScreen()),
-        GoRoute(path: Routes.checkin, parentNavigatorKey: _rootKey, builder: (_, _) => const CheckinScreen()),
+        GoRoute(path: Routes.summary, parentNavigatorKey: _rootKey, builder: (_, _) => const Narrow(child: SummaryScreen())),
+        GoRoute(path: Routes.rewards, parentNavigatorKey: _rootKey, builder: (_, _) => const Narrow(child: RewardsScreen())),
+        GoRoute(path: Routes.settings, parentNavigatorKey: _rootKey, builder: (_, _) => const Narrow(child: SettingsScreen())),
+        GoRoute(path: Routes.safety, parentNavigatorKey: _rootKey, builder: (_, _) => const Narrow(child: SafetyScreen())),
+        GoRoute(path: Routes.profiles, parentNavigatorKey: _rootKey, builder: (_, _) => const Narrow(child: ProfilesScreen())),
+        GoRoute(path: Routes.diary, parentNavigatorKey: _rootKey, builder: (_, _) => const Narrow(child: DiaryScreen())),
+        GoRoute(path: Routes.consent, parentNavigatorKey: _rootKey, builder: (_, _) => const Narrow(child: ConsentScreen())),
+        GoRoute(path: Routes.rules, parentNavigatorKey: _rootKey, builder: (_, _) => const Narrow(child: RulesScreen())),
+        GoRoute(path: Routes.consequences, parentNavigatorKey: _rootKey, builder: (_, _) => const Narrow(child: ConsequencesScreen())),
+        GoRoute(path: Routes.gear, parentNavigatorKey: _rootKey, builder: (_, _) => const Narrow(child: GearScreen())),
+        GoRoute(path: Routes.scenes, parentNavigatorKey: _rootKey, builder: (_, _) => const Narrow(child: ScenesScreen())),
+        GoRoute(path: Routes.calendar, parentNavigatorKey: _rootKey, builder: (_, _) => const Narrow(child: CalendarScreen())),
+        GoRoute(path: Routes.checkin, parentNavigatorKey: _rootKey, builder: (_, _) => const Narrow(child: CheckinScreen())),
         GoRoute(
           path: '/soon/:id',
           parentNavigatorKey: _rootKey,
-          builder: (_, s) => SoonScreen(moduleId: s.pathParameters['id'] ?? ''),
+          builder: (_, s) => Narrow(child: SoonScreen(moduleId: s.pathParameters['id'] ?? '')),
         ),
       ],
     );
