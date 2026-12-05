@@ -276,6 +276,7 @@
   "needOnePerson": "At least one person must remain.",
   "diaryTitle": "Journal",
   "newEntry": "New note",
+  "editEntry": "Edit note",
   "entryTitleField": "Title",
   "entryTextField": "What do you want to remember",
   "entrySharedSwitch": "Share with the others",

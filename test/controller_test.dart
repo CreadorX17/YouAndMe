@@ -115,6 +115,19 @@ void main() {
     expect(c.tryUnlock('1234'), isTrue);
   });
 
+  test('only the author edits a note, and a shared note never goes back to private', () {
+    c.setActiveMember(pet.id);
+    final e = JournalEntry(authorId: pet.id, title: 'a', text: 'x');
+    c.addJournal(e);
+    c.editJournal(e, title: 'b', text: 'y', shared: true);
+    expect((e.title, e.text, e.shared), ('b', 'y', true));
+    c.editJournal(e, title: 'b', text: 'z', shared: false);
+    expect(e.shared, true);
+    c.setActiveMember(c.members.first.id);
+    c.editJournal(e, title: 'hack', text: 'hack');
+    expect(e.title, 'b');
+  });
+
   test('private journal entries are hidden from the other person', () {
     final dom = c.members.first;
     c.addJournal(JournalEntry(authorId: pet.id, title: 'secret', text: 'x'));

@@ -918,6 +918,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get newEntry => 'Nueva nota';
 
   @override
+  String get editEntry => 'Editar nota';
+
+  @override
   String get entryTitleField => 'Título';
 
   @override

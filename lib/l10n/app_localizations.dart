@@ -1754,6 +1754,12 @@ abstract class AppLocalizations {
   /// **'Nueva nota'**
   String get newEntry;
 
+  /// No description provided for @editEntry.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar nota'**
+  String get editEntry;
+
   /// No description provided for @entryTitleField.
   ///
   /// In es, this message translates to:

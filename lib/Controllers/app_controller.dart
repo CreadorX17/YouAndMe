@@ -585,6 +585,16 @@ class AppController extends ChangeNotifier {
     commit();
   }
 
+  /// Solo la autora o el autor edita su nota. Una nota compartida no vuelve a ser privada:
+  /// la otra persona ya la tiene en su móvil y no se podría retirar de allí.
+  void editJournal(JournalEntry e, {required String title, required String text, bool? shared}) {
+    if (e.authorId != activeMember?.id) return;
+    e.title = title;
+    e.text = text;
+    if (shared == true) e.shared = true;
+    commit();
+  }
+
   void deleteJournal(JournalEntry e) {
     if (e.authorId != activeMember?.id) return;
     data.journal.removeWhere((x) => x.id == e.id);

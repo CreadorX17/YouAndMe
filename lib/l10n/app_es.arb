@@ -471,6 +471,7 @@
   "needOnePerson": "Debe quedar al menos una persona.",
   "diaryTitle": "Diario",
   "newEntry": "Nueva nota",
+  "editEntry": "Editar nota",
   "entryTitleField": "Título",
   "entryTextField": "Qué quieres recordar",
   "entrySharedSwitch": "Compartir con las demás personas",
