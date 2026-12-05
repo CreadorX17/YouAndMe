@@ -137,6 +137,12 @@ class AppController extends ChangeNotifier {
   }
 
   /// Termina la configuración inicial con las personas y recompensas de ejemplo ya traducidas.
+  /// Guarda el vínculo de esta cuenta con una dinámica del servidor.
+  void linkDynamic(String id) {
+    settings.dynamicId = id;
+    commit();
+  }
+
   void completeSetup({
     required String dynamicName,
     required List<Member> people,
@@ -144,7 +150,9 @@ class AppController extends ChangeNotifier {
     required String locale,
     required String safewordRed,
     required String safewordYellow,
+    String dynamicId = '',
   }) {
+    settings.dynamicId = dynamicId;
     settings.dynamicName = dynamicName.trim();
     settings.locale = locale;
     settings.safeword = safewordRed;

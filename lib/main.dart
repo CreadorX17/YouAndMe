@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' as sb;
 
 import 'Controllers/app_controller.dart';
 import 'Controllers/auth_controller.dart';
 import 'Services/auth_service.dart';
+import 'Services/dynamics_service.dart';
 import 'Services/storage_service.dart';
 import 'app.dart';
 
@@ -11,5 +13,9 @@ Future<void> main() async {
   final authService = await SupabaseAuthService.init();
   final controller = AppController(StorageService());
   await controller.load();
-  runApp(YouAndMeApp(controller: controller, auth: AuthController(authService)));
+  runApp(YouAndMeApp(
+    controller: controller,
+    auth: AuthController(authService),
+    dynamics: SupabaseDynamicsService(sb.Supabase.instance.client),
+  ));
 }
