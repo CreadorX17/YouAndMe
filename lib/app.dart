@@ -8,16 +8,18 @@ import 'Controllers/auth_controller.dart';
 import 'Navigation/app_router.dart';
 import 'Services/dynamics_service.dart';
 import 'Services/sync_engine.dart';
+import 'Services/task_image_service.dart';
 import 'Screens/lock_screen.dart';
 import 'Theme/app_theme.dart';
 import 'l10n/app_localizations.dart';
 
 class YouAndMeApp extends StatefulWidget {
-  const YouAndMeApp({super.key, required this.controller, required this.auth, required this.dynamics, required this.sync});
+  const YouAndMeApp({super.key, required this.controller, required this.auth, required this.dynamics, required this.sync, this.images});
   final AppController controller;
   final AuthController auth;
   final DynamicsService dynamics;
   final SyncEngine sync;
+  final TaskImageService? images;
 
   @override
   State<YouAndMeApp> createState() => _YouAndMeAppState();
@@ -57,6 +59,7 @@ class _YouAndMeAppState extends State<YouAndMeApp> with WidgetsBindingObserver {
         ChangeNotifierProvider.value(value: widget.controller),
         ChangeNotifierProvider.value(value: widget.auth),
         Provider<DynamicsService>.value(value: widget.dynamics),
+        Provider<TaskImageService>.value(value: widget.images ?? OfflineTaskImageService()),
         ChangeNotifierProvider.value(value: widget.sync),
       ],
       child: Consumer<AppController>(builder: (context, c, _) {
