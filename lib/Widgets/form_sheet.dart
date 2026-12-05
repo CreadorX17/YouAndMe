@@ -20,6 +20,7 @@ class FieldSpec {
     this.options = const [],
     this.hint,
     this.required = false,
+    this.visibleIf,
   });
   final String key, label;
   final FieldKind kind;
@@ -27,6 +28,9 @@ class FieldSpec {
   final List<Opt> options;
   final String? hint;
   final bool required;
+
+  /// Solo se muestra cuando el campo `key` (una lista de opciones) vale alguno de `any`.
+  final ({String key, Set<String> any})? visibleIf;
 }
 
 const deleteKey = '__delete';
@@ -96,9 +100,18 @@ class _FormSheetState extends State<_FormSheet> {
     super.dispose();
   }
 
+  bool _shown(FieldSpec f) {
+    final c = f.visibleIf;
+    return c == null || c.any.contains(values[c.key]);
+  }
+
   void _save() {
     final out = <String, dynamic>{};
     for (final f in widget.fields) {
+      if (!_shown(f)) {
+        out[f.key] = _hiddenValue(f);
+        continue;
+      }
       switch (f.kind) {
         case FieldKind.text:
         case FieldKind.multiline:
@@ -120,6 +133,13 @@ class _FormSheetState extends State<_FormSheet> {
     }
     Navigator.pop(context, out);
   }
+
+  /// Un campo oculto devuelve su valor inicial para no perder lo que ya tenía.
+  dynamic _hiddenValue(FieldSpec f) => switch (f.kind) {
+        FieldKind.number => int.tryParse(f.initial?.toString() ?? '') ?? 0,
+        FieldKind.chips || FieldKind.tags => <String>[...((f.initial as List?) ?? const []).map((e) => e.toString())],
+        _ => f.initial,
+      };
 
   Future<void> _pickDate(FieldSpec f) async {
     final now = DateTime.now();
@@ -208,7 +228,8 @@ class _FormSheetState extends State<_FormSheet> {
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Text(widget.title, style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 16),
-          for (final f in widget.fields) ...[_field(f), const SizedBox(height: 12)],
+          for (final f in widget.fields)
+            if (_shown(f)) ...[_field(f), const SizedBox(height: 12)],
           if (error != null)
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
