@@ -509,6 +509,7 @@
   "deleteEntryTitle": "¿Eliminar la nota?",
   "deleteItemTitle": "¿Eliminar «{name}»?",
   "deleteItemBody": "No se puede deshacer.",
+  "deleteThisTitle": "¿Eliminar esto?",
   "@deleteItemTitle": {"placeholders": {"name": {"type": "String"}}},
   "checkinTitle": "Check-in",
   "checkinNew": "¿Cómo estás hoy?",

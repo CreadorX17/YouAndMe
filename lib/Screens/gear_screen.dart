@@ -18,8 +18,8 @@ class GearScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l.gearTitle)),
       floatingActionButton: FloatingActionButton.extended(
-        heroTag: null,
-        onPressed: () => _edit(context),
+          heroTag: null,
+          onPressed: () => _edit(context),
         icon: const Icon(Icons.add_rounded),
         label: Text(l.newGear),
       ),

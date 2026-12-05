@@ -1035,6 +1035,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get deleteItemBody => 'No se puede deshacer.';
 
   @override
+  String get deleteThisTitle => '¿Eliminar esto?';
+
+  @override
   String get checkinTitle => 'Check-in';
 
   @override

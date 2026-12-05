@@ -311,6 +311,7 @@
   "deleteEntryTitle": "Delete this note?",
   "deleteItemTitle": "Delete “{name}”?",
   "deleteItemBody": "This cannot be undone.",
+  "deleteThisTitle": "Delete this?",
   "checkinTitle": "Check-in",
   "checkinNew": "How are you today?",
   "moodLabel": "Mood",

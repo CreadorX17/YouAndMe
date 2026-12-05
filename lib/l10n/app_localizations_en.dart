@@ -1035,6 +1035,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteItemBody => 'This cannot be undone.';
 
   @override
+  String get deleteThisTitle => 'Delete this?';
+
+  @override
   String get checkinTitle => 'Check-in';
 
   @override

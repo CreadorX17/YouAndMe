@@ -1964,6 +1964,12 @@ abstract class AppLocalizations {
   /// **'No se puede deshacer.'**
   String get deleteItemBody;
 
+  /// No description provided for @deleteThisTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Eliminar esto?'**
+  String get deleteThisTitle;
+
   /// No description provided for @checkinTitle.
   ///
   /// In es, this message translates to:

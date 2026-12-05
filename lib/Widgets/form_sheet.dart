@@ -46,22 +46,24 @@ Future<Map<String, dynamic>?> showFormSheet(
   required List<FieldSpec> fields,
   String? saveLabel,
   bool canDelete = false,
+  bool confirmDelete = true,
 }) {
   return showModalBottomSheet<Map<String, dynamic>>(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
     showDragHandle: true,
-    builder: (_) => _FormSheet(title: title, fields: fields, saveLabel: saveLabel, canDelete: canDelete),
+    builder: (_) => _FormSheet(title: title, fields: fields, saveLabel: saveLabel, canDelete: canDelete, confirmDelete: confirmDelete),
   );
 }
 
 class _FormSheet extends StatefulWidget {
-  const _FormSheet({required this.title, required this.fields, required this.saveLabel, required this.canDelete});
+  const _FormSheet({required this.title, required this.fields, required this.saveLabel, required this.canDelete, required this.confirmDelete});
   final String title;
   final String? saveLabel;
   final List<FieldSpec> fields;
   final bool canDelete;
+  final bool confirmDelete;
   @override
   State<_FormSheet> createState() => _FormSheetState();
 }
@@ -305,7 +307,11 @@ class _FormSheetState extends State<_FormSheet> {
             Align(
               alignment: AlignmentDirectional.centerStart,
               child: TextButton.icon(
-                onPressed: () => Navigator.pop(context, {deleteKey: true}),
+                onPressed: () async {
+                  final l = AppLocalizations.of(context);
+                  if (widget.confirmDelete && !await confirm(context, l.deleteThisTitle, l.deleteItemBody, ok: l.delete)) return;
+                  if (context.mounted) Navigator.pop(context, {deleteKey: true});
+                },
                 icon: const Icon(Icons.delete_outline),
                 label: Text(AppLocalizations.of(context).delete),
                 style: TextButton.styleFrom(foregroundColor: Theme.of(context).colorScheme.error),

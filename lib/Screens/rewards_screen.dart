@@ -33,7 +33,7 @@ class RewardsScreen extends StatelessWidget {
           ]),
         ),
         floatingActionButton: FloatingActionButton.extended(
-        heroTag: null,
+          heroTag: null,
           onPressed: () => addReward(context),
           icon: const Icon(Icons.add_rounded),
           label: Text(handler ? l.newReward : l.suggestReward),
