@@ -58,6 +58,12 @@ class AppTones extends ThemeExtension<AppTones> {
 extension AppThemeX on BuildContext {
   ColorScheme get scheme => Theme.of(this).colorScheme;
   TextTheme get text => Theme.of(this).textTheme;
+
+  /// Letra de los chips: morado pastel sin seleccionar y oscura sobre el fondo pastel al seleccionar.
+  TextStyle chipLabel(bool selected) => TextStyle(
+        fontWeight: FontWeight.w700,
+        color: selected ? scheme.onPrimary : tones.accentText,
+      );
   AppTones get tones => Theme.of(this).extension<AppTones>()!;
 }
 
@@ -154,10 +160,7 @@ abstract final class AppTheme {
         backgroundColor: scheme.surfaceContainerHighest,
         selectedColor: scheme.primary,
         checkmarkColor: scheme.onPrimary,
-        labelStyle: WidgetStateTextStyle.resolveWith((states) => TextStyle(
-              fontWeight: FontWeight.w700,
-              color: states.contains(WidgetState.selected) ? scheme.onPrimary : tones.accentText,
-            )),
+        labelStyle: const TextStyle(fontWeight: FontWeight.w700),
       ),
       snackBarTheme: const SnackBarThemeData(behavior: SnackBarBehavior.floating),
     );

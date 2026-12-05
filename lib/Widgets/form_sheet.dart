@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../l10n/app_localizations.dart';
 import '../Models/util.dart';
+import '../Theme/app_theme.dart';
 
 class Opt {
   const Opt(this.value, this.label);
@@ -177,6 +178,7 @@ class _FormSheetState extends State<_FormSheet> {
             for (final o in f.options)
               FilterChip(
                 label: Text(o.label),
+                labelStyle: context.chipLabel(sel.contains(o.value)),
                 selected: sel.contains(o.value),
                 onSelected: (on) => setState(() => on ? sel.add(o.value) : sel.remove(o.value)),
               ),
