@@ -62,6 +62,11 @@ Future<void> addReward(BuildContext context, {String title = ''}) async {
   if (!handler) toast(context, l.rewardSuggested);
 }
 
+Future<void> _askDelete(BuildContext context, String name, VoidCallback onYes) async {
+  final l = context.l;
+  if (await confirm(context, l.deleteItemTitle(name), l.deleteItemBody, ok: l.delete)) onYes();
+}
+
 class _Rewards extends StatelessWidget {
   const _Rewards({required this.petId});
   final String petId;
@@ -103,7 +108,7 @@ class _Rewards extends StatelessWidget {
             ),
             onTap: () => showNotesSheet(context,
                 title: r.title, notes: () => r.notes, onAdd: (t) => context.appRead.addRewardNote(r, t)),
-            onLongPress: app.activeIsHandler ? () => app.deleteReward(r.id) : null,
+            onLongPress: app.activeIsHandler ? () => _askDelete(context, r.title, () => app.deleteReward(r.id)) : null,
           ),
         ),
     ]);
@@ -155,7 +160,7 @@ class _Suggestions extends StatelessWidget {
                 : null,
             onTap: () => showNotesSheet(context,
                 title: r.title, notes: () => r.notes, onAdd: (t) => context.appRead.addRewardNote(r, t)),
-            onLongPress: app.activeIsHandler ? () => app.deleteReward(r.id) : null,
+            onLongPress: app.activeIsHandler ? () => _askDelete(context, r.title, () => app.deleteReward(r.id)) : null,
           ),
         ),
     ]);

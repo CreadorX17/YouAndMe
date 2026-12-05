@@ -284,6 +284,8 @@
   "tagShared": "Shared",
   "diaryEmpty": "No notes yet.",
   "deleteEntryTitle": "Delete this note?",
+  "deleteItemTitle": "Delete “{name}”?",
+  "deleteItemBody": "This cannot be undone.",
   "checkinTitle": "Check-in",
   "checkinNew": "How are you today?",
   "moodLabel": "Mood",

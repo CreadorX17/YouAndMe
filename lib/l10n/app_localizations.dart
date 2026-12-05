@@ -1802,6 +1802,18 @@ abstract class AppLocalizations {
   /// **'¿Eliminar la nota?'**
   String get deleteEntryTitle;
 
+  /// No description provided for @deleteItemTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Eliminar «{name}»?'**
+  String deleteItemTitle(String name);
+
+  /// No description provided for @deleteItemBody.
+  ///
+  /// In es, this message translates to:
+  /// **'No se puede deshacer.'**
+  String get deleteItemBody;
+
   /// No description provided for @checkinTitle.
   ///
   /// In es, this message translates to:
@@ -3251,7 +3263,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteAccountBody.
   ///
   /// In es, this message translates to:
-  /// **'Se borrará tu cuenta para siempre y tus notas privadas del diario. Si tu pareja sigue en la dinámica, ella conserva lo compartido y la dinámica continúa; si estabas solo, la dinámica se elimina entera. Antes puedes copiar tus datos en «Copiar mis datos».'**
+  /// **'Se borrará tu cuenta para siempre y tus notas privadas del diario. Si tu pareja sigue en la dinámica, ella conserva lo compartido y la dinámica continúa; si estabas solo, la dinámica se elimina entera. Antes puedes copiar tus datos en «Copiar copia de seguridad».'**
   String get deleteAccountBody;
 
   /// No description provided for @deleteAccountAction.

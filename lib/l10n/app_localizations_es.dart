@@ -942,6 +942,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get deleteEntryTitle => '¿Eliminar la nota?';
 
   @override
+  String deleteItemTitle(String name) {
+    return '¿Eliminar «$name»?';
+  }
+
+  @override
+  String get deleteItemBody => 'No se puede deshacer.';
+
+  @override
   String get checkinTitle => 'Check-in';
 
   @override
@@ -1706,7 +1714,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get deleteAccountBody =>
-      'Se borrará tu cuenta para siempre y tus notas privadas del diario. Si tu pareja sigue en la dinámica, ella conserva lo compartido y la dinámica continúa; si estabas solo, la dinámica se elimina entera. Antes puedes copiar tus datos en «Copiar mis datos».';
+      'Se borrará tu cuenta para siempre y tus notas privadas del diario. Si tu pareja sigue en la dinámica, ella conserva lo compartido y la dinámica continúa; si estabas solo, la dinámica se elimina entera. Antes puedes copiar tus datos en «Copiar copia de seguridad».';
 
   @override
   String get deleteAccountAction => 'Borrar para siempre';

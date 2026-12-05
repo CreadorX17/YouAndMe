@@ -138,7 +138,11 @@ class _ReviewTab extends StatelessWidget {
             title: Text(t.title, style: const TextStyle(fontWeight: FontWeight.w800)),
             subtitle: Text(l.proposalFrom(app.nameOf(t.assigneeId))),
             trailing: FilledButton(onPressed: () => acceptProposal(context, t), child: Text(l.accept)),
-            onLongPress: () => app.deleteTask(t.id),
+            onLongPress: app.activeIsHandler
+                ? () async {
+                    if (await confirm(context, l.deleteItemTitle(t.title), l.deleteItemBody, ok: l.delete)) app.deleteTask(t.id);
+                  }
+                : null,
           ),
         ),
       if (missed.isNotEmpty) _Header(l.recentMissed),
