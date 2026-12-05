@@ -21,6 +21,7 @@ class _AuthScreenState extends State<AuthScreen> {
   final password = TextEditingController();
   bool creating = false;
   bool adult = false;
+  bool showPassword = false;
   String? localError;
   String? info;
 
@@ -113,9 +114,17 @@ class _AuthScreenState extends State<AuthScreen> {
               const SizedBox(height: 12),
               TextField(
                 controller: password,
-                obscureText: true,
+                obscureText: !showPassword,
                 autofillHints: [creating ? AutofillHints.newPassword : AutofillHints.password],
-                decoration: InputDecoration(labelText: l.passwordField, helperText: creating ? l.passwordHint : null),
+                decoration: InputDecoration(
+                  labelText: l.passwordField,
+                  helperText: creating ? l.passwordHint : null,
+                  suffixIcon: IconButton(
+                    tooltip: showPassword ? l.hidePassword : l.showPassword,
+                    icon: Icon(showPassword ? Icons.visibility_off_outlined : Icons.visibility_outlined),
+                    onPressed: () => setState(() => showPassword = !showPassword),
+                  ),
+                ),
                 onSubmitted: (_) => _submit(),
               ),
               if (creating)
