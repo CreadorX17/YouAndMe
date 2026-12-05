@@ -4,6 +4,7 @@ import '../Models/entities.dart';
 import '../Theme/app_theme.dart';
 import '../Widgets/app_scope.dart';
 import '../Widgets/form_sheet.dart';
+import '../Widgets/task_image.dart';
 import '../l10n/l10n_x.dart';
 
 /// Fila de una tarea del día con su estado y el botón para marcarla.
@@ -28,6 +29,18 @@ class TaskTile extends StatelessWidget {
     return Card(
       child: ListTile(
         contentPadding: const EdgeInsets.fromLTRB(16, 8, 12, 8),
+        leading: task.imagePath.isEmpty
+            ? null
+            : InkWell(
+                borderRadius: BorderRadius.circular(12),
+                onTap: () => showTaskImage(context, path: task.imagePath, title: task.title),
+                child: TaskImageView(
+                  path: task.imagePath,
+                  semanticLabel: l.imageViewLabel(task.title),
+                  width: 56,
+                  height: 56,
+                ),
+              ),
         title: Text(task.title,
             style: TextStyle(
                 fontWeight: FontWeight.w800,

@@ -716,6 +716,72 @@ abstract class AppLocalizations {
   /// **'Repetición'**
   String get taskRepeat;
 
+  /// No description provided for @taskImage.
+  ///
+  /// In es, this message translates to:
+  /// **'Imagen'**
+  String get taskImage;
+
+  /// No description provided for @imageFromGallery.
+  ///
+  /// In es, this message translates to:
+  /// **'Galería'**
+  String get imageFromGallery;
+
+  /// No description provided for @imageFromCamera.
+  ///
+  /// In es, this message translates to:
+  /// **'Cámara'**
+  String get imageFromCamera;
+
+  /// No description provided for @imageRemove.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar imagen'**
+  String get imageRemove;
+
+  /// No description provided for @imageLoadError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo cargar la imagen. Toca para reintentar.'**
+  String get imageLoadError;
+
+  /// No description provided for @imageViewLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Imagen de {title}'**
+  String imageViewLabel(String title);
+
+  /// No description provided for @imageUploading.
+  ///
+  /// In es, this message translates to:
+  /// **'Subiendo imagen…'**
+  String get imageUploading;
+
+  /// No description provided for @imageErrorTooBig.
+  ///
+  /// In es, this message translates to:
+  /// **'La imagen pesa más de 3 MB. Elige una más pequeña.'**
+  String get imageErrorTooBig;
+
+  /// No description provided for @imageErrorOffline.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo subir la imagen. Revisa la conexión y vuelve a editar la tarea; lo demás se guardó.'**
+  String get imageErrorOffline;
+
+  /// No description provided for @imageErrorDenied.
+  ///
+  /// In es, this message translates to:
+  /// **'No tienes permiso para subir imágenes en esta dinámica.'**
+  String get imageErrorDenied;
+
+  /// No description provided for @imagePickError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo abrir esa imagen. Prueba con otra.'**
+  String get imagePickError;
+
   /// No description provided for @repOnce.
   ///
   /// In es, this message translates to:

@@ -66,6 +66,10 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Para elegir la imagen de una tarea.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Para hacer la foto de una tarea.</string>
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
