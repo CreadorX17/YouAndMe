@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../Widgets/narrow.dart';
 
 import '../Models/entities.dart';
 import '../Models/presets.dart';
@@ -56,7 +57,7 @@ class _TodayTab extends StatelessWidget {
     if (must.isEmpty && extra.isEmpty) {
       return Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(app.activeIsHandler ? l.tasksEmptyHint : l.tasksEmptyPet, textAlign: TextAlign.center)));
     }
-    return ListView(padding: const EdgeInsets.only(bottom: 96), children: [
+    return ListView(padding: pagePad(context, bottom: 96), children: [
       if (must.isNotEmpty) _Header(l.sectionMandatory),
       for (final t in must) TaskTile(task: t, day: today),
       if (extra.isNotEmpty) _Header(l.sectionExtra),
@@ -86,7 +87,7 @@ class _AllTab extends StatelessWidget {
     if (all.isEmpty) {
       return Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(app.activeIsHandler ? l.tasksEmptyHint : l.tasksEmptyPet, textAlign: TextAlign.center)));
     }
-    return ListView(padding: const EdgeInsets.only(bottom: 96), children: [
+    return ListView(padding: pagePad(context, bottom: 96), children: [
       for (final t in all)
         Card(
           child: ListTile(
@@ -122,7 +123,7 @@ class _ReviewTab extends StatelessWidget {
     if (reviews.isEmpty && proposals.isEmpty && missed.isEmpty) {
       return Center(child: Text(l.homeNothingToday));
     }
-    return ListView(padding: const EdgeInsets.only(bottom: 96), children: [
+    return ListView(padding: pagePad(context, bottom: 96), children: [
       if (reviews.isNotEmpty) _Header(l.tabReview),
       for (final (t, c) in reviews)
         Card(

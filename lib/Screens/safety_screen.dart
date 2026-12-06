@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../Widgets/narrow.dart';
 
 import '../Theme/app_theme.dart';
 import '../Widgets/app_scope.dart';
@@ -32,7 +33,7 @@ class SafetyScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(l.trafficLight)),
-      body: ListView(padding: const EdgeInsets.symmetric(vertical: 8), children: [
+      body: ListView(padding: pagePad(context, top: 8, bottom: 8), children: [
         light(context.tones.mint.bg, context.tones.mint.fg, Icons.check_circle_rounded, l.lightGreen, '',
             p == null ? null : () => _resume(context), p == null),
         light(context.tones.yellow.bg, context.tones.yellow.fg, Icons.warning_amber_rounded, l.lightYellow, l.lightYellowDesc,

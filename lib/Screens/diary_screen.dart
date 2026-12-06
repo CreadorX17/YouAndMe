@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../Widgets/narrow.dart';
 
 import '../Models/entities.dart';
 import '../Models/util.dart';
@@ -26,7 +27,7 @@ class DiaryScreen extends StatelessWidget {
       ),
       body: entries.isEmpty
           ? Center(child: Text(l.diaryEmpty))
-          : ListView(padding: const EdgeInsets.only(bottom: 96), children: [
+          : ListView(padding: pagePad(context, bottom: 96), children: [
               for (final e in entries)
                 Card(
                   child: ListTile(

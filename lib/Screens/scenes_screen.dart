@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../Widgets/narrow.dart';
 
 import '../Models/entities.dart';
 import '../Models/util.dart';
@@ -33,7 +34,7 @@ class ScenesScreen extends StatelessWidget {
       ),
       body: upcoming.isEmpty && past.isEmpty
           ? Center(child: Text(l.sceneEmpty))
-          : ListView(padding: const EdgeInsets.only(bottom: 96), children: [
+          : ListView(padding: pagePad(context, bottom: 96), children: [
               Padding(padding: const EdgeInsets.fromLTRB(20, 8, 20, 0), child: Text(l.sceneSafetyNote, style: context.text.bodySmall)),
               if (upcoming.isNotEmpty) header(l.sceneUpcoming),
               for (final s in upcoming) _SceneCard(scene: s),

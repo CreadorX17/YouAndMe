@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../Widgets/narrow.dart';
 
 import '../Models/entities.dart';
 import '../Navigation/app_router.dart';
@@ -25,7 +26,7 @@ class HomeScreen extends StatelessWidget {
     final extras = pet == null ? <TaskItem>[] : app.tasksOn(pet.id, today, extra: true);
     final dyn = app.settings.dynamicName.isEmpty ? l.homeDynamicFallback : app.settings.dynamicName;
 
-    return ListView(padding: const EdgeInsets.only(bottom: 24), children: [
+    return ListView(padding: pagePad(context, bottom: 24), children: [
       Padding(
         padding: const EdgeInsets.fromLTRB(20, 12, 8, 4),
         child: Row(children: [

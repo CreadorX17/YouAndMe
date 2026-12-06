@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../Widgets/narrow.dart';
 
 import '../Navigation/app_router.dart';
 import '../Theme/app_theme.dart';
@@ -48,7 +49,7 @@ class MoreScreen extends StatelessWidget {
           mainAxisSpacing: 8,
           crossAxisSpacing: 8,
         ),
-        padding: const EdgeInsets.all(12),
+        padding: pagePad(context, h: 12, top: 12, bottom: 12),
         children: [
           for (final m in moreModules)
             Card(

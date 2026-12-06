@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+
+import '../Widgets/narrow.dart';
 import 'package:go_router/go_router.dart';
 
 import '../Theme/app_theme.dart';
@@ -43,9 +45,7 @@ class AppShell extends StatelessWidget {
               ],
             ),
             Expanded(
-              child: Center(
-                child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 900), child: body),
-              ),
+              child: Narrow(child: body),
             ),
           ]),
         );

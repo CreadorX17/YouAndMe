@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../Widgets/narrow.dart';
 
 import '../Models/entities.dart';
 import '../Models/util.dart';
@@ -48,7 +49,7 @@ class CheckinScreen extends StatelessWidget {
       ),
       body: list.isEmpty
           ? Center(child: Text(l.checkinEmpty))
-          : ListView(padding: const EdgeInsets.only(bottom: 96), children: [
+          : ListView(padding: pagePad(context, bottom: 96), children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(20, 12, 20, 4),
                 child: Text(l.checkinHistory, style: context.text.titleSmall?.copyWith(fontWeight: FontWeight.w800)),

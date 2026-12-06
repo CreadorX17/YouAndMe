@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import '../Widgets/narrow.dart';
 
 import 'package:provider/provider.dart';
 
@@ -96,7 +97,7 @@ class SettingsScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(l.settingsTitle)),
-      body: ListView(children: [
+      body: ListView(padding: pagePad(context, bottom: 24), children: [
         title(l.accountTitle),
         ListTile(
           leading: const Icon(Icons.account_circle_outlined),
