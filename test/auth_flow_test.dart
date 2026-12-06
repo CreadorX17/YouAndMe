@@ -28,7 +28,7 @@ void main() {
   testWidgets('signed out users only see the sign-in screen', (tester) async {
     await boot(tester);
     expect(find.text('Sign in to YouAndMe'), findsOneWidget);
-    expect(find.byType(NavigationRail), findsNothing);
+    expect(find.text('Modules'), findsNothing);
   });
 
   testWidgets('signing in moves on to the setup', (tester) async {

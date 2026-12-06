@@ -36,3 +36,12 @@ Las pantallas reservan un recuadro de imagen para cuando existan los dibujos.
 - **Selección sin depender del color:** el semáforo, los chips y el calendario de ánimo llevan además forma, número o icono, y avisan a los lectores de pantalla.
 - **Equivocarse sale barato:** marcar una tarea, registrar un entrenamiento o canjear un premio muestran un aviso con **Deshacer**. Borrar algo pide confirmación, tanto con una pulsación larga como con el botón *Eliminar* de las hojas de edición.
 - **Varias mascotas:** el Dom elige a cuál ve con un selector en la barra superior (solo aparece si hay más de una).
+
+## Versión web / escritorio
+
+Solo se activa con ventanas de 840 px o más; el móvil no cambia.
+
+- **Barra lateral fija** (`lib/Navigation/web_frame.dart`): secciones Principal y Módulos con todos los módulos a un clic (sin pasar por «Más»), y Semáforo, Personas y Ajustes fijos abajo. El módulo actual se marca con el color de la paleta.
+- **Página con contenido centrado**: la columna mide 900 px (listas y formularios, unos 70 caracteres por línea) o 1120 px (paneles de Inicio y Resumen, que se reparten en dos columnas). El área de desplazamiento ocupa toda la ventana, así que la barra de scroll queda en el borde derecho.
+- Cada lista usa `pagePad(context)` (`lib/Widgets/narrow.dart`) como relleno para reservar esos márgenes.
+- Patrones tomados de la práctica habitual en aplicaciones web: barra lateral persistente, ancho máximo de contenido centrado y paneles en columnas.

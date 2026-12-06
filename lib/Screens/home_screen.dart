@@ -26,53 +26,62 @@ class HomeScreen extends StatelessWidget {
     final extras = pet == null ? <TaskItem>[] : app.tasksOn(pet.id, today, extra: true);
     final dyn = app.settings.dynamicName.isEmpty ? l.homeDynamicFallback : app.settings.dynamicName;
 
-    return ListView(padding: pagePad(context, bottom: 24), children: [
-      Padding(
-        padding: const EdgeInsets.fromLTRB(20, 12, 8, 4),
-        child: Row(children: [
-          Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(dyn, style: context.text.labelLarge?.copyWith(color: context.tones.accentText)),
-              Text(l.homeGreeting(me?.display ?? ''),
-                  style: context.text.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
-            ]),
-          ),
-          const PetSwitcher(),
-          IconButton(
-            tooltip: l.trafficLight,
-            icon: Icon(app.isPaused ? Icons.pause_circle_rounded : Icons.traffic_rounded),
-            onPressed: () => context.push(Routes.safety),
-          ),
-          const ProfileMenu(),
-        ]),
-      ),
-      if (pet == null)
-        Card(child: ListTile(title: Text(l.homeNoPets)))
-      else
-        _BalanceCard(petId: pet.id),
-      if (app.activeIsHandler && (app.pendingReviews.isNotEmpty || app.proposals.isNotEmpty))
-        Card(
-          color: context.tones.peach.bg,
-          child: ListTile(
-            leading: Icon(Icons.inbox_rounded, color: context.tones.peach.fg),
-            title: Text(
-              [
-                if (app.pendingReviews.isNotEmpty) l.homePendingReviews(app.pendingReviews.length),
-                if (app.proposals.isNotEmpty) l.homeProposals(app.proposals.length),
-              ].join(' · '),
-              style: TextStyle(color: context.tones.peach.fg, fontWeight: FontWeight.w800),
-            ),
-            trailing: Icon(Icons.chevron_right_rounded, color: context.tones.peach.fg),
-            onTap: () => context.go(Routes.tasks),
-          ),
+    final header = Padding(
+      padding: const EdgeInsets.fromLTRB(20, 12, 8, 4),
+      child: Row(children: [
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(dyn, style: context.text.labelLarge?.copyWith(color: context.tones.accentText)),
+            Text(l.homeGreeting(me?.display ?? ''), style: context.text.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
+          ]),
         ),
+        const PetSwitcher(),
+        IconButton(
+          tooltip: l.trafficLight,
+          icon: Icon(app.isPaused ? Icons.pause_circle_rounded : Icons.traffic_rounded),
+          onPressed: () => context.push(Routes.safety),
+        ),
+        const ProfileMenu(),
+      ]),
+    );
+    final balance = pet == null ? Card(child: ListTile(title: Text(l.homeNoPets))) : _BalanceCard(petId: pet.id);
+    final inbox = app.activeIsHandler && (app.pendingReviews.isNotEmpty || app.proposals.isNotEmpty)
+        ? Card(
+            color: context.tones.peach.bg,
+            child: ListTile(
+              leading: Icon(Icons.inbox_rounded, color: context.tones.peach.fg),
+              title: Text(
+                [
+                  if (app.pendingReviews.isNotEmpty) l.homePendingReviews(app.pendingReviews.length),
+                  if (app.proposals.isNotEmpty) l.homeProposals(app.proposals.length),
+                ].join(' · '),
+                style: TextStyle(color: context.tones.peach.fg, fontWeight: FontWeight.w800),
+              ),
+              trailing: Icon(Icons.chevron_right_rounded, color: context.tones.peach.fg),
+              onTap: () => context.go(Routes.tasks),
+            ),
+          )
+        : null;
+    final todayList = <Widget>[
       _SectionTitle(l.homeRituals, action: l.homeSeeAll, onAction: () => context.go(Routes.tasks)),
-      if (tasks.isEmpty && extras.isEmpty)
-        Padding(padding: const EdgeInsets.all(20), child: Text(l.homeNothingToday)),
+      if (tasks.isEmpty && extras.isEmpty) Padding(padding: const EdgeInsets.all(20), child: Text(l.homeNothingToday)),
       for (final t in tasks) TaskTile(task: t, day: today),
       if (extras.isNotEmpty) _SectionTitle(l.sectionExtra),
       for (final t in extras) TaskTile(task: t, day: today),
-    ]);
+    ];
+
+    // Pantalla ancha: panel de escritorio con las tareas a la izquierda y el saldo a la derecha.
+    if (pageWidth(context) >= 1000) {
+      return ListView(padding: pagePad(context, bottom: 24, max: pageWide), children: [
+        header,
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Expanded(flex: 5, child: Column(children: todayList)),
+          const SizedBox(width: 16),
+          Expanded(flex: 3, child: Column(children: [balance, ?inbox])),
+        ]),
+      ]);
+    }
+    return ListView(padding: pagePad(context, bottom: 24), children: [header, balance, ?inbox, ...todayList]);
   }
 }
 

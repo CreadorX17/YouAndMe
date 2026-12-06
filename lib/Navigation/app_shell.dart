@@ -7,13 +7,14 @@ import '../Theme/app_theme.dart';
 import '../Widgets/app_scope.dart';
 import '../l10n/l10n_x.dart';
 import 'app_router.dart';
+import 'web_frame.dart';
 
 /// Barra inferior en móvil y barra lateral en pantallas anchas (uso en PC / web).
 class AppShell extends StatelessWidget {
   const AppShell({super.key, required this.shell});
   final StatefulNavigationShell shell;
 
-  static const double wideBreakpoint = 840;
+  static const double wideBreakpoint = WebFrame.wideBreakpoint;
 
   @override
   Widget build(BuildContext context) {
@@ -34,20 +35,8 @@ class AppShell extends StatelessWidget {
     return LayoutBuilder(builder: (context, c) {
       if (c.maxWidth >= wideBreakpoint) {
         return Scaffold(
-          body: Row(children: [
-            NavigationRail(
-              selectedIndex: shell.currentIndex,
-              onDestinationSelected: go,
-              labelType: NavigationRailLabelType.all,
-              destinations: [
-                for (final d in dests)
-                  NavigationRailDestination(icon: Icon(d.$1), selectedIcon: Icon(d.$2), label: Text(d.$3)),
-              ],
-            ),
-            Expanded(
-              child: Narrow(child: body),
-            ),
-          ]),
+          // La navegación va en la barra lateral del marco web (web_frame.dart).
+          body: Narrow(child: body),
         );
       }
       // En el móvil también se cambia de pestaña deslizando a izquierda o derecha.

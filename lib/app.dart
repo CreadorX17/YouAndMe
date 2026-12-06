@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import 'Controllers/app_controller.dart';
 import 'Controllers/auth_controller.dart';
 import 'Navigation/app_router.dart';
+import 'Navigation/web_frame.dart';
 import 'Services/dynamics_service.dart';
 import 'Services/sync_engine.dart';
 import 'Services/task_image_service.dart';
@@ -86,7 +87,9 @@ class _YouAndMeAppState extends State<YouAndMeApp> with WidgetsBindingObserver {
             // Tamaño de texto de la app, además del que ya pide el sistema.
             final mq = MediaQuery.of(context);
             final extra = switch (c.settings.textSize) { 'large' => 1.15, 'xlarge' => 1.3, _ => 1.0 };
-            final body = c.locked ? const LockScreen() : (child ?? const SizedBox.shrink());
+            final body = c.locked
+                ? const LockScreen()
+                : WebFrame(router: _router, child: child ?? const SizedBox.shrink());
             if (extra == 1.0) return body;
             return MediaQuery(
               data: mq.copyWith(textScaler: TextScaler.linear(mq.textScaler.scale(1) * extra)),
