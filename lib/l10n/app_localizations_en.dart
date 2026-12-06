@@ -68,6 +68,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navMore => 'More';
 
   @override
+  String get navSectionMain => 'Main';
+
+  @override
+  String get navSectionModules => 'Modules';
+
+  @override
+  String get navSectionAccount => 'Account';
+
+  @override
   String get pointsName => 'Good puppy points';
 
   @override

@@ -36,7 +36,7 @@ void main() {
     await tester.tap(find.byType(FilledButton));
     await tester.pumpAndSettle();
     expect(c.needsSetup, isFalse);
-    expect(find.byType(NavigationRail), findsOneWidget);
+    expect(find.text('Modules'), findsOneWidget);
   });
 
   Future<AppController> openSetup(
@@ -153,7 +153,7 @@ void main() {
     await openSetup(tester, fake);
     await tester.tap(find.byType(FilledButton));
     await tester.pumpAndSettle();
-    final ctx = tester.element(find.byType(NavigationRail));
+    final ctx = tester.element(find.byType(Scaffold).first);
     GoRouter.of(ctx).go('/settings');
     await tester.pumpAndSettle();
     await tester.tap(find.text('Invite your partner'));
@@ -168,7 +168,7 @@ void main() {
     final c = await openSetup(tester);
     await tester.tap(find.byType(FilledButton));
     await tester.pumpAndSettle();
-    GoRouter.of(tester.element(find.byType(NavigationRail))).go('/settings');
+    GoRouter.of(tester.element(find.byType(Scaffold).first)).go('/settings');
     await tester.pumpAndSettle();
     expect(Theme.of(tester.element(find.byType(Scaffold).last)).textTheme.bodyMedium?.fontFamily, isNot('PkmnPixel'));
     await tester.scrollUntilVisible(find.text('Pixel (retro)'), 300, scrollable: find.byType(Scrollable).first);
@@ -212,7 +212,7 @@ void main() {
     await tester.tap(find.byType(FilledButton));
     await tester.pumpAndSettle();
     expect(c.needsSetup, isFalse);
-    GoRouter.of(tester.element(find.byType(NavigationRail))).go('/settings');
+    GoRouter.of(tester.element(find.byType(Scaffold).first)).go('/settings');
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('Delete my account'), 300, scrollable: find.byType(Scrollable).first);
     await tester.tap(find.text('Delete my account'));
@@ -251,7 +251,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byType(FilledButton));
     await tester.pumpAndSettle();
-    GoRouter.of(tester.element(find.byType(NavigationRail))).go('/settings');
+    GoRouter.of(tester.element(find.byType(Scaffold).first)).go('/settings');
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('Delete my account'), 300, scrollable: find.byType(Scrollable).first);
     await tester.tap(find.text('Delete my account'));

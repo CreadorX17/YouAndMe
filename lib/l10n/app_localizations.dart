@@ -212,6 +212,24 @@ abstract class AppLocalizations {
   /// **'Más'**
   String get navMore;
 
+  /// No description provided for @navSectionMain.
+  ///
+  /// In es, this message translates to:
+  /// **'Principal'**
+  String get navSectionMain;
+
+  /// No description provided for @navSectionModules.
+  ///
+  /// In es, this message translates to:
+  /// **'Módulos'**
+  String get navSectionModules;
+
+  /// No description provided for @navSectionAccount.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuenta'**
+  String get navSectionAccount;
+
   /// No description provided for @pointsName.
   ///
   /// In es, this message translates to:

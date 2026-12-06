@@ -62,42 +62,24 @@ class _SummaryScreenState extends State<SummaryScreen> {
       for (var i = comp.length - 1; i >= 0; i--) weekdayLetter(l, today.subtract(Duration(days: i)).weekday),
     ];
 
-    return Scaffold(
-      appBar: AppBar(title: Text(l.summaryWho(pet.display)), actions: const [PetSwitcher()]),
-      body: ListView(padding: pagePad(context, h: 12, bottom: 24), children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8),
-          child: SegmentedButton<int>(
-            segments: [
-              ButtonSegment(value: 7, label: Text(l.periodWeek)),
-              ButtonSegment(value: 30, label: Text(l.periodMonth)),
-              ButtonSegment(value: 0, label: Text(l.periodAll)),
-            ],
-            selected: {days},
-            onSelectionChanged: (s) => setState(() => days = s.first),
-          ),
-        ),
-        Row(children: [
-          kpi(l.kpiBalance, l.ptsAmount(app.balance(pet.id), unit)),
-          kpi(l.kpiEarned, l.ptsAmount(app.earned(pet.id, since: since), unit)),
-        ]),
-        Row(children: [
-          kpi(l.kpiPenalized, l.ptsAmount(app.penalized(pet.id, since: since), unit)),
-          kpi(l.kpiExtras, l.kpiExtrasValue(app.extrasDone(pet.id, since: since), offered)),
-        ]),
+    final wide = pageWidth(context) >= 1000;
+    final balanceCard =
         _ChartCard(
           title: l.chartBalance,
           child: bal.every((v) => v == 0)
               ? Text(l.summaryNoData)
               : LineChart(values: bal, semanticsLabel: l.semBalanceChart(pet.display, bal.first, bal.last)),
-        ),
+        );
+    final complianceCard =
         _ChartCard(
           title: l.chartCompliance,
           child: comp.every((v) => v == null)
               ? Text(l.summaryNoData)
               : BarChart(values: comp, labels: labels, semanticsLabel: l.semBarsChart),
-        ),
-        _ChartCard(title: l.chartMoodCalendar, child: MoodCalendar(memberId: pet.id)),
+        );
+    final moodCard =
+        _ChartCard(title: l.chartMoodCalendar, child: MoodCalendar(memberId: pet.id));
+    final categoriesCard =
         _ChartCard(
           title: l.chartCategories,
           child: catEntries.isEmpty
@@ -123,7 +105,52 @@ class _SummaryScreenState extends State<SummaryScreen> {
                     ]),
                   ),
                 ]),
+        );
+
+    return Scaffold(
+      appBar: AppBar(title: Text(l.summaryWho(pet.display)), actions: const [PetSwitcher()]),
+      body: ListView(padding: pagePad(context, h: 12, bottom: 24, max: pageWide), children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          child: SegmentedButton<int>(
+            segments: [
+              ButtonSegment(value: 7, label: Text(l.periodWeek)),
+              ButtonSegment(value: 30, label: Text(l.periodMonth)),
+              ButtonSegment(value: 0, label: Text(l.periodAll)),
+            ],
+            selected: {days},
+            onSelectionChanged: (s) => setState(() => days = s.first),
+          ),
         ),
+        if (wide) ...[
+          Row(children: [
+            kpi(l.kpiBalance, l.ptsAmount(app.balance(pet.id), unit)),
+            kpi(l.kpiEarned, l.ptsAmount(app.earned(pet.id, since: since), unit)),
+            kpi(l.kpiPenalized, l.ptsAmount(app.penalized(pet.id, since: since), unit)),
+            kpi(l.kpiExtras, l.kpiExtrasValue(app.extrasDone(pet.id, since: since), offered)),
+          ]),
+          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Expanded(child: balanceCard),
+            Expanded(child: complianceCard),
+          ]),
+          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Expanded(child: moodCard),
+            Expanded(child: categoriesCard),
+          ]),
+        ] else ...[
+          Row(children: [
+          kpi(l.kpiBalance, l.ptsAmount(app.balance(pet.id), unit)),
+          kpi(l.kpiEarned, l.ptsAmount(app.earned(pet.id, since: since), unit)),
+        ]),
+          Row(children: [
+          kpi(l.kpiPenalized, l.ptsAmount(app.penalized(pet.id, since: since), unit)),
+          kpi(l.kpiExtras, l.kpiExtrasValue(app.extrasDone(pet.id, since: since), offered)),
+        ]),
+          balanceCard,
+          complianceCard,
+          moodCard,
+          categoriesCard,
+        ],
       ]),
     );
   }
