@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../Widgets/app_scope.dart';
 import '../Widgets/pin_pad.dart';
 import '../l10n/l10n_x.dart';
-import '../Widgets/star_badge.dart';
+import '../Widgets/logo_mark.dart';
 
 class LockScreen extends StatefulWidget {
   const LockScreen({super.key});
@@ -22,7 +22,7 @@ class _LockScreenState extends State<LockScreen> {
         child: Center(
           child: SingleChildScrollView(
             child: Column(mainAxisSize: MainAxisSize.min, children: [
-              const StarBadge(size: 72),
+              const LogoMark(size: 88),
               const SizedBox(height: 12),
               Text(l.pinEnter, style: Theme.of(context).textTheme.titleLarge),
               const SizedBox(height: 16),

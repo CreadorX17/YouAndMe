@@ -47,6 +47,7 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  flutter_launcher_icons: ^0.14.4
 
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is
@@ -72,6 +73,9 @@ flutter:
     - family: PkmnPixel
       fonts:
         - asset: assets/fonts/PKMN_RBYGSC.ttf
+
+  assets:
+    - assets/images/Logo/Logo.png
 
   # To add assets to your application, add an assets section, like this:
   # assets:
@@ -103,3 +107,17 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+
+# Iconos de la app (Android, iOS y web) a partir del logo: `dart run flutter_launcher_icons`.
+flutter_launcher_icons:
+  android: true
+  ios: true
+  remove_alpha_ios: true
+  image_path: assets/images/Logo/icon_full.png
+  adaptive_icon_background: "#c19de6"
+  adaptive_icon_foreground: assets/images/Logo/icon_foreground.png
+  web:
+    generate: true
+    image_path: assets/images/Logo/icon_full.png
+    background_color: "#c19de6"
+    theme_color: "#c19de6"
