@@ -3499,6 +3499,84 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Para confirmar, escribe tu correo: {email}'**
   String deleteAccountType(String email);
+
+  /// No description provided for @taskDeadline.
+  ///
+  /// In es, this message translates to:
+  /// **'Hora límite'**
+  String get taskDeadline;
+
+  /// No description provided for @taskDeadlineHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin hora límite'**
+  String get taskDeadlineHint;
+
+  /// No description provided for @taskUntil.
+  ///
+  /// In es, this message translates to:
+  /// **'Hasta las {time}'**
+  String taskUntil(String time);
+
+  /// No description provided for @taskOverdue.
+  ///
+  /// In es, this message translates to:
+  /// **'Venció a las {time}'**
+  String taskOverdue(String time);
+
+  /// No description provided for @clear.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar'**
+  String get clear;
+
+  /// No description provided for @chatTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Chat'**
+  String get chatTitle;
+
+  /// No description provided for @chatHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Escribe un mensaje'**
+  String get chatHint;
+
+  /// No description provided for @chatSend.
+  ///
+  /// In es, this message translates to:
+  /// **'Enviar'**
+  String get chatSend;
+
+  /// No description provided for @chatEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no hay mensajes. Escribid aquí cuando no estéis juntos.'**
+  String get chatEmpty;
+
+  /// No description provided for @chatToday.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy'**
+  String get chatToday;
+
+  /// No description provided for @chatYesterday.
+  ///
+  /// In es, this message translates to:
+  /// **'Ayer'**
+  String get chatYesterday;
+
+  /// No description provided for @chatDeleteTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Borrar este mensaje?'**
+  String get chatDeleteTitle;
+
+  /// No description provided for @chatDeleteBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Se borra para todas las personas del grupo.'**
+  String get chatDeleteBody;
 }
 
 class _AppLocalizationsDelegate

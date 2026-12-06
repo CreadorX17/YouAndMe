@@ -40,6 +40,7 @@ class TaskItem {
     this.active = true,
     this.proposed = false, // propuesta de quien obedece, pendiente del Dom
     this.dueDay,
+    this.dueMinutes = -1,
     DateTime? createdAt,
     List<Completion>? completions,
   })  : id = id ?? newId(),
@@ -62,10 +63,16 @@ class TaskItem {
   bool active;
   bool proposed;
   DateTime? dueDay;
+  int dueMinutes; // hora límite del día en minutos desde medianoche (0–1439); -1 = sin hora límite
   final DateTime createdAt;
   List<Completion> completions;
 
   bool get mandatory => !extra;
+  bool get hasDeadline => dueMinutes >= 0 && dueMinutes < 24 * 60;
+
+  /// Momento exacto en que vence la tarea ese día, o null si no tiene hora límite.
+  DateTime? deadlineOn(DateTime d) =>
+      hasDeadline ? DateTime(d.year, d.month, d.day, dueMinutes ~/ 60, dueMinutes % 60) : null;
 
   bool isDueOn(DateTime d) {
     if (!active || proposed) return false;
@@ -93,6 +100,9 @@ class TaskItem {
   }
 
   bool missedOn(DateTime d) => completions.any((c) => c.day == dayKey(d) && c.status == 'missed');
+
+  /// Plazo perdonado por una pausa: ese día no se descuenta.
+  bool excusedOn(DateTime d) => completions.any((c) => c.day == dayKey(d) && c.status == 'excused');
 
   /// Días consecutivos (de los días en que tocaba) con tarea cumplida.
   int streak(DateTime today) {
@@ -128,6 +138,7 @@ class TaskItem {
         'active': active,
         'proposed': proposed,
         'dueDay': dueDay?.toIso8601String(),
+        'dueMinutes': dueMinutes,
         'createdAt': createdAt.toIso8601String(),
         'completions': completions.map((c) => c.toJson()).toList(),
       };
@@ -148,6 +159,7 @@ class TaskItem {
         active: jBool(j, 'active', true),
         proposed: jBool(j, 'proposed'),
         dueDay: jDateN(j, 'dueDay'),
+        dueMinutes: jInt(j, 'dueMinutes', -1),
         createdAt: jDate(j, 'createdAt'),
         completions: jList(j, 'completions', Completion.fromJson),
       );
@@ -467,6 +479,20 @@ class JournalEntry {
       text: jStr(j, 'text'),
       shared: jBool(j, 'shared'),
       at: jDate(j, 'at'));
+}
+
+// ───────────────────────── Chat ─────────────────────────
+
+/// Mensaje del chat de la dinámica: lo ven todas las personas del grupo. No se edita; quien lo escribe puede borrarlo.
+class ChatMessage {
+  ChatMessage({String? id, required this.authorId, required this.text, DateTime? at})
+      : id = id ?? newId(),
+        at = at ?? DateTime.now();
+  final String id, authorId, text;
+  final DateTime at;
+  Map<String, dynamic> toJson() => {'id': id, 'authorId': authorId, 'text': text, 'at': at.toIso8601String()};
+  factory ChatMessage.fromJson(Map<String, dynamic> j) =>
+      ChatMessage(id: jStr(j, 'id'), authorId: jStr(j, 'authorId'), text: jStr(j, 'text'), at: jDate(j, 'at'));
 }
 
 // ───────────────────────── Consentimiento ─────────────────────────

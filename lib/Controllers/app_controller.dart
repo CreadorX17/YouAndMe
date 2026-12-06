@@ -153,6 +153,7 @@ class AppController extends ChangeNotifier {
     data.trainingLogs.removeWhere((e) => e.memberId == id);
     data.checkIns.removeWhere((e) => e.memberId == id);
     data.journal.removeWhere((e) => e.authorId == id);
+    data.messages.removeWhere((e) => e.authorId == id);
     data.consentAnswers.remove(id);
     for (final t in data.tasks) {
       if (t.assigneeId == id) t.assigneeId = '';
@@ -219,6 +220,8 @@ class AppController extends ChangeNotifier {
   }
 
   void resume() {
+    // Los plazos que vencieron durante la pausa quedan perdonados antes de reanudar.
+    processMissed();
     settings.pause = null;
     commit();
   }
@@ -350,10 +353,11 @@ class AppController extends ChangeNotifier {
             if (c.status == 'pending') (t, c),
       ];
 
-  /// Descuenta GPP por obligatorias no cumplidas en días ya terminados.
-  /// Los días en pausa quedan perdonados. Se puede llamar muchas veces sin duplicar descuentos.
+  /// Descuenta GPP por obligatorias no cumplidas: las de días ya terminados y las de hoy cuya hora límite
+  /// ya pasó. Los días y plazos en pausa quedan perdonados. Se puede llamar muchas veces sin duplicar descuentos.
   void processMissed({DateTime? now}) {
-    final today = dateOnly(now ?? DateTime.now());
+    final at = now ?? DateTime.now();
+    final today = dateOnly(at);
     final last = DateTime.tryParse(settings.lastPenaltyDay);
     if (last == null) {
       settings.lastPenaltyDay = dayKey(today);
@@ -364,31 +368,55 @@ class AppController extends ChangeNotifier {
     while (d.isBefore(today)) {
       if (!isPaused) {
         for (final t in data.tasks) {
-          final created = dateOnly(t.createdAt);
-          if (t.extra || t.penalty <= 0 || t.assigneeId.isEmpty || created.isAfter(d)) continue;
-          if (!t.isDueOn(d) || t.completionOn(d) != null || t.missedOn(d)) continue;
-          // ids fijos: si dos móviles calculan el mismo descuento, al fusionar queda uno solo
-          final penaltyId = 'penalty:${t.id}:${dayKey(d)}';
-          t.completions.add(Completion(id: 'missed:${t.id}:${dayKey(d)}', day: dayKey(d), status: 'missed'));
-          if (data.ledger.any((e) => e.id == penaltyId)) continue;
-          data.ledger.add(LedgerEntry(
-            id: penaltyId,
-            memberId: t.assigneeId,
-            delta: -t.penalty,
-            reason: t.title,
-            kind: 'penalty',
-            category: t.category,
-            at: DateTime(d.year, d.month, d.day, 23, 59),
-          ));
+          if (_skipPenalty(t, d)) continue;
+          _penalize(t, d, DateTime(d.year, d.month, d.day, 23, 59));
         }
       }
       d = d.add(const Duration(days: 1));
       changed = true;
     }
-    if (changed) {
-      settings.lastPenaltyDay = dayKey(today);
-      commit();
+    // Plazos de hoy: vencen a su hora, sin esperar al final del día.
+    var changedToday = false;
+    for (final t in data.tasks) {
+      final deadline = t.deadlineOn(today);
+      if (deadline == null || at.isBefore(deadline) || _skipPenalty(t, today)) continue;
+      if (isPaused) {
+        t.completions.add(Completion(id: 'excused:${t.id}:${dayKey(today)}', day: dayKey(today), status: 'excused'));
+      } else {
+        _penalize(t, today, deadline);
+      }
+      changedToday = true;
     }
+    if (changed) settings.lastPenaltyDay = dayKey(today);
+    if (changed || changedToday) commit();
+  }
+
+  /// Una tarea no se descuenta si es extra, no tiene descuento, no tenía dueño, aún no existía,
+  /// no tocaba ese día o ya está cumplida, descontada o perdonada.
+  bool _skipPenalty(TaskItem t, DateTime d) =>
+      t.extra ||
+      t.penalty <= 0 ||
+      t.assigneeId.isEmpty ||
+      dateOnly(t.createdAt).isAfter(d) ||
+      !t.isDueOn(d) ||
+      t.completionOn(d) != null ||
+      t.missedOn(d) ||
+      t.excusedOn(d);
+
+  void _penalize(TaskItem t, DateTime d, DateTime when) {
+    // ids fijos: si dos móviles calculan el mismo descuento, al fusionar queda uno solo
+    final penaltyId = 'penalty:${t.id}:${dayKey(d)}';
+    t.completions.add(Completion(id: 'missed:${t.id}:${dayKey(d)}', day: dayKey(d), status: 'missed'));
+    if (data.ledger.any((e) => e.id == penaltyId)) return;
+    data.ledger.add(LedgerEntry(
+      id: penaltyId,
+      memberId: t.assigneeId,
+      delta: -t.penalty,
+      reason: t.title,
+      kind: 'penalty',
+      category: t.category,
+      at: when,
+    ));
   }
 
   /// Perdona un descuento ya aplicado (solo quien guía).
@@ -661,6 +689,41 @@ class AppController extends ChangeNotifier {
     commit();
   }
 
+
+  // ───────────── chat ─────────────
+  /// Mensajes de la dinámica, del más antiguo al más reciente. Los ven todas las personas del grupo.
+  List<ChatMessage> get chat => [...data.messages]..sort((a, b) => a.at.compareTo(b.at));
+
+  /// Envía un mensaje como la persona activa. El chat sigue abierto durante una pausa: hablar nunca se bloquea.
+  void sendMessage(String text) {
+    final me = activeMember;
+    final t = text.trim();
+    if (me == null || t.isEmpty) return;
+    data.messages.add(ChatMessage(authorId: me.id, text: t));
+    settings.chatSeen[me.id] = DateTime.now().toIso8601String();
+    commit();
+  }
+
+  /// Solo quien lo escribió puede borrar un mensaje.
+  void deleteMessage(ChatMessage m) {
+    if (m.authorId != activeMember?.id) return;
+    data.messages.removeWhere((x) => x.id == m.id);
+    commit();
+  }
+
+  /// Mensajes de otras personas posteriores a la última vez que se abrió el chat en este dispositivo.
+  int get unreadMessages {
+    final me = activeMember?.id;
+    final seen = DateTime.tryParse(settings.chatSeen[me] ?? '');
+    return data.messages.where((m) => m.authorId != me && (seen == null || m.at.isAfter(seen))).length;
+  }
+
+  void markChatSeen() {
+    final me = activeMember?.id;
+    if (me == null || unreadMessages == 0) return;
+    settings.chatSeen[me] = DateTime.now().toIso8601String();
+    commit();
+  }
 
   // ───────────── consentimiento ─────────────
   void addConsentItem(ConsentItem i) {

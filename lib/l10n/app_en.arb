@@ -598,5 +598,20 @@
   "deleteAccountBody": "Your account and your private diary notes will be erased for good. If your partner is still in the dynamic, they keep what is shared and it carries on; if you were alone, the whole dynamic is deleted. You can copy your data first with \"Copy backup\".",
   "deleteAccountAction": "Delete forever",
   "deleteAccountType": "To confirm, type your email: {email}",
-  "@deleteAccountType": {"placeholders": {"email": {"type": "String"}}}
+  "@deleteAccountType": {"placeholders": {"email": {"type": "String"}}},
+  "taskDeadline": "Deadline",
+  "taskDeadlineHint": "No deadline",
+  "taskUntil": "Until {time}",
+  "@taskUntil": {"placeholders":{"time":{"type":"String"}}},
+  "taskOverdue": "Overdue since {time}",
+  "@taskOverdue": {"placeholders":{"time":{"type":"String"}}},
+  "clear": "Clear",
+  "chatTitle": "Chat",
+  "chatHint": "Write a message",
+  "chatSend": "Send",
+  "chatEmpty": "No messages yet. Write here when you are apart.",
+  "chatToday": "Today",
+  "chatYesterday": "Yesterday",
+  "chatDeleteTitle": "Delete this message?",
+  "chatDeleteBody": "It is deleted for everyone in the group."
 }

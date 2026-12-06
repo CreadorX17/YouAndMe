@@ -4,6 +4,7 @@ import '../Widgets/narrow.dart';
 
 import '../Navigation/app_router.dart';
 import '../Theme/app_theme.dart';
+import '../Widgets/app_scope.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/l10n_x.dart';
 
@@ -29,7 +30,7 @@ final List<MoreModule> moreModules = [
   MoreModule('checkin', Icons.favorite_rounded, (l) => l.modCheckin, route: Routes.checkin),
   MoreModule('gear', Icons.checkroom_rounded, (l) => l.modGear, route: Routes.gear),
   MoreModule('calendar', Icons.calendar_month_rounded, (l) => l.modCalendar, route: Routes.calendar),
-  MoreModule('chat', Icons.chat_bubble_rounded, (l) => l.modChat),
+  MoreModule('chat', Icons.chat_bubble_rounded, (l) => l.modChat, route: Routes.chat),
 ];
 
 class MoreScreen extends StatelessWidget {
@@ -40,6 +41,7 @@ class MoreScreen extends StatelessWidget {
     final l = context.l;
     // Con texto grande las fichas se ensanchan y crecen en altura en lugar de recortar el texto.
     final scale = MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.8);
+    final unread = context.app.unreadMessages;
     return Scaffold(
       appBar: AppBar(title: Text(l.moreTitle)),
       body: GridView(
@@ -60,7 +62,11 @@ class MoreScreen extends StatelessWidget {
                 child: Padding(
                   padding: const EdgeInsets.all(14),
                   child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                    Icon(m.icon, size: 32, color: Theme.of(context).extension<AppTones>()!.accentText),
+                    Badge(
+                      isLabelVisible: m.id == 'chat' && unread > 0,
+                      label: Text('$unread'),
+                      child: Icon(m.icon, size: 32, color: Theme.of(context).extension<AppTones>()!.accentText),
+                    ),
                     const SizedBox(height: 8),
                     Text(m.label(l), textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.w800)),
                     if (m.route == null)

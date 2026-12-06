@@ -44,6 +44,7 @@ abstract final class SyncCodec {
     'consentAnswers',
     'scenes',
     'gear',
+    'messages',
     'settings',
   ];
 
@@ -100,6 +101,9 @@ abstract final class SyncCodec {
     }
     for (final e in d.gear) {
       add('gear', e.id, e.toJson());
+    }
+    for (final e in d.messages) {
+      add('messages', e.id, e.toJson());
     }
     final s = d.settings;
     add('settings', settingsId, {
@@ -166,6 +170,7 @@ abstract final class SyncCodec {
       consentAnswers: answers,
       scenes: list('scenes', Scene.fromJson),
       gear: list('gear', GearItem.fromJson),
+      messages: list('messages', ChatMessage.fromJson),
     );
   }
 

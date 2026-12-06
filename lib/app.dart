@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:go_router/go_router.dart';
@@ -15,12 +17,15 @@ import 'Theme/app_theme.dart';
 import 'l10n/app_localizations.dart';
 
 class YouAndMeApp extends StatefulWidget {
-  const YouAndMeApp({super.key, required this.controller, required this.auth, required this.dynamics, required this.sync, this.images});
+  const YouAndMeApp({super.key, required this.controller, required this.auth, required this.dynamics, required this.sync, this.images, this.watchDeadlines = false});
   final AppController controller;
   final AuthController auth;
   final DynamicsService dynamics;
   final SyncEngine sync;
   final TaskImageService? images;
+
+  /// Revisa cada medio minuto si venció algún plazo con hora límite (las pruebas lo dejan apagado).
+  final bool watchDeadlines;
 
   @override
   State<YouAndMeApp> createState() => _YouAndMeAppState();
@@ -28,6 +33,7 @@ class YouAndMeApp extends StatefulWidget {
 
 class _YouAndMeAppState extends State<YouAndMeApp> with WidgetsBindingObserver {
   late final GoRouter _router = buildRouter(widget.controller, widget.auth);
+  Timer? _deadlineTimer;
 
   @override
   void initState() {
@@ -36,11 +42,15 @@ class _YouAndMeAppState extends State<YouAndMeApp> with WidgetsBindingObserver {
     final images = widget.images;
     if (images != null) widget.controller.onImageOrphaned = images.remove;
     widget.sync.start();
+    if (widget.watchDeadlines) {
+      _deadlineTimer = Timer.periodic(const Duration(seconds: 30), (_) => widget.controller.processMissed());
+    }
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _deadlineTimer?.cancel();
     _router.dispose();
     super.dispose();
   }

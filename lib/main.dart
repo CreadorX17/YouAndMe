@@ -17,6 +17,7 @@ Future<void> main() async {
   final controller = AppController(StorageService());
   await controller.load();
   runApp(YouAndMeApp(
+    watchDeadlines: true,
     controller: controller,
     auth: AuthController(authService),
     dynamics: SupabaseDynamicsService(sb.Supabase.instance.client),

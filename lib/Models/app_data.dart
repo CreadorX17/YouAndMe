@@ -32,8 +32,10 @@ class Settings {
     this.dynamicId = '',
     this.fontStyle = 'default',
     this.textSize = 'normal',
+    Map<String, String>? chatSeen,
   })  : modules = modules ?? moduleIds.toSet(),
-        terms = terms ?? {};
+        terms = terms ?? {},
+        chatSeen = chatSeen ?? {};
 
   String dynamicName;
   int seed;
@@ -49,6 +51,7 @@ class Settings {
   String locale; // '' = idioma del dispositivo
   String fontStyle; // default | pixel (de cada dispositivo, no se sincroniza)
   String textSize; // normal | large | xlarge (de cada dispositivo, no se sincroniza)
+  Map<String, String> chatSeen; // por persona: última vez que abrió el chat en este dispositivo (ISO; no se sincroniza)
   String dynamicId; // dinámica del servidor a la que está vinculada esta cuenta ('' = sin vincular)
 
   Map<String, dynamic> toJson() => {
@@ -69,6 +72,7 @@ class Settings {
         'dynamicId': dynamicId,
         'fontStyle': fontStyle,
         'textSize': textSize,
+        'chatSeen': chatSeen,
       };
 
   factory Settings.fromJson(Map<String, dynamic> j) => Settings(
@@ -89,6 +93,7 @@ class Settings {
         dynamicId: jStr(j, 'dynamicId'),
         fontStyle: jStr(j, 'fontStyle', 'default'),
         textSize: jStr(j, 'textSize', 'normal'),
+        chatSeen: Map<String, String>.from((j['chatSeen'] as Map?) ?? const {}),
       );
 }
 
@@ -109,6 +114,7 @@ class AppData {
     Map<String, Map<String, int>>? consentAnswers,
     List<Scene>? scenes,
     List<GearItem>? gear,
+    List<ChatMessage>? messages,
   })  : settings = settings ?? Settings(),
         members = members ?? [],
         tasks = tasks ?? [],
@@ -123,7 +129,8 @@ class AppData {
         consentItems = consentItems ?? [],
         consentAnswers = consentAnswers ?? {},
         scenes = scenes ?? [],
-        gear = gear ?? [];
+        gear = gear ?? [],
+        messages = messages ?? [];
 
   /// Datos iniciales vacíos; las plantillas se crean en el idioma elegido al configurar.
   factory AppData.seeded() => AppData();
@@ -143,6 +150,7 @@ class AppData {
   Map<String, Map<String, int>> consentAnswers; // memberId → itemId → nivel
   List<Scene> scenes;
   List<GearItem> gear;
+  List<ChatMessage> messages;
 
   Map<String, dynamic> toJson() => {
         'v': 1,
@@ -161,6 +169,7 @@ class AppData {
         'consentAnswers': consentAnswers,
         'scenes': scenes.map((e) => e.toJson()).toList(),
         'gear': gear.map((e) => e.toJson()).toList(),
+        'messages': messages.map((e) => e.toJson()).toList(),
       };
 
   factory AppData.fromJson(Map<String, dynamic> j) => AppData(
@@ -186,5 +195,6 @@ class AppData {
         },
         scenes: jList(j, 'scenes', Scene.fromJson),
         gear: jList(j, 'gear', GearItem.fromJson),
+        messages: jList(j, 'messages', ChatMessage.fromJson),
       );
 }
