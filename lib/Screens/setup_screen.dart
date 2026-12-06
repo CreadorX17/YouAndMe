@@ -8,7 +8,7 @@ import '../Services/dynamics_service.dart';
 import '../Services/sync_engine.dart';
 import '../Theme/app_theme.dart';
 import '../Widgets/app_scope.dart';
-import '../Widgets/star_badge.dart';
+import '../Widgets/logo_mark.dart';
 import '../l10n/l10n_x.dart';
 
 const _custom = '__custom';
@@ -181,7 +181,7 @@ class _SetupScreenState extends State<SetupScreen> {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 520),
             child: ListView(padding: const EdgeInsets.all(24), children: [
-              const Center(child: StarBadge(size: 84)),
+              const Center(child: LogoMark(size: 96)),
               const SizedBox(height: 16),
               Text(l.setupTitle,
                   textAlign: TextAlign.center,

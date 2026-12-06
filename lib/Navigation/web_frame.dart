@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../Screens/more_screen.dart';
 import '../Theme/app_theme.dart';
+import '../Widgets/logo_mark.dart';
 import '../l10n/l10n_x.dart';
 import 'app_router.dart';
 
@@ -87,7 +88,7 @@ class _Sidebar extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.fromLTRB(24, 20, 24, 12),
               child: Row(children: [
-                Icon(Icons.star_rounded, color: scheme.primary, size: 28),
+                const LogoMark(size: 34),
                 const SizedBox(width: 10),
                 Flexible(child: Text(l.appName, overflow: TextOverflow.ellipsis, style: context.text.titleLarge?.copyWith(fontWeight: FontWeight.w800))),
               ]),

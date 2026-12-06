@@ -6,7 +6,7 @@ import '../Controllers/auth_controller.dart';
 import '../Services/auth_service.dart';
 import '../Theme/app_theme.dart';
 import '../Widgets/form_sheet.dart';
-import '../Widgets/star_badge.dart';
+import '../Widgets/logo_mark.dart';
 import '../l10n/l10n_x.dart';
 
 /// Entrada obligatoria: correo y contraseña, o Google.
@@ -71,7 +71,7 @@ class _AuthScreenState extends State<AuthScreen> {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 440),
             child: ListView(padding: const EdgeInsets.all(24), children: [
-              const Center(child: StarBadge(size: 84)),
+              const Center(child: LogoMark(size: 96)),
               const SizedBox(height: 16),
               Text(l.authTitle,
                   textAlign: TextAlign.center, style: context.text.headlineMedium?.copyWith(fontWeight: FontWeight.w800)),
