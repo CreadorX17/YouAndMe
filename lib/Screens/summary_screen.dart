@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../Widgets/narrow.dart';
 
 import '../Theme/app_theme.dart';
 import '../Widgets/app_scope.dart';
@@ -63,7 +64,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
 
     return Scaffold(
       appBar: AppBar(title: Text(l.summaryWho(pet.display)), actions: const [PetSwitcher()]),
-      body: ListView(padding: const EdgeInsets.fromLTRB(12, 0, 12, 24), children: [
+      body: ListView(padding: pagePad(context, h: 12, bottom: 24), children: [
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 8),
           child: SegmentedButton<int>(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../Widgets/narrow.dart';
 
 import '../Models/entities.dart';
 import '../Models/util.dart';
@@ -23,7 +24,7 @@ class RulesScreen extends StatelessWidget {
           heroTag: null,
           onPressed: () => _edit(context), icon: const Icon(Icons.add_rounded), label: Text(l.newRule))
           : null,
-      body: ListView(padding: const EdgeInsets.only(bottom: 96), children: [
+      body: ListView(padding: pagePad(context, bottom: 96), children: [
         Padding(padding: const EdgeInsets.fromLTRB(20, 8, 20, 8), child: Text(l.rulesIntro)),
         if (app.data.rules.isEmpty) Padding(padding: const EdgeInsets.all(20), child: Text(l.ruleEmpty)),
         for (final r in app.data.rules)

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../Widgets/narrow.dart';
 
 import '../Models/entities.dart';
 import '../Models/presets.dart';
@@ -40,7 +41,7 @@ class TrainingScreen extends StatelessWidget {
       return Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(l.trainEmpty, textAlign: TextAlign.center)));
     }
     final labels = [l.mastery0, l.mastery1, l.mastery2, l.mastery3, l.mastery4];
-    return ListView(padding: const EdgeInsets.only(bottom: 96), children: [
+    return ListView(padding: pagePad(context, bottom: 96), children: [
       for (final c in cmds)
         Card(
           child: Padding(

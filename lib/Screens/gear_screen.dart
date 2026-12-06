@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../Widgets/narrow.dart';
 
 import '../Models/entities.dart';
 import '../Models/util.dart';
@@ -25,7 +26,7 @@ class GearScreen extends StatelessWidget {
       ),
       body: list.isEmpty
           ? Center(child: Text(l.gearEmpty))
-          : ListView(padding: const EdgeInsets.only(bottom: 96), children: [
+          : ListView(padding: pagePad(context, bottom: 96), children: [
               for (final g in list)
                 Card(
                   child: ListTile(

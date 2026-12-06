@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../Widgets/narrow.dart';
 
 import '../Models/entities.dart';
 import '../Models/util.dart';
@@ -102,7 +103,7 @@ class _Rewards extends StatelessWidget {
     final unit = context.unit;
     final rewards = app.activeRewards;
     if (rewards.isEmpty) return Center(child: Text(l.rewardsEmpty));
-    return ListView(padding: const EdgeInsets.only(bottom: 96), children: [
+    return ListView(padding: pagePad(context, bottom: 96), children: [
       Padding(
         padding: const EdgeInsets.all(16),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -155,7 +156,7 @@ class _Ideas extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l;
     final tips = rewardTips(l);
-    return ListView(padding: const EdgeInsets.only(bottom: 96), children: [
+    return ListView(padding: pagePad(context, bottom: 96), children: [
       Padding(padding: const EdgeInsets.fromLTRB(20, 12, 20, 8), child: Text(l.ideasIntro)),
       for (final t in tips)
         Card(
@@ -176,7 +177,7 @@ class _Suggestions extends StatelessWidget {
     final app = context.app;
     final list = app.rewardProposals;
     if (list.isEmpty) return Center(child: Text(l.homeNothingToday));
-    return ListView(padding: const EdgeInsets.only(bottom: 96), children: [
+    return ListView(padding: pagePad(context, bottom: 96), children: [
       for (final r in list)
         Card(
           child: ListTile(
@@ -224,7 +225,7 @@ class _Ledger extends StatelessWidget {
             ),
           )
         : const SizedBox.shrink();
-    if (entries.isEmpty) return ListView(children: [adjust, Padding(padding: const EdgeInsets.all(24), child: Center(child: Text(l.ledgerEmpty)))]);
+    if (entries.isEmpty) return ListView(padding: pagePad(context), children: [adjust, Padding(padding: const EdgeInsets.all(24), child: Center(child: Text(l.ledgerEmpty)))]);
     String kind(String k) => switch (k) {
           'task' => l.kindTask,
           'extra' => l.kindExtraLedger,
@@ -233,7 +234,7 @@ class _Ledger extends StatelessWidget {
           'redeem' => l.kindRedeem,
           _ => l.kindManual,
         };
-    return ListView(children: [
+    return ListView(padding: pagePad(context), children: [
       adjust,
       for (final e in entries)
         ListTile(

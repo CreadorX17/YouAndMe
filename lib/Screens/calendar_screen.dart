@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import '../Widgets/narrow.dart';
 
 import '../Models/util.dart';
 import '../Theme/app_theme.dart';
@@ -40,7 +41,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
         icon: const Icon(Icons.add_rounded),
         label: Text(l.newScene),
       ),
-      body: ListView(padding: const EdgeInsets.fromLTRB(12, 0, 12, 96), children: [
+      body: ListView(padding: pagePad(context, h: 12, bottom: 96), children: [
         Row(children: [
           IconButton(tooltip: '‹', icon: const Icon(Icons.chevron_left_rounded), onPressed: () => _shift(-1)),
           Expanded(

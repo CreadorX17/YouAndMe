@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../Widgets/narrow.dart';
 
 import '../Models/entities.dart';
 import '../Theme/app_theme.dart';
@@ -70,7 +71,7 @@ class _Agreed extends StatelessWidget {
     final me = app.activeMember;
     final list = app.data.consequences.where((c) => !c.proposed).toList();
     final target = app.focusPet;
-    return ListView(padding: const EdgeInsets.only(bottom: 96), children: [
+    return ListView(padding: pagePad(context, bottom: 96), children: [
       Padding(padding: const EdgeInsets.fromLTRB(20, 12, 20, 8), child: Text(l.consIntro)),
       if (list.isEmpty) Padding(padding: const EdgeInsets.all(20), child: Text(l.consEmpty)),
       for (final c in list)
@@ -144,7 +145,7 @@ class _Ideas extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l;
-    return ListView(padding: const EdgeInsets.only(bottom: 96), children: [
+    return ListView(padding: pagePad(context, bottom: 96), children: [
       Padding(padding: const EdgeInsets.fromLTRB(20, 12, 20, 8), child: Text(l.ideasIntro)),
       for (final t in consequenceTips(l))
         Card(
@@ -165,7 +166,7 @@ class _Suggestions extends StatelessWidget {
     final app = context.app;
     final list = app.consequenceProposals;
     if (list.isEmpty) return Center(child: Text(l.homeNothingToday));
-    return ListView(padding: const EdgeInsets.only(bottom: 96), children: [
+    return ListView(padding: pagePad(context, bottom: 96), children: [
       for (final c in list)
         Card(
           child: ListTile(

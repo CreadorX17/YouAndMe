@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../Widgets/narrow.dart';
 
 import '../Models/member.dart';
 import '../Models/presets.dart';
@@ -29,7 +30,7 @@ class ProfilesScreen extends StatelessWidget {
         icon: const Icon(Icons.person_add_alt_1_rounded),
         label: Text(l.addPerson),
       ),
-      body: ListView(padding: const EdgeInsets.only(bottom: 96), children: [
+      body: ListView(padding: pagePad(context, bottom: 96), children: [
         for (final m in app.members)
           Card(
             child: ListTile(

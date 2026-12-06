@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../Widgets/narrow.dart';
 
 import '../Models/entities.dart';
 import '../Theme/app_theme.dart';
@@ -20,7 +21,7 @@ class ConsentScreen extends StatelessWidget {
       ]),
       body: me == null
           ? const SizedBox.shrink()
-          : ListView(padding: const EdgeInsets.only(bottom: 32), children: [
+          : ListView(padding: pagePad(context, bottom: 32), children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
                 child: Text(l.consentIntro, style: context.text.bodyMedium),
