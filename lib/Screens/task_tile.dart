@@ -25,6 +25,11 @@ class TaskTile extends StatelessWidget {
         ? l.tagExtraBonus
         : (task.penalty > 0 ? l.tagMandatoryPenalty(task.penalty) : l.tagMandatory);
     final tone = task.extra ? context.tones.mint : context.tones.pink;
+    final deadline = task.deadlineOn(day);
+    final overdue = deadline != null && done == null && DateTime.now().isAfter(deadline);
+    final deadlineText = deadline == null
+        ? ''
+        : MaterialLocalizations.of(context).formatTimeOfDay(TimeOfDay.fromDateTime(deadline));
 
     return Card(
       child: ListTile(
@@ -50,6 +55,9 @@ class TaskTile extends StatelessWidget {
           child: Wrap(spacing: 6, runSpacing: 4, children: [
             _Chip(tag, tone),
             _Chip(l.ptsPlus(task.points, unit), context.tones.yellow),
+            if (deadline != null && done == null)
+              _Chip(overdue ? l.taskOverdue(deadlineText) : l.taskUntil(deadlineText),
+                  overdue ? context.tones.red : context.tones.peach),
             if (pending) _Chip(l.taskPendingApproval, context.tones.peach),
             if (missed) _Chip(l.taskMissed, context.tones.red),
           ]),

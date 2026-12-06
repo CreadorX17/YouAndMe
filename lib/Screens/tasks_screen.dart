@@ -251,6 +251,7 @@ Future<void> editTask(BuildContext context, {TaskItem? task}) async {
           visibleIf: (key: 'recurrence', any: {'monthly'})),
       FieldSpec('dueDay', l.taskDueDay, FieldKind.date, initial: task?.dueDay ?? dateOnly(DateTime.now()),
           visibleIf: (key: 'recurrence', any: {'once'})),
+      if (handler) FieldSpec('dueTime', l.taskDeadline, FieldKind.time, initial: task?.dueMinutes ?? -1, hint: l.taskDeadlineHint),
       if (handler) FieldSpec('points', l.taskPointsField, FieldKind.number, initial: task?.points ?? 1),
       if (handler) FieldSpec('penalty', l.taskPenaltyField, FieldKind.number, initial: task?.penalty ?? 0, hint: l.taskPenaltyNote),
       if (handler)
@@ -287,6 +288,7 @@ Future<void> editTask(BuildContext context, {TaskItem? task}) async {
   final recurrence = r['recurrence'] as String;
   final monthDay = (r['monthDay'] as int).clamp(1, 31);
   final dueDay = (r['dueDay'] as DateTime?) ?? dateOnly(DateTime.now());
+  final dueMinutes = handler ? ((r['dueTime'] as int?) ?? -1) : (task?.dueMinutes ?? -1);
   if (isNew) {
     app.addTask(TaskItem(
       title: r['title'] as String,
@@ -302,6 +304,7 @@ Future<void> editTask(BuildContext context, {TaskItem? task}) async {
       penalty: penalty,
       requiresApproval: handler ? r['approval'] == true : false,
       dueDay: recurrence == 'once' ? dateOnly(dueDay) : null,
+      dueMinutes: dueMinutes,
     ));
     toast(context, handler ? l.taskSaved : l.taskProposedToast);
   } else {
@@ -317,7 +320,8 @@ Future<void> editTask(BuildContext context, {TaskItem? task}) async {
       ..points = points
       ..extra = extra
       ..penalty = penalty
-      ..requiresApproval = r['approval'] == true;
+      ..requiresApproval = r['approval'] == true
+      ..dueMinutes = dueMinutes;
     task.dueDay = recurrence == 'once' ? dateOnly(dueDay) : task.dueDay;
     app.commit();
   }

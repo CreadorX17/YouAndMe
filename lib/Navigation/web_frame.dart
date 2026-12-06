@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../Screens/more_screen.dart';
 import '../Theme/app_theme.dart';
+import '../Widgets/app_scope.dart';
 import '../Widgets/logo_mark.dart';
 import '../l10n/l10n_x.dart';
 import 'app_router.dart';
@@ -67,13 +68,16 @@ class _Sidebar extends StatelessWidget {
     final l = context.l;
     final scheme = context.scheme;
     MoreModule mod(String id) => moreModules.firstWhere((m) => m.id == id);
-    Widget item(IconData icon, String label, String route) => _Item(
+    Widget item(IconData icon, String label, String route, {int badge = 0}) => _Item(
           icon: icon,
           label: label,
           selected: path == route,
+          badge: badge,
           onTap: () => router.go(route),
         );
-    Widget moduleItem(MoreModule m) => item(m.icon, m.label(l), m.route ?? Routes.soon(m.id));
+    final unread = context.app.unreadMessages;
+    Widget moduleItem(MoreModule m) =>
+        item(m.icon, m.label(l), m.route ?? Routes.soon(m.id), badge: m.id == 'chat' ? unread : 0);
     const mainIds = ['summary', 'rewards'];
     final account = ['safety', 'people', 'settings'].map(mod);
     final others = moreModules.where((m) => !mainIds.contains(m.id) && !['safety', 'people', 'settings'].contains(m.id));
@@ -130,7 +134,8 @@ class _Section extends StatelessWidget {
 }
 
 class _Item extends StatelessWidget {
-  const _Item({required this.icon, required this.label, required this.selected, required this.onTap});
+  const _Item({required this.icon, required this.label, required this.selected, required this.onTap, this.badge = 0});
+  final int badge;
   final IconData icon;
   final String label;
   final bool selected;
@@ -152,6 +157,7 @@ class _Item extends StatelessWidget {
         leading: Icon(icon, size: 22),
         minLeadingWidth: 24,
         title: Text(label, style: TextStyle(fontWeight: selected ? FontWeight.w800 : FontWeight.w600)),
+        trailing: badge > 0 ? Badge(label: Text('$badge')) : null,
         onTap: onTap,
       ),
     );

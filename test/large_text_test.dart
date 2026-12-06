@@ -44,8 +44,10 @@ void main() {
       c.addScene(Scene(title: 'Tarde de juegos con una escena de nombre bastante largo', participants: [dom.id, pet.id], plan: 'Plan ' * 20));
       c.addRule(Rule(title: 'Norma sobre los horarios de la tarde', text: 'Un texto de norma bastante largo ' * 6));
       c.addGear(GearItem(name: 'Correa de cuero con nombre largo', type: 'leash', ownerId: pet.id, favorite: true));
+      c.addTask(TaskItem(title: 'Orden con plazo y un título bastante largo', assigneeId: pet.id, penalty: 2, dueMinutes: 20 * 60));
       c.addCommand(Command(name: 'Sentado', cue: 'Una pista más larga de lo normal', points: 2));
       c.logTraining(c.data.commands.first, pet.id, 2);
+      c.sendMessage('Un mensaje de chat bastante largo para comprobar que se parte en varias líneas ' * 3);
       c.addConsentItem(ConsentItem(label: 'Un tema de consentimiento con un nombre largo', category: 'General'));
       c.addConsequence(Consequence(title: 'Una consecuencia pactada de nombre largo', penalty: 3));
       c.addScene(Scene(title: 'Pasada', status: 'done', rating: 4, log: 'Salió muy bien', date: DateTime.now().subtract(const Duration(days: 3))));
@@ -61,7 +63,7 @@ void main() {
       final routes = [
         Routes.home, Routes.tasks, Routes.train, Routes.more, Routes.summary, Routes.rewards, Routes.settings,
         Routes.safety, Routes.profiles, Routes.diary, Routes.consent, Routes.rules, Routes.consequences,
-        Routes.gear, Routes.scenes, Routes.calendar, Routes.checkin,
+        Routes.gear, Routes.scenes, Routes.calendar, Routes.checkin, Routes.chat,
       ];
       final broken = <String>[];
       for (final r in routes) {

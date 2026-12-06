@@ -5,6 +5,7 @@ import '../Controllers/app_controller.dart';
 import '../Controllers/auth_controller.dart';
 import '../Screens/auth_screen.dart';
 import '../Screens/calendar_screen.dart';
+import '../Screens/chat_screen.dart';
 import '../Screens/checkin_screen.dart';
 import '../Screens/consent_screen.dart';
 import '../Screens/consequences_screen.dart';
@@ -46,6 +47,7 @@ abstract final class Routes {
   static const consequences = '/consequences';
   static const rules = '/rules';
   static const checkin = '/checkin';
+  static const chat = '/chat';
   static String soon(String id) => '/soon/$id';
 }
 
@@ -88,6 +90,7 @@ GoRouter buildRouter(AppController app, AuthController auth) => GoRouter(
         GoRoute(path: Routes.scenes, parentNavigatorKey: _rootKey, builder: (_, _) => const Narrow(child: ScenesScreen())),
         GoRoute(path: Routes.calendar, parentNavigatorKey: _rootKey, builder: (_, _) => const Narrow(child: CalendarScreen())),
         GoRoute(path: Routes.checkin, parentNavigatorKey: _rootKey, builder: (_, _) => const Narrow(child: CheckinScreen())),
+        GoRoute(path: Routes.chat, parentNavigatorKey: _rootKey, builder: (_, _) => const Narrow(child: ChatScreen())),
         GoRoute(
           path: '/soon/:id',
           parentNavigatorKey: _rootKey,

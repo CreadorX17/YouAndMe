@@ -60,6 +60,29 @@ begin
   exception when others then
     if sqlerrm like 'FAIL%' then raise; end if;
   end;
+  -- Chat: un miembro escribe como sí mismo, no como otra persona, y no borra mensajes ajenos.
+  insert into public.records (dynamic_id, collection, id, data) values (dyn, 'messages', 'mPet1', '{"authorId":"mPet","text":"hola"}');
+  begin
+    insert into public.records (dynamic_id, collection, id, data) values (dyn, 'messages', 'mFake', '{"authorId":"mDom","text":"suplantado"}');
+    raise exception 'FAIL: pet wrote a chat message as the Dom';
+  exception when others then
+    if sqlerrm like 'FAIL%' then raise; end if;
+  end;
+  reset role;
+  perform set_config('request.jwt.claims', json_build_object('sub', u_dom, 'role', 'authenticated')::text, true);
+  set local role authenticated;
+  select count(*) into n from public.records where id = 'mPet1';
+  if n <> 1 then raise exception 'FAIL: dom cannot read the pet chat message'; end if;
+  begin
+    insert into public.records (dynamic_id, collection, id, data, deleted) values (dyn, 'messages', 'mPet1', '{}', true)
+      on conflict (dynamic_id, collection, id) do update set data = excluded.data, deleted = excluded.deleted;
+    raise exception 'FAIL: dom deleted a chat message of the pet';
+  exception when others then
+    if sqlerrm like 'FAIL%' then raise; end if;
+  end;
+  reset role;
+  perform set_config('request.jwt.claims', json_build_object('sub', u_pet, 'role', 'authenticated')::text, true);
+  set local role authenticated;
   reset role;
 
   -- La autora sí puede borrar su nota (tumba con data vacía) y la otra persona recibe la tumba.

@@ -353,4 +353,110 @@ void main() {
     c.deleteTask(withImg.id);
     expect(gone, ['dyn/a.jpg']);
   });
+
+  group('deadlines', () {
+    final base = dateOnly(DateTime.now());
+    DateTime at(int h, [int m = 0]) => DateTime(base.year, base.month, base.day, h, m);
+    TaskItem order({int penalty = 4}) => TaskItem(
+        title: 'Order',
+        assigneeId: pet.id,
+        penalty: penalty,
+        dueMinutes: 20 * 60,
+        createdAt: base.subtract(const Duration(days: 1)));
+
+    setUp(() => c.settings.lastPenaltyDay = dayKey(base));
+
+    test('a deadline in the future costs nothing', () {
+      c.data.tasks.add(order());
+      c.processMissed(now: at(19, 59));
+      expect(c.balance(pet.id), 0);
+    });
+
+    test('an overdue deadline is penalized once, right at its time', () {
+      final t = order();
+      c.data.tasks.add(t);
+      c.processMissed(now: at(20, 1));
+      expect(c.balance(pet.id), -4);
+      c.processMissed(now: at(21));
+      expect(c.balance(pet.id), -4);
+      // y al cambiar de día no se descuenta otra vez
+      c.processMissed(now: at(8).add(const Duration(days: 1)));
+      expect(c.balance(pet.id), -4);
+    });
+
+    test('a task done before the deadline is not penalized', () {
+      final t = order();
+      c.data.tasks.add(t);
+      c.completeTask(t);
+      c.processMissed(now: at(21));
+      expect(c.balance(pet.id), t.points); // solo los puntos, sin descuento
+    });
+
+    test('a deadline passed during a pause is forgiven even after resuming', () {
+      c.data.tasks.add(order());
+      c.setPause('yellow');
+      c.processMissed(now: at(20, 30));
+      c.resume();
+      c.processMissed(now: at(22));
+      c.processMissed(now: at(8).add(const Duration(days: 1)));
+      expect(c.balance(pet.id), 0);
+    });
+
+    test('tasks without a deadline wait for the end of the day', () {
+      c.data.tasks.add(TaskItem(title: 'Plain', assigneeId: pet.id, penalty: 4, createdAt: base.subtract(const Duration(days: 1))));
+      c.processMissed(now: at(23, 30));
+      expect(c.balance(pet.id), 0);
+    });
+
+    test('the deadline survives a JSON round trip', () {
+      final t = order();
+      expect(TaskItem.fromJson(t.toJson()).dueMinutes, 20 * 60);
+      expect(TaskItem(title: 'x').dueMinutes, -1);
+      expect(TaskItem.fromJson(TaskItem(title: 'x').toJson()).hasDeadline, isFalse);
+    });
+  });
+
+  group('chat', () {
+    test('messages are ordered, trimmed and never empty', () {
+      c.sendMessage('  hola  ');
+      c.sendMessage('   ');
+      expect(c.chat.map((m) => m.text), ['hola']);
+    });
+
+    test('only the author deletes a message', () {
+      c.sendMessage('mío');
+      final m = c.chat.single;
+      c.setActiveMember(pet.id);
+      c.deleteMessage(m);
+      expect(c.chat, hasLength(1));
+      c.setActiveMember(c.members.first.id);
+      c.deleteMessage(m);
+      expect(c.chat, isEmpty);
+    });
+
+    test('unread counts only messages from others since the chat was last opened', () {
+      final dom = c.members.first;
+      c.sendMessage('de Dom');
+      expect(c.unreadMessages, 0);
+      c.setActiveMember(pet.id);
+      expect(c.unreadMessages, 1);
+      c.markChatSeen();
+      expect(c.unreadMessages, 0);
+      c.data.messages.add(ChatMessage(authorId: dom.id, text: 'otra', at: DateTime.now().add(const Duration(seconds: 5))));
+      expect(c.unreadMessages, 1);
+    });
+
+    test('chat stays open during a red pause', () {
+      c.setPause('red');
+      c.sendMessage('estás bien?');
+      expect(c.chat, hasLength(1));
+    });
+
+    test('removing a member removes their messages', () {
+      c.setActiveMember(pet.id);
+      c.sendMessage('adiós');
+      c.removeMember(pet.id);
+      expect(c.chat, isEmpty);
+    });
+  });
 }

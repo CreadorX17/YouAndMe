@@ -35,6 +35,7 @@ void main() {
     c.completeTask(t);
     c.setConsent(pet.id, 'item1', 2);
     c.addJournal(JournalEntry(authorId: pet.id, title: 'Hi', text: 'x', shared: true));
+    c.sendMessage('hola');
 
     final records = SyncCodec.flatten(c.data);
     expect(records.where((r) => r.collection == 'completions').length, 1);
@@ -45,6 +46,7 @@ void main() {
     expect(copy.ledger.single.delta, 5);
     expect(copy.consentAnswers[pet.id]!['item1'], 2);
     expect(copy.journal.single.title, 'Hi');
+    expect(copy.messages.single.text, 'hola');
     expect(copy.settings.dynamicName, 'Pack');
     expect(copy.members.length, 2);
   });

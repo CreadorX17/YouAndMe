@@ -13,7 +13,7 @@ class Opt {
   final String value, label;
 }
 
-enum FieldKind { text, multiline, number, choice, switcher, chips, tags, date, image }
+enum FieldKind { text, multiline, number, choice, switcher, chips, tags, date, time, image }
 
 class FieldSpec {
   const FieldSpec(
@@ -94,6 +94,9 @@ class _FormSheetState extends State<_FormSheet> {
           if (values[f.key] == null && f.options.isNotEmpty) values[f.key] = f.options.first.value;
         case FieldKind.date:
           values[f.key] = f.initial as DateTime?;
+        case FieldKind.time:
+          // Minutos desde medianoche, o null si no hay hora.
+          values[f.key] = (f.initial is int && (f.initial as int) >= 0) ? f.initial : null;
         case FieldKind.image:
           // Ruta ya guardada (String), imagen nueva (PickedImage) o ninguna (null).
           final init = f.initial;
@@ -218,6 +221,15 @@ class _FormSheetState extends State<_FormSheet> {
     if (d != null) setState(() => values[f.key] = d);
   }
 
+  Future<void> _pickTime(FieldSpec f) async {
+    final current = values[f.key] as int?;
+    final t = await showTimePicker(
+      context: context,
+      initialTime: current == null ? TimeOfDay.now() : TimeOfDay(hour: current ~/ 60, minute: current % 60),
+    );
+    if (t != null) setState(() => values[f.key] = t.hour * 60 + t.minute);
+  }
+
   Widget _field(FieldSpec f) {
     switch (f.kind) {
       case FieldKind.text:
@@ -283,6 +295,24 @@ class _FormSheetState extends State<_FormSheet> {
             const Icon(Icons.calendar_today_outlined),
           ]),
           onTap: () => _pickDate(f),
+        );
+      case FieldKind.time:
+        final m = values[f.key] as int?;
+        return ListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text(f.label),
+          subtitle: Text(m == null
+              ? (f.hint ?? AppLocalizations.of(context).none)
+              : MaterialLocalizations.of(context).formatTimeOfDay(TimeOfDay(hour: m ~/ 60, minute: m % 60))),
+          trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+            if (m != null)
+              IconButton(
+                  tooltip: AppLocalizations.of(context).clear,
+                  icon: const Icon(Icons.clear),
+                  onPressed: () => setState(() => values[f.key] = null)),
+            const Icon(Icons.schedule_rounded),
+          ]),
+          onTap: () => _pickTime(f),
         );
     }
   }

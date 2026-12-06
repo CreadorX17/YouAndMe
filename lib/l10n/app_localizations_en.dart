@@ -1846,4 +1846,47 @@ class AppLocalizationsEn extends AppLocalizations {
   String deleteAccountType(String email) {
     return 'To confirm, type your email: $email';
   }
+
+  @override
+  String get taskDeadline => 'Deadline';
+
+  @override
+  String get taskDeadlineHint => 'No deadline';
+
+  @override
+  String taskUntil(String time) {
+    return 'Until $time';
+  }
+
+  @override
+  String taskOverdue(String time) {
+    return 'Overdue since $time';
+  }
+
+  @override
+  String get clear => 'Clear';
+
+  @override
+  String get chatTitle => 'Chat';
+
+  @override
+  String get chatHint => 'Write a message';
+
+  @override
+  String get chatSend => 'Send';
+
+  @override
+  String get chatEmpty => 'No messages yet. Write here when you are apart.';
+
+  @override
+  String get chatToday => 'Today';
+
+  @override
+  String get chatYesterday => 'Yesterday';
+
+  @override
+  String get chatDeleteTitle => 'Delete this message?';
+
+  @override
+  String get chatDeleteBody => 'It is deleted for everyone in the group.';
 }
