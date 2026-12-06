@@ -48,6 +48,7 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_launcher_icons: ^0.14.4
+  flutter_native_splash: ^2.4.6
 
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is
@@ -121,3 +122,13 @@ flutter_launcher_icons:
     image_path: assets/images/Logo/icon_full.png
     background_color: "#c19de6"
     theme_color: "#c19de6"
+
+# Pantalla de carga con el logo: `dart run flutter_native_splash:create`.
+flutter_native_splash:
+  color: "#c19de6"
+  image: assets/images/Logo/icon_foreground.png
+  android_12:
+    color: "#c19de6"
+    image: assets/images/Logo/icon_foreground.png
+  web: true
+  fullscreen: false
