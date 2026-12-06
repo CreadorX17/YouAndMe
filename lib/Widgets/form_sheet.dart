@@ -354,6 +354,10 @@ void toast(BuildContext context, String msg, {String? actionLabel, VoidCallback?
     ..hideCurrentSnackBar()
     ..showSnackBar(SnackBar(
       content: Text(msg),
+      // Flotante: sube el botón «+» en vez de taparlo. `persist: false` fuerza que se cierre solo
+      // aunque lleve «Deshacer» (en la web se quedaba pegado a todas las pantallas).
+      behavior: SnackBarBehavior.floating,
+      persist: false,
       // Con «Deshacer» el aviso dura más: da tiempo a leerlo y a llegar con el pulgar.
       duration: onAction == null ? const Duration(seconds: 4) : const Duration(seconds: 7),
       action: onAction == null || actionLabel == null ? null : SnackBarAction(label: actionLabel, onPressed: onAction),
