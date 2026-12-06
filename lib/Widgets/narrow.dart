@@ -8,6 +8,9 @@ class Narrow extends StatelessWidget {
   final double maxWidth;
 
   @override
-  Widget build(BuildContext context) =>
-      Align(alignment: Alignment.topCenter, child: ConstrainedBox(constraints: BoxConstraints(maxWidth: maxWidth), child: child));
+  Widget build(BuildContext context) => ColoredBox(
+        // Sin esto, a los lados de la columna se ve el fondo blanco de la página web.
+        color: Theme.of(context).scaffoldBackgroundColor,
+        child: Align(alignment: Alignment.topCenter, child: ConstrainedBox(constraints: BoxConstraints(maxWidth: maxWidth), child: child)),
+      );
 }
