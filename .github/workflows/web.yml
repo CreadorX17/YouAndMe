@@ -1,6 +1,9 @@
 name: Publicar web
 
 on:
+  # La web se actualiza con cada subida a main (y también a mano desde Actions).
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
