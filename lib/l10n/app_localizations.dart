@@ -3662,6 +3662,36 @@ abstract class AppLocalizations {
   /// **'No se pudieron activar. Revisa el permiso de notificaciones y la conexión.'**
   String get pushFailed;
 
+  /// No description provided for @rewardEmoji.
+  ///
+  /// In es, this message translates to:
+  /// **'Emoji'**
+  String get rewardEmoji;
+
+  /// No description provided for @rewardEmojiOther.
+  ///
+  /// In es, this message translates to:
+  /// **'O escribe cualquier otro'**
+  String get rewardEmojiOther;
+
+  /// No description provided for @editReward.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar premio'**
+  String get editReward;
+
+  /// No description provided for @editConsequence.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar consecuencia'**
+  String get editConsequence;
+
+  /// No description provided for @consAgreeAgain.
+  ///
+  /// In es, this message translates to:
+  /// **'Como cambió, tiene que volver a aceptarse.'**
+  String get consAgreeAgain;
+
   /// No description provided for @taskUntil.
   ///
   /// In es, this message translates to:

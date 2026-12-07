@@ -52,6 +52,25 @@ class RewardsScreen extends StatelessWidget {
   }
 }
 
+const _rewardEmojis = ['🎁', '🦴', '🍫', '🍬', '🎮', '🎬', '💋', '🤗', '💆', '🛁', '⭐', '👑'];
+
+FieldSpec _emojiField(BuildContext context, String initial) => FieldSpec('emoji', context.l.rewardEmoji, FieldKind.emoji,
+    initial: initial, hint: context.l.rewardEmojiOther, options: [for (final e in _rewardEmojis) Opt(e, e)]);
+
+/// Quien guía cambia o borra un premio.
+Future<void> editReward(BuildContext context, Reward reward) async {
+  final l = context.l;
+  final app = context.appRead;
+  final r = await showFormSheet(context, title: l.editReward, canDelete: true, fields: [
+    FieldSpec('title', l.rewardTitleField, FieldKind.text, initial: reward.title, required: true),
+    _emojiField(context, reward.emoji),
+    FieldSpec('cost', l.rewardCostField, FieldKind.number, initial: reward.cost),
+  ]);
+  if (r == null) return;
+  if (r[deleteKey] == true) return app.deleteReward(reward.id);
+  app.editReward(reward, title: r['title'] as String, cost: (r['cost'] as int).clamp(1, 9999), emoji: r['emoji'] as String);
+}
+
 /// Crea un premio (Dom) o lo sugiere (sub). [title] precarga una idea.
 Future<void> addReward(BuildContext context, {String title = ''}) async {
   final l = context.l;
@@ -59,10 +78,11 @@ Future<void> addReward(BuildContext context, {String title = ''}) async {
   final handler = app.activeIsHandler;
   final r = await showFormSheet(context, title: handler ? l.newReward : l.suggestReward, fields: [
     FieldSpec('title', l.rewardTitleField, FieldKind.text, initial: title, required: true),
+    _emojiField(context, '🎁'),
     if (handler) FieldSpec('cost', l.rewardCostField, FieldKind.number, initial: 5),
   ]);
   if (r == null || !context.mounted) return;
-  app.addReward(Reward(title: r['title'] as String, cost: handler ? (r['cost'] as int).clamp(1, 9999) : 5));
+  app.addReward(Reward(title: r['title'] as String, emoji: r['emoji'] as String, cost: handler ? (r['cost'] as int).clamp(1, 9999) : 5));
   if (!handler) toast(context, l.rewardSuggested);
 }
 
@@ -127,10 +147,14 @@ class _Rewards extends StatelessWidget {
           child: ListTile(
             leading: Text(r.emoji, style: const TextStyle(fontSize: 28)),
             title: Text(r.title, style: const TextStyle(fontWeight: FontWeight.w800)),
-            subtitle: Text(
-              '${bal >= r.cost ? l.ptsAmount(r.cost, unit) : '${l.ptsAmount(r.cost, unit)} · ${l.missingPoints(r.cost - bal)}'}'
-              '${r.notes.isEmpty ? '' : ' · 💬 ${r.notes.length}'}',
-            ),
+            subtitle: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(
+                '${bal >= r.cost ? l.ptsAmount(r.cost, unit) : '${l.ptsAmount(r.cost, unit)} · ${l.missingPoints(r.cost - bal)}'}'
+                '${r.notes.isEmpty ? '' : ' · 💬 ${r.notes.length}'}',
+              ),
+              if (app.activeIsHandler)
+                IconButton(tooltip: l.edit, icon: const Icon(Icons.edit_outlined), onPressed: () => editReward(context, r)),
+            ]),
             trailing: FilledButton(
               onPressed: bal < r.cost
                   ? null
@@ -143,7 +167,6 @@ class _Rewards extends StatelessWidget {
             ),
             onTap: () => showNotesSheet(context,
                 title: r.title, notes: () => r.notes, onAdd: (t) => context.appRead.addRewardNote(r, t)),
-            onLongPress: app.activeIsHandler ? () => _askDelete(context, r.title, () => app.deleteReward(r.id)) : null,
           ),
         ),
     ]);
@@ -181,6 +204,7 @@ class _Suggestions extends StatelessWidget {
       for (final r in list)
         Card(
           child: ListTile(
+            leading: Text(r.emoji, style: const TextStyle(fontSize: 28)),
             title: Text(r.title, style: const TextStyle(fontWeight: FontWeight.w800)),
             subtitle: Text(l.proposalFrom(app.nameOf(r.authorId))),
             trailing: app.activeIsHandler

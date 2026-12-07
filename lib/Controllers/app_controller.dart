@@ -497,6 +497,16 @@ class AppController extends ChangeNotifier {
     commit();
   }
 
+  /// Solo quien guía cambia un premio ya creado.
+  void editReward(Reward r, {required String title, required int cost, required String emoji}) {
+    if (!activeIsHandler) return;
+    r
+      ..title = title
+      ..cost = cost
+      ..emoji = emoji;
+    commit();
+  }
+
   void addRewardNote(Reward r, String text) {
     final me = activeMember;
     if (me == null || text.trim().isEmpty) return;
@@ -525,6 +535,24 @@ class AppController extends ChangeNotifier {
       ..penalty = penalty
       ..intensity = intensity;
     commit();
+  }
+
+  /// Solo quien guía. Si cambia lo pactado (texto, puntos o intensidad) hay que volver a aceptarlo:
+  /// nadie queda comprometido a algo distinto de lo que aceptó. Devuelve true si se retiraron aceptaciones.
+  bool editConsequence(Consequence c,
+      {required String title, required String description, required int penalty, required int intensity}) {
+    if (!activeIsHandler) return false;
+    final changed = c.title != title || c.description != description || c.penalty != penalty || c.intensity != intensity;
+    if (!changed) return false;
+    final hadAgreement = c.agreedBy.isNotEmpty;
+    c
+      ..title = title
+      ..description = description
+      ..penalty = penalty
+      ..intensity = intensity
+      ..agreedBy = [];
+    commit();
+    return hadAgreement;
   }
 
   void deleteConsequence(String id) {
