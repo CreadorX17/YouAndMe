@@ -33,6 +33,7 @@ class Settings {
     this.fontStyle = 'default',
     this.textSize = 'normal',
     this.push = false,
+    this.biometric = false,
     Map<String, String>? chatSeen,
   })  : modules = modules ?? moduleIds.toSet(),
         terms = terms ?? {},
@@ -53,6 +54,7 @@ class Settings {
   String fontStyle; // default | pixel (de cada dispositivo, no se sincroniza)
   String textSize; // normal | large | xlarge (de cada dispositivo, no se sincroniza)
   bool push; // avisos en este dispositivo (no se sincroniza)
+  bool biometric; // pedir huella o rostro al abrir (de cada dispositivo)
   Map<String, String> chatSeen; // por persona: última vez que abrió el chat en este dispositivo (ISO; no se sincroniza)
   String dynamicId; // dinámica del servidor a la que está vinculada esta cuenta ('' = sin vincular)
 
@@ -75,6 +77,7 @@ class Settings {
         'fontStyle': fontStyle,
         'textSize': textSize,
         'push': push,
+        'biometric': biometric,
         'chatSeen': chatSeen,
       };
 
@@ -97,6 +100,7 @@ class Settings {
         fontStyle: jStr(j, 'fontStyle', 'default'),
         textSize: jStr(j, 'textSize', 'normal'),
         push: jBool(j, 'push'),
+        biometric: jBool(j, 'biometric'),
         chatSeen: Map<String, String>.from((j['chatSeen'] as Map?) ?? const {}),
       );
 }

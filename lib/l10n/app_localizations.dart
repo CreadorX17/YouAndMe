@@ -1586,6 +1586,42 @@ abstract class AppLocalizations {
   /// **'Privacidad'**
   String get security;
 
+  /// No description provided for @biometricTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Pedir huella o rostro al abrir'**
+  String get biometricTitle;
+
+  /// No description provided for @biometricHint.
+  ///
+  /// In es, this message translates to:
+  /// **'También al volver a la app.'**
+  String get biometricHint;
+
+  /// No description provided for @biometricReason.
+  ///
+  /// In es, this message translates to:
+  /// **'Desbloquea YouAndMe'**
+  String get biometricReason;
+
+  /// No description provided for @biometricButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Usar huella o rostro'**
+  String get biometricButton;
+
+  /// No description provided for @biometricNotSet.
+  ///
+  /// In es, this message translates to:
+  /// **'Primero registra una huella o rostro en los ajustes del móvil.'**
+  String get biometricNotSet;
+
+  /// No description provided for @lockTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'YouAndMe está bloqueada'**
+  String get lockTitle;
+
   /// No description provided for @pinTitle.
   ///
   /// In es, this message translates to:

@@ -33,6 +33,8 @@ class AppController extends ChangeNotifier {
   AppData data = AppData.seeded();
   bool loaded = false;
   bool locked = false;
+  bool get lockEnabled => data.settings.pinHash != null || data.settings.biometric;
+  int _externalScreens = 0;
 
   Settings get settings => data.settings;
   bool get needsSetup => !settings.onboarded;
@@ -40,7 +42,7 @@ class AppController extends ChangeNotifier {
   // ───────────── ciclo de vida ─────────────
   Future<void> load() async {
     data = await _storage.load();
-    locked = data.settings.pinHash != null;
+    locked = lockEnabled;
     loaded = true;
     processMissed();
     notifyListeners();
@@ -954,7 +956,7 @@ class AppController extends ChangeNotifier {
     if (pin == null) {
       settings.pinHash = null;
       settings.pinSalt = null;
-      locked = false;
+      if (!settings.biometric) locked = false;
     } else {
       final salt = PinService.newSalt();
       settings.pinSalt = salt;
@@ -973,9 +975,34 @@ class AppController extends ChangeNotifier {
   }
 
   void lockNow() {
-    if (settings.pinHash != null && !locked) {
+    if (lockEnabled && !locked && _externalScreens == 0) {
       locked = true;
       notifyListeners();
+    }
+  }
+
+  void setBiometric(bool on) {
+    settings.biometric = on;
+    if (!lockEnabled) locked = false;
+    commit();
+  }
+
+  void unlockWithBiometrics() {
+    if (!settings.biometric) return;
+    locked = false;
+    notifyListeners();
+  }
+
+  /// Para la cámara o la galería: salir un momento a ellas no bloquea la app,
+  /// pero si se tarda demasiado se bloquea al volver.
+  Future<T> keepUnlocked<T>(Future<T> Function() action, {Duration limit = const Duration(minutes: 2)}) async {
+    final start = DateTime.now();
+    _externalScreens++;
+    try {
+      return await action();
+    } finally {
+      _externalScreens--;
+      if (DateTime.now().difference(start) >= limit) lockNow();
     }
   }
 
@@ -985,7 +1012,8 @@ class AppController extends ChangeNotifier {
     final m = data.toJson();
     final s = Map<String, dynamic>.from(m['settings'] as Map)
       ..['pinHash'] = null
-      ..['pinSalt'] = null;
+      ..['pinSalt'] = null
+      ..['biometric'] = false;
     m['settings'] = s;
     return const JsonEncoder.withIndent(' ').convert(m);
   }
@@ -993,9 +1021,11 @@ class AppController extends ChangeNotifier {
   void importJson(String raw) {
     final parsed = AppData.fromJson(Map<String, dynamic>.from(jsonDecode(raw) as Map));
     final keepPin = (settings.pinHash, settings.pinSalt);
+    final keepBiometric = settings.biometric;
     data = parsed;
     data.settings.pinHash = keepPin.$1;
     data.settings.pinSalt = keepPin.$2;
+    data.settings.biometric = keepBiometric;
     commit();
   }
 

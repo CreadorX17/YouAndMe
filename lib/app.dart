@@ -9,6 +9,7 @@ import 'Controllers/app_controller.dart';
 import 'Controllers/auth_controller.dart';
 import 'Navigation/app_router.dart';
 import 'Navigation/web_frame.dart';
+import 'Services/biometric_service.dart';
 import 'Services/dynamics_service.dart';
 import 'Services/proof_service.dart';
 import 'Services/push_service.dart';
@@ -19,7 +20,7 @@ import 'Theme/app_theme.dart';
 import 'l10n/app_localizations.dart';
 
 class YouAndMeApp extends StatefulWidget {
-  const YouAndMeApp({super.key, required this.controller, required this.auth, required this.dynamics, required this.sync, this.images, this.proofs, this.push, this.watchDeadlines = false});
+  const YouAndMeApp({super.key, required this.controller, required this.auth, required this.dynamics, required this.sync, this.images, this.proofs, this.push, this.biometrics, this.watchDeadlines = false});
   final AppController controller;
   final AuthController auth;
   final DynamicsService dynamics;
@@ -27,6 +28,7 @@ class YouAndMeApp extends StatefulWidget {
   final TaskImageService? images;
   final ProofKit? proofs;
   final PushService? push;
+  final BiometricService? biometrics;
 
   /// Revisa cada medio minuto si venció algún plazo con hora límite (las pruebas lo dejan apagado).
   final bool watchDeadlines;
@@ -41,6 +43,7 @@ class _YouAndMeAppState extends State<YouAndMeApp> with WidgetsBindingObserver {
   late final ProofKit _proofs = widget.proofs ?? ProofKit(OfflineProofStorage());
 
   late final PushService _push = widget.push ?? NoPushService();
+  late final BiometricService _biometrics = widget.biometrics ?? NoBiometricService();
   String _pushRegistered = '';
 
   /// Mantiene el registro de avisos al día (dinámica o idioma nuevos), si se activaron.
@@ -117,6 +120,7 @@ class _YouAndMeAppState extends State<YouAndMeApp> with WidgetsBindingObserver {
         ChangeNotifierProvider.value(value: widget.sync),
         Provider<ProofKit>.value(value: _proofs),
         Provider<PushService>.value(value: _push),
+        Provider<BiometricService>.value(value: _biometrics),
       ],
       child: Consumer<AppController>(builder: (context, c, _) {
         final seed = c.settings.seed;
@@ -140,9 +144,17 @@ class _YouAndMeAppState extends State<YouAndMeApp> with WidgetsBindingObserver {
             // Tamaño de texto de la app, además del que ya pide el sistema.
             final mq = MediaQuery.of(context);
             final extra = switch (c.settings.textSize) { 'large' => 1.15, 'xlarge' => 1.3, _ => 1.0 };
-            final body = c.locked
-                ? const LockScreen()
-                : WebFrame(router: _router, child: child ?? const SizedBox.shrink());
+            // La app sigue viva bajo el bloqueo (oculta y sin foco): así no se pierde lo que se estaba haciendo.
+            final body = Stack(fit: StackFit.expand, children: [
+              Offstage(
+                offstage: c.locked,
+                child: ExcludeFocus(
+                  excluding: c.locked,
+                  child: WebFrame(router: _router, child: child ?? const SizedBox.shrink()),
+                ),
+              ),
+              if (c.locked) const LockScreen(),
+            ]);
             if (extra == 1.0) return body;
             return MediaQuery(
               data: mq.copyWith(textScaler: TextScaler.linear(mq.textScaler.scale(1) * extra)),
