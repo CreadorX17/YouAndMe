@@ -85,6 +85,30 @@ begin
   set local role authenticated;
   reset role;
 
+  -- Pruebas en foto: cada persona publica solo sus claves y envía solo sus pruebas.
+  reset role;
+  perform set_config('request.jwt.claims', json_build_object('sub', u_pet, 'role', 'authenticated')::text, true);
+  set local role authenticated;
+  insert into public.records (dynamic_id, collection, id, data) values (dyn, 'proofs', 'pf1', '{"authorId":"mPet"}');
+  insert into storage.objects (bucket_id, name) values ('task-proofs', dyn::text || '/ok.bin');
+  begin
+    insert into public.records (dynamic_id, collection, id, data) values (dyn, 'deviceKeys', 'mDom:x', '{"authorId":"mDom"}');
+    raise exception 'FAIL: pet published a key as the Dom';
+  exception when others then
+    if sqlerrm like 'FAIL%' then raise; end if;
+  end;
+  reset role;
+  perform set_config('request.jwt.claims', json_build_object('sub', u_dom, 'role', 'authenticated')::text, true);
+  set local role authenticated;
+  begin
+    insert into public.records (dynamic_id, collection, id, data, deleted) values (dyn, 'proofs', 'pf1', '{}', true)
+      on conflict (dynamic_id, collection, id) do update set data = excluded.data, deleted = excluded.deleted;
+    raise exception 'FAIL: dom deleted a proof of the pet';
+  exception when others then
+    if sqlerrm like 'FAIL%' then raise; end if;
+  end;
+  reset role;
+
   -- La autora sí puede borrar su nota (tumba con data vacía) y la otra persona recibe la tumba.
   perform set_config('request.jwt.claims', json_build_object('sub', u_dom, 'role', 'authenticated')::text, true);
   set local role authenticated;
@@ -115,6 +139,8 @@ begin
   exception when others then
     if sqlerrm like 'FAIL%' then raise; end if;
   end;
+  select count(*) into n from storage.objects where bucket_id = 'task-proofs' and name like dyn::text || '/%';
+  if n <> 0 then raise exception 'FAIL: outsider sees proof files'; end if;
   begin
     perform public.redeem_invite(code, 'mOut');
     raise exception 'FAIL: used invite worked twice';

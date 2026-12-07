@@ -10,6 +10,7 @@ import 'Controllers/auth_controller.dart';
 import 'Navigation/app_router.dart';
 import 'Navigation/web_frame.dart';
 import 'Services/dynamics_service.dart';
+import 'Services/proof_service.dart';
 import 'Services/sync_engine.dart';
 import 'Services/task_image_service.dart';
 import 'Screens/lock_screen.dart';
@@ -17,12 +18,13 @@ import 'Theme/app_theme.dart';
 import 'l10n/app_localizations.dart';
 
 class YouAndMeApp extends StatefulWidget {
-  const YouAndMeApp({super.key, required this.controller, required this.auth, required this.dynamics, required this.sync, this.images, this.watchDeadlines = false});
+  const YouAndMeApp({super.key, required this.controller, required this.auth, required this.dynamics, required this.sync, this.images, this.proofs, this.watchDeadlines = false});
   final AppController controller;
   final AuthController auth;
   final DynamicsService dynamics;
   final SyncEngine sync;
   final TaskImageService? images;
+  final ProofKit? proofs;
 
   /// Revisa cada medio minuto si venció algún plazo con hora límite (las pruebas lo dejan apagado).
   final bool watchDeadlines;
@@ -34,6 +36,18 @@ class YouAndMeApp extends StatefulWidget {
 class _YouAndMeAppState extends State<YouAndMeApp> with WidgetsBindingObserver {
   late final GoRouter _router = buildRouter(widget.controller, widget.auth);
   Timer? _deadlineTimer;
+  late final ProofKit _proofs = widget.proofs ?? ProofKit(OfflineProofStorage());
+
+  /// Publica la clave de este dispositivo en cuanto hay pareja.
+  void _publishKey() {
+    if (widget.proofs != null) unawaited(_proofs.publishKey(widget.controller));
+  }
+
+  void _cleanProofs() {
+    widget.controller.purgeExpiredProofs();
+    final id = widget.controller.settings.dynamicId;
+    if (id.isNotEmpty) unawaited(_proofs.storage.purge(id));
+  }
 
   @override
   void initState() {
@@ -42,6 +56,9 @@ class _YouAndMeAppState extends State<YouAndMeApp> with WidgetsBindingObserver {
     final images = widget.images;
     if (images != null) widget.controller.onImageOrphaned = images.remove;
     widget.sync.start();
+    widget.controller.addListener(_publishKey);
+    _publishKey();
+    _cleanProofs();
     if (widget.watchDeadlines) {
       _deadlineTimer = Timer.periodic(const Duration(seconds: 30), (_) => widget.controller.processMissed());
     }
@@ -51,6 +68,7 @@ class _YouAndMeAppState extends State<YouAndMeApp> with WidgetsBindingObserver {
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _deadlineTimer?.cancel();
+    widget.controller.removeListener(_publishKey);
     _router.dispose();
     super.dispose();
   }
@@ -61,6 +79,7 @@ class _YouAndMeAppState extends State<YouAndMeApp> with WidgetsBindingObserver {
     if (state == AppLifecycleState.paused) c.lockNow();
     if (state == AppLifecycleState.resumed) {
       c.processMissed();
+      _cleanProofs();
       widget.sync.syncNow();
     }
   }
@@ -74,6 +93,7 @@ class _YouAndMeAppState extends State<YouAndMeApp> with WidgetsBindingObserver {
         Provider<DynamicsService>.value(value: widget.dynamics),
         Provider<TaskImageService>.value(value: widget.images ?? OfflineTaskImageService()),
         ChangeNotifierProvider.value(value: widget.sync),
+        Provider<ProofKit>.value(value: _proofs),
       ],
       child: Consumer<AppController>(builder: (context, c, _) {
         final seed = c.settings.seed;

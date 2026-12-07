@@ -1870,6 +1870,64 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get taskRequiresPhoto => 'Pedir foto como prueba';
+
+  @override
+  String get taskRequiresPhotoHint =>
+      'Se envía cifrada, se borra en 24 horas y tú la apruebas.';
+
+  @override
+  String get tagPhoto => 'Pide foto';
+
+  @override
+  String get proofTake => 'Hacer la foto de prueba';
+
+  @override
+  String get proofSendTitle => '¿Enviar esta foto?';
+
+  @override
+  String get proofPrivacyNote =>
+      'Va cifrada: solo la pueden abrir vuestros dispositivos. Se borra en 24 horas y la app no la guarda en la galería. Aun así, quien la ve podría hacer una captura.';
+
+  @override
+  String get proofSend => 'Enviar';
+
+  @override
+  String get proofSending => 'Cifrando y enviando…';
+
+  @override
+  String get proofSent => 'Foto enviada, pendiente de revisión';
+
+  @override
+  String get proofSendError => 'No se pudo enviar. Revisa tu conexión.';
+
+  @override
+  String get proofCameraError => 'No se pudo abrir la cámara';
+
+  @override
+  String get proofNoRecipient =>
+      'Tu pareja tiene que abrir primero la app actualizada (con conexión) para poder recibir fotos.';
+
+  @override
+  String get proofView => 'Ver foto';
+
+  @override
+  String get proofDelete => 'Borrar foto';
+
+  @override
+  String get proofClose => 'Cerrar';
+
+  @override
+  String get proofGone => 'Foto borrada o caducada';
+
+  @override
+  String get proofNotForDevice =>
+      'Esta foto no se puede abrir en este dispositivo.';
+
+  @override
+  String get proofLoadError => 'No se pudo cargar la foto';
+
+  @override
   String taskUntil(String time) {
     return 'Hasta las $time';
   }

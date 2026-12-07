@@ -3536,6 +3536,114 @@ abstract class AppLocalizations {
   /// **'Venció el {date}'**
   String dueWasDate(String date);
 
+  /// No description provided for @taskRequiresPhoto.
+  ///
+  /// In es, this message translates to:
+  /// **'Pedir foto como prueba'**
+  String get taskRequiresPhoto;
+
+  /// No description provided for @taskRequiresPhotoHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Se envía cifrada, se borra en 24 horas y tú la apruebas.'**
+  String get taskRequiresPhotoHint;
+
+  /// No description provided for @tagPhoto.
+  ///
+  /// In es, this message translates to:
+  /// **'Pide foto'**
+  String get tagPhoto;
+
+  /// No description provided for @proofTake.
+  ///
+  /// In es, this message translates to:
+  /// **'Hacer la foto de prueba'**
+  String get proofTake;
+
+  /// No description provided for @proofSendTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Enviar esta foto?'**
+  String get proofSendTitle;
+
+  /// No description provided for @proofPrivacyNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Va cifrada: solo la pueden abrir vuestros dispositivos. Se borra en 24 horas y la app no la guarda en la galería. Aun así, quien la ve podría hacer una captura.'**
+  String get proofPrivacyNote;
+
+  /// No description provided for @proofSend.
+  ///
+  /// In es, this message translates to:
+  /// **'Enviar'**
+  String get proofSend;
+
+  /// No description provided for @proofSending.
+  ///
+  /// In es, this message translates to:
+  /// **'Cifrando y enviando…'**
+  String get proofSending;
+
+  /// No description provided for @proofSent.
+  ///
+  /// In es, this message translates to:
+  /// **'Foto enviada, pendiente de revisión'**
+  String get proofSent;
+
+  /// No description provided for @proofSendError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo enviar. Revisa tu conexión.'**
+  String get proofSendError;
+
+  /// No description provided for @proofCameraError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo abrir la cámara'**
+  String get proofCameraError;
+
+  /// No description provided for @proofNoRecipient.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu pareja tiene que abrir primero la app actualizada (con conexión) para poder recibir fotos.'**
+  String get proofNoRecipient;
+
+  /// No description provided for @proofView.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver foto'**
+  String get proofView;
+
+  /// No description provided for @proofDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Borrar foto'**
+  String get proofDelete;
+
+  /// No description provided for @proofClose.
+  ///
+  /// In es, this message translates to:
+  /// **'Cerrar'**
+  String get proofClose;
+
+  /// No description provided for @proofGone.
+  ///
+  /// In es, this message translates to:
+  /// **'Foto borrada o caducada'**
+  String get proofGone;
+
+  /// No description provided for @proofNotForDevice.
+  ///
+  /// In es, this message translates to:
+  /// **'Esta foto no se puede abrir en este dispositivo.'**
+  String get proofNotForDevice;
+
+  /// No description provided for @proofLoadError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo cargar la foto'**
+  String get proofLoadError;
+
   /// No description provided for @taskUntil.
   ///
   /// In es, this message translates to:
