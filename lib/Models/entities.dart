@@ -90,6 +90,18 @@ class TaskItem {
     }
   }
 
+  /// Próximo día (de hoy en adelante) en que toca; en las de una sola vez, su fecha aunque ya pasara.
+  /// Solo esa próxima vez se puede adelantar: así no se acumulan puntos marcando semanas futuras.
+  DateTime? nextDueDay(DateTime from) {
+    if (!active || proposed) return null;
+    if (recurrence == 'once') return dueDay == null ? null : dateOnly(dueDay!);
+    for (var i = 0; i <= 62; i++) {
+      final d = DateTime(from.year, from.month, from.day + i);
+      if (isDueOn(d)) return d;
+    }
+    return null;
+  }
+
   /// Cumplida (aprobada o pendiente de revisión) ese día.
   Completion? completionOn(DateTime d) {
     final k = dayKey(d);

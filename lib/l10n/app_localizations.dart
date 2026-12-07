@@ -3512,6 +3512,30 @@ abstract class AppLocalizations {
   /// **'Sin hora límite'**
   String get taskDeadlineHint;
 
+  /// No description provided for @dueToday.
+  ///
+  /// In es, this message translates to:
+  /// **'Para hoy'**
+  String get dueToday;
+
+  /// No description provided for @dueTomorrow.
+  ///
+  /// In es, this message translates to:
+  /// **'Para mañana'**
+  String get dueTomorrow;
+
+  /// No description provided for @dueOnDate.
+  ///
+  /// In es, this message translates to:
+  /// **'Para el {date}'**
+  String dueOnDate(String date);
+
+  /// No description provided for @dueWasDate.
+  ///
+  /// In es, this message translates to:
+  /// **'Venció el {date}'**
+  String dueWasDate(String date);
+
   /// No description provided for @taskUntil.
   ///
   /// In es, this message translates to:
