@@ -1854,6 +1854,22 @@ class AppLocalizationsEs extends AppLocalizations {
   String get taskDeadlineHint => 'Sin hora límite';
 
   @override
+  String get dueToday => 'Para hoy';
+
+  @override
+  String get dueTomorrow => 'Para mañana';
+
+  @override
+  String dueOnDate(String date) {
+    return 'Para el $date';
+  }
+
+  @override
+  String dueWasDate(String date) {
+    return 'Venció el $date';
+  }
+
+  @override
   String taskUntil(String time) {
     return 'Hasta las $time';
   }

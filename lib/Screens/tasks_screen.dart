@@ -84,24 +84,44 @@ class _AllTab extends StatelessWidget {
     final app = context.app;
     final unit = context.unit;
     final all = app.data.tasks.where((t) => !t.proposed).toList();
+    final today = DateTime.now();
+    // Quien obedece ve primero lo que vence antes, y puede marcar lo suyo por adelantado.
+    DateTime? mine(TaskItem t) =>
+        !app.activeIsHandler && t.assigneeId == app.activeMember?.id ? t.nextDueDay(today) : null;
+    if (!app.activeIsHandler) {
+      final never = DateTime(9999);
+      all.sort((a, b) {
+        final x = mine(a) ?? never, y = mine(b) ?? never;
+        final xPast = x.isBefore(dateOnly(today)), yPast = y.isBefore(dateOnly(today));
+        if (xPast != yPast) return xPast ? 1 : -1;
+        return x.compareTo(y);
+      });
+    }
     if (all.isEmpty) {
       return Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(app.activeIsHandler ? l.tasksEmptyHint : l.tasksEmptyPet, textAlign: TextAlign.center)));
     }
     return ListView(padding: pagePad(context, bottom: 96), children: [
       for (final t in all)
-        Card(
-          child: ListTile(
-            title: Text(t.title, style: const TextStyle(fontWeight: FontWeight.w800)),
-            subtitle: Text([
-              t.extra ? l.kindExtra : l.kindMandatory,
-              categoryLabel(l, t.category),
-              l.ptsPlus(t.points, unit),
-              if (!t.extra && t.penalty > 0) l.ptsMinus(t.penalty, unit),
-            ].join(' · ')),
-            trailing: const Icon(Icons.edit_outlined),
-            onTap: app.activeIsHandler ? () => editTask(context, task: t) : null,
+        if (mine(t) case final day?)
+          TaskTile(task: t, day: day, showDay: true)
+        else
+          Card(
+            child: ListTile(
+              title: Text(t.title, style: const TextStyle(fontWeight: FontWeight.w800)),
+              subtitle: Text([
+                t.extra ? l.kindExtra : l.kindMandatory,
+                categoryLabel(l, t.category),
+                l.ptsPlus(t.points, unit),
+                if (!t.extra && t.penalty > 0) l.ptsMinus(t.penalty, unit),
+                if (t.nextDueDay(today) case final d?) MaterialLocalizations.of(context).formatMediumDate(d),
+                if (t.hasDeadline)
+                  l.taskUntil(MaterialLocalizations.of(context)
+                      .formatTimeOfDay(TimeOfDay.fromDateTime(t.deadlineOn(today)!))),
+              ].join(' · ')),
+              trailing: app.activeIsHandler ? const Icon(Icons.edit_outlined) : null,
+              onTap: app.activeIsHandler ? () => editTask(context, task: t) : null,
+            ),
           ),
-        ),
     ]);
   }
 }

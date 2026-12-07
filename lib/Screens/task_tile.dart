@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../Models/entities.dart';
+import '../Models/util.dart';
 import '../Theme/app_theme.dart';
 import '../Widgets/app_scope.dart';
 import '../Widgets/form_sheet.dart';
@@ -9,9 +10,12 @@ import '../l10n/l10n_x.dart';
 
 /// Fila de una tarea del día con su estado y el botón para marcarla.
 class TaskTile extends StatelessWidget {
-  const TaskTile({super.key, required this.task, required this.day});
+  const TaskTile({super.key, required this.task, required this.day, this.showDay = false});
   final TaskItem task;
   final DateTime day;
+
+  /// Muestra para qué día es (en listas que mezclan fechas).
+  final bool showDay;
 
   @override
   Widget build(BuildContext context) {
@@ -30,6 +34,17 @@ class TaskTile extends StatelessWidget {
     final deadlineText = deadline == null
         ? ''
         : MaterialLocalizations.of(context).formatTimeOfDay(TimeOfDay.fromDateTime(deadline));
+
+    final today = dateOnly(DateTime.now());
+    final past = dateOnly(day).isBefore(today);
+    final date = MaterialLocalizations.of(context).formatMediumDate(day);
+    final dayText = past
+        ? l.dueWasDate(date)
+        : dayKey(day) == dayKey(today)
+            ? l.dueToday
+            : dayKey(day) == dayKey(DateTime(today.year, today.month, today.day + 1))
+                ? l.dueTomorrow
+                : l.dueOnDate(date);
 
     return Card(
       child: ListTile(
@@ -55,7 +70,8 @@ class TaskTile extends StatelessWidget {
           child: Wrap(spacing: 6, runSpacing: 4, children: [
             _Chip(tag, tone),
             _Chip(l.ptsPlus(task.points, unit), context.tones.yellow),
-            if (deadline != null && done == null)
+            if (showDay) _Chip(dayText, past && done == null ? context.tones.red : context.tones.peach),
+            if (deadline != null && done == null && !past)
               _Chip(overdue ? l.taskOverdue(deadlineText) : l.taskUntil(deadlineText),
                   overdue ? context.tones.red : context.tones.peach),
             if (pending) _Chip(l.taskPendingApproval, context.tones.peach),
@@ -74,7 +90,9 @@ class TaskTile extends StatelessWidget {
                           size: 32, color: context.scheme.primary, semanticLabel: l.taskDoneToast),
                 ),
               )
-            : IconButton.outlined(
+            : past
+                ? null
+                : IconButton.outlined(
                 tooltip: l.markDone,
                 style: IconButton.styleFrom(
                   foregroundColor: context.tones.accentText,
