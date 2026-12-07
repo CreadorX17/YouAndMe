@@ -3644,6 +3644,24 @@ abstract class AppLocalizations {
   /// **'No se pudo cargar la foto'**
   String get proofLoadError;
 
+  /// No description provided for @pushTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Avisos en este móvil'**
+  String get pushTitle;
+
+  /// No description provided for @pushSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Mensajes, tareas nuevas y cosas por revisar. El aviso nunca muestra el contenido.'**
+  String get pushSubtitle;
+
+  /// No description provided for @pushFailed.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudieron activar. Revisa el permiso de notificaciones y la conexión.'**
+  String get pushFailed;
+
   /// No description provided for @taskUntil.
   ///
   /// In es, this message translates to:

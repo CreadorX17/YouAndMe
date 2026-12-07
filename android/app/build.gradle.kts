@@ -4,6 +4,11 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// Los avisos necesitan google-services.json (no va en el repositorio); sin él la app compila igual.
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
+}
+
 android {
     namespace = "com.example.you_and_me"
     compileSdk = flutter.compileSdkVersion

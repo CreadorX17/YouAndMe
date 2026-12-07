@@ -6,6 +6,7 @@ import 'Controllers/auth_controller.dart';
 import 'Services/auth_service.dart';
 import 'Services/dynamics_service.dart';
 import 'Services/proof_service.dart';
+import 'Services/push_service.dart';
 import 'Services/storage_service.dart';
 import 'Services/sync_engine.dart';
 import 'Services/sync_remote.dart';
@@ -17,8 +18,10 @@ Future<void> main() async {
   final authService = await SupabaseAuthService.init();
   final controller = AppController(StorageService());
   await controller.load();
+  final push = await FirebasePushService.create(sb.Supabase.instance.client);
   runApp(YouAndMeApp(
     watchDeadlines: true,
+    push: push,
     controller: controller,
     auth: AuthController(authService),
     dynamics: SupabaseDynamicsService(sb.Supabase.instance.client),
