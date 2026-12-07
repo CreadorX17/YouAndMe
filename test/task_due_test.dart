@@ -54,8 +54,9 @@ void main() {
 
   testWidgets('the pet sees the due date and can mark a task before it', (tester) async {
     final (c, _) = await pumpAll(tester, asPet: true, tasks: (id) => [
-          TaskItem(title: 'Informe', assigneeId: id, recurrence: 'once', dueDay: inDays(5), dueMinutes: 20 * 60, penalty: 3),
+          TaskItem(title: 'Informe', description: 'Cuéntame tu semana', assigneeId: id, recurrence: 'once', dueDay: inDays(5), dueMinutes: 20 * 60, penalty: 3),
         ]);
+    expect(find.text('Cuéntame tu semana'), findsOneWidget);
     expect(find.textContaining('Para el '), findsOneWidget);
     expect(find.textContaining('Hasta las '), findsOneWidget);
 
