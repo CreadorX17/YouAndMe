@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' as sb;
 import 'Controllers/app_controller.dart';
 import 'Controllers/auth_controller.dart';
 import 'Services/auth_service.dart';
+import 'Services/biometric_service.dart';
 import 'Services/dynamics_service.dart';
 import 'Services/proof_service.dart';
 import 'Services/push_service.dart';
@@ -22,6 +23,7 @@ Future<void> main() async {
   runApp(YouAndMeApp(
     watchDeadlines: true,
     push: push,
+    biometrics: DeviceBiometricService.create(),
     controller: controller,
     auth: AuthController(authService),
     dynamics: SupabaseDynamicsService(sb.Supabase.instance.client),

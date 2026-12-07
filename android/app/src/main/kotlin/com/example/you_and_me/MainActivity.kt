@@ -1,5 +1,6 @@
 package com.example.you_and_me
 
-import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.android.FlutterFragmentActivity
 
-class MainActivity : FlutterActivity()
+// FragmentActivity: lo exige el diálogo de huella o rostro.
+class MainActivity : FlutterFragmentActivity()

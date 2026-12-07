@@ -841,6 +841,25 @@ class AppLocalizationsEs extends AppLocalizations {
   String get security => 'Privacidad';
 
   @override
+  String get biometricTitle => 'Pedir huella o rostro al abrir';
+
+  @override
+  String get biometricHint => 'También al volver a la app.';
+
+  @override
+  String get biometricReason => 'Desbloquea YouAndMe';
+
+  @override
+  String get biometricButton => 'Usar huella o rostro';
+
+  @override
+  String get biometricNotSet =>
+      'Primero registra una huella o rostro en los ajustes del móvil.';
+
+  @override
+  String get lockTitle => 'YouAndMe está bloqueada';
+
+  @override
   String get pinTitle => 'Bloqueo con PIN';
 
   @override

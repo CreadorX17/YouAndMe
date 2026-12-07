@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 
 import '../Controllers/auth_controller.dart';
 import '../Models/presets.dart';
+import '../Services/biometric_service.dart';
 import '../Services/dynamics_service.dart';
 import '../Services/push_service.dart';
 import '../Services/sync_engine.dart';
@@ -263,6 +264,7 @@ class SettingsScreen extends StatelessWidget {
           trailing: s.pinHash == null ? null : TextButton(onPressed: () => app.setPin(null), child: Text(l.pinRemove)),
           onTap: () => _setPin(context),
         ),
+        const _BiometricTile(),
         ListTile(
           leading: const Icon(Icons.record_voice_over_outlined),
           title: Text('${l.safewordRed} / ${l.safewordYellow}'),
@@ -439,6 +441,48 @@ class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
           child: Text(l.deleteAccountAction),
         ),
       ],
+    );
+  }
+}
+
+/// Pedir huella o rostro al abrir. Solo aparece en móviles con sensor.
+class _BiometricTile extends StatefulWidget {
+  const _BiometricTile();
+  @override
+  State<_BiometricTile> createState() => _BiometricTileState();
+}
+
+class _BiometricTileState extends State<_BiometricTile> {
+  late final Future<bool> _supported = context.read<BiometricService?>()?.supported() ?? Future.value(false);
+
+  Future<void> _toggle(bool on) async {
+    final app = context.appRead;
+    if (!on) return app.setBiometric(false);
+    final l = context.l;
+    final bio = context.read<BiometricService>();
+    if (!await bio.enrolled()) {
+      if (mounted) toast(context, l.biometricNotSet);
+      return;
+    }
+    // Se comprueba antes de activarlo, para no dejar a nadie fuera.
+    if (await bio.authenticate(l.biometricReason, biometricOnly: true)) app.setBiometric(true);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final on = context.app.settings.biometric;
+    return FutureBuilder<bool>(
+      future: _supported,
+      builder: (_, s) => s.data != true && !on
+          ? const SizedBox.shrink()
+          : SwitchListTile(
+              secondary: const Icon(Icons.fingerprint_rounded),
+              title: Text(l.biometricTitle),
+              subtitle: Text(l.biometricHint),
+              value: on,
+              onChanged: _toggle,
+            ),
     );
   }
 }

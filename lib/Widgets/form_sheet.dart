@@ -6,6 +6,7 @@ import '../l10n/app_localizations.dart';
 import '../Models/util.dart';
 import '../Services/task_image_service.dart';
 import '../Theme/app_theme.dart';
+import 'app_scope.dart';
 import 'task_image.dart';
 
 class Opt {
@@ -162,7 +163,7 @@ class _FormSheetState extends State<_FormSheet> {
   Future<void> _pickImage(FieldSpec f, ImageSource source) async {
     final l = AppLocalizations.of(context);
     try {
-      final x = await ImagePicker().pickImage(source: source, maxWidth: 1280, imageQuality: 80);
+      final x = await context.appRead.keepUnlocked(() => ImagePicker().pickImage(source: source, maxWidth: 1280, imageQuality: 80));
       if (x == null) return;
       final bytes = await x.readAsBytes();
       if (bytes.length > maxTaskImageBytes) return setState(() => error = l.imageErrorTooBig);

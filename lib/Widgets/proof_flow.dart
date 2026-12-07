@@ -20,7 +20,7 @@ Future<void> sendProof(BuildContext context, TaskItem task, DateTime day) async 
 
   final Uint8List? photo;
   try {
-    photo = await kit.capture();
+    photo = await app.keepUnlocked(kit.capture);
   } catch (_) {
     if (context.mounted) toast(context, l.proofCameraError);
     return;

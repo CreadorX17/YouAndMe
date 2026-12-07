@@ -840,6 +840,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get security => 'Privacy';
 
   @override
+  String get biometricTitle => 'Ask for fingerprint or face on open';
+
+  @override
+  String get biometricHint => 'Also when you come back to the app.';
+
+  @override
+  String get biometricReason => 'Unlock YouAndMe';
+
+  @override
+  String get biometricButton => 'Use fingerprint or face';
+
+  @override
+  String get biometricNotSet =>
+      'First add a fingerprint or face in your phone settings.';
+
+  @override
+  String get lockTitle => 'YouAndMe is locked';
+
+  @override
   String get pinTitle => 'PIN lock';
 
   @override

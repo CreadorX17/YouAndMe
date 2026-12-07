@@ -16,7 +16,9 @@ Ver [producto.md](producto.md): visibles de antemano, perdonables, sin efecto du
 
 ## Privacidad
 
-- Bloqueo con PIN (la fase de huella usará `local_auth`). El PIN se guarda con sal + SHA-256 y **no** viaja en las copias exportadas.
+- Bloqueo con PIN. El PIN se guarda con sal + SHA-256 y **no** viaja en las copias exportadas.
+- Huella o rostro al abrir y al volver a la app (Android, opcional, por dispositivo). La app solo recibe sí o no. Si hay PIN, es la alternativa; si no, vale el bloqueo del móvil. Salir un momento a la cámara o la galería no bloquea (límite: 2 minutos).
+- Permisos de Android: internet; avisos (se piden al activarlos) y biometría. La cámara y la galería se abren con las apps del sistema, así que no se piden esos permisos.
 - Sin analíticas ni anuncios; los datos viven en el dispositivo hasta la fase de sincronización.
 - Notificaciones discretas (sin detalles en pantalla bloqueada) previstas para la fase de recordatorios.
 - Solo para mayores de 18 años.
