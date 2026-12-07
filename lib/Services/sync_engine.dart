@@ -154,6 +154,8 @@ class SyncEngine extends ChangeNotifier {
     var changedLocally = false;
     final adopted = <String>{};
     for (final r in remote) {
+      // Lo que creó una versión más nueva se deja como está: si no, se tomaría por borrado.
+      if (!SyncCodec.collections.contains(r.collection)) continue;
       final fp = synced[r.key];
       final mine = local[r.key];
       final mineFp = mine == null ? null : jsonEncode(mine.data);

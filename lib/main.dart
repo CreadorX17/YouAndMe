@@ -5,6 +5,7 @@ import 'Controllers/app_controller.dart';
 import 'Controllers/auth_controller.dart';
 import 'Services/auth_service.dart';
 import 'Services/dynamics_service.dart';
+import 'Services/proof_service.dart';
 import 'Services/storage_service.dart';
 import 'Services/sync_engine.dart';
 import 'Services/sync_remote.dart';
@@ -22,6 +23,7 @@ Future<void> main() async {
     auth: AuthController(authService),
     dynamics: SupabaseDynamicsService(sb.Supabase.instance.client),
     images: SupabaseTaskImageService(sb.Supabase.instance.client),
+    proofs: ProofKit(SupabaseProofStorage(sb.Supabase.instance.client)),
     sync: SyncEngine(controller, SupabaseSyncRemote(sb.Supabase.instance.client)),
   ));
 }

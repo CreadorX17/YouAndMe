@@ -44,7 +44,7 @@ void main() {
       c.addScene(Scene(title: 'Tarde de juegos con una escena de nombre bastante largo', participants: [dom.id, pet.id], plan: 'Plan ' * 20));
       c.addRule(Rule(title: 'Norma sobre los horarios de la tarde', text: 'Un texto de norma bastante largo ' * 6));
       c.addGear(GearItem(name: 'Correa de cuero con nombre largo', type: 'leash', ownerId: pet.id, favorite: true));
-      c.addTask(TaskItem(title: 'Orden con plazo y un título bastante largo', assigneeId: pet.id, penalty: 2, dueMinutes: 20 * 60));
+      c.addTask(TaskItem(title: 'Orden con plazo y un título bastante largo', assigneeId: pet.id, penalty: 2, dueMinutes: 20 * 60, requiresPhoto: true));
       c.addCommand(Command(name: 'Sentado', cue: 'Una pista más larga de lo normal', points: 2));
       c.logTraining(c.data.commands.first, pet.id, 2);
       c.sendMessage('Un mensaje de chat bastante largo para comprobar que se parte en varias líneas ' * 3);

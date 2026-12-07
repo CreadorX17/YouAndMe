@@ -314,9 +314,9 @@ class AppController extends ChangeNotifier {
     if (t.completionOn(d) != null) return null;
     // si ya se había marcado como no cumplida, se devuelve el descuento al cumplirla tarde
     t.completions.removeWhere((c) => c.day == dayKey(d) && (c.status == 'rejected'));
-    final c = Completion(day: dayKey(d), note: note, status: t.requiresApproval ? 'pending' : 'approved');
+    final c = Completion(day: dayKey(d), note: note, status: t.needsReview ? 'pending' : 'approved');
     t.completions.add(c);
-    if (!t.requiresApproval) _award(t);
+    if (!t.needsReview) _award(t);
     commit();
     return null;
   }
@@ -345,6 +345,55 @@ class AppController extends ChangeNotifier {
     c.status = approve ? 'approved' : 'rejected';
     if (approve) _award(t);
     commit();
+  }
+
+  // ───────── pruebas en foto ─────────
+
+  void addDeviceKey(DeviceKey k) {
+    if (data.deviceKeys.any((x) => x.id == k.id && x.publicKey == k.publicKey)) return;
+    data.deviceKeys
+      ..removeWhere((x) => x.id == k.id)
+      ..add(k);
+    commit();
+  }
+
+  /// Dispositivos que podrán abrir una prueba mía: los míos y los de quien guía.
+  List<DeviceKey> proofRecipients() {
+    final me = activeMember?.id;
+    return data.deviceKeys.where((k) {
+      final m = memberById(k.authorId);
+      return m != null && (m.id == me || m.isHandlerLike);
+    }).toList();
+  }
+
+  bool get partnerCanReceiveProof => proofRecipients().any((k) => k.authorId != activeMember?.id);
+
+  /// Marca la tarea como hecha con su prueba. Devuelve el motivo del bloqueo o null.
+  ActionError? submitProof(TaskItem t, Proof p, {DateTime? day}) {
+    final error = completeTask(t, day: day);
+    if (error != null) return error;
+    final c = t.completionOn(day ?? DateTime.now());
+    if (c == null) return ActionError.notAllowed;
+    p.completionId = c.id;
+    data.proofs.add(p);
+    commit();
+    return null;
+  }
+
+  Proof? proofOf(Completion c) => data.proofs.where((p) => p.completionId == c.id && !p.expired()).lastOrNull;
+
+  /// Solo quien la envió puede borrar su foto.
+  void deleteProof(Proof p) {
+    if (p.authorId != activeMember?.id) return;
+    data.proofs.removeWhere((x) => x.id == p.id);
+    commit();
+  }
+
+  /// Retira mis pruebas caducadas (el servidor hace lo mismo por su cuenta).
+  void purgeExpiredProofs({DateTime? now}) {
+    final before = data.proofs.length;
+    data.proofs.removeWhere((p) => p.authorId == activeMember?.id && p.expired(now));
+    if (data.proofs.length != before) commit();
   }
 
   List<(TaskItem, Completion)> get pendingReviews => [

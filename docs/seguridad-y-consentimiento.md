@@ -21,6 +21,16 @@ Ver [producto.md](producto.md): visibles de antemano, perdonables, sin efecto du
 - Notificaciones discretas (sin detalles en pantalla bloqueada) previstas para la fase de recordatorios.
 - Solo para mayores de 18 años.
 
-## Pruebas en foto y vídeo (fase 3)
+## Pruebas en foto (fase 3)
 
-Cifradas de extremo a extremo, con borrado automático (por defecto 24 h) y sin guardarse en la galería.
+- Quien guía marca qué tareas piden foto; siempre pasan por su revisión. Solo se hace con la cámara, no se elige de la galería.
+- **Cifrado de extremo a extremo:** la foto se cifra en el móvil (AES-256-GCM) y su clave se entrega a cada dispositivo con X25519. Cada dispositivo tiene su clave privada, que nunca sale de él; en el servidor solo hay claves públicas y datos que no puede abrir.
+- **Caducidad de 24 horas:** el servidor borra las claves de la foto (trabajo `expire-photo-proofs`, cada 10 minutos), así que ya no se puede abrir; la app elimina el archivo la siguiente vez que se abre. Quien la envió puede borrarla antes.
+- La app no la guarda en la galería y borra las copias temporales de la cámara.
+
+### Límites
+
+- No impide capturas de pantalla ni fotografiar la pantalla.
+- Las claves públicas se reparten a través del servidor y aún no se pueden verificar a mano: protege frente a quien lea la base de datos o los archivos, no frente a un servidor manipulado a propósito que añada una clave falsa.
+- Un dispositivo nuevo (o una reinstalación) no puede abrir fotos enviadas antes de tener su clave.
+- El vídeo queda pendiente.

@@ -115,6 +115,8 @@ class AppData {
     List<Scene>? scenes,
     List<GearItem>? gear,
     List<ChatMessage>? messages,
+    List<DeviceKey>? deviceKeys,
+    List<Proof>? proofs,
   })  : settings = settings ?? Settings(),
         members = members ?? [],
         tasks = tasks ?? [],
@@ -130,7 +132,9 @@ class AppData {
         consentAnswers = consentAnswers ?? {},
         scenes = scenes ?? [],
         gear = gear ?? [],
-        messages = messages ?? [];
+        messages = messages ?? [],
+        deviceKeys = deviceKeys ?? [],
+        proofs = proofs ?? [];
 
   /// Datos iniciales vacíos; las plantillas se crean en el idioma elegido al configurar.
   factory AppData.seeded() => AppData();
@@ -151,6 +155,8 @@ class AppData {
   List<Scene> scenes;
   List<GearItem> gear;
   List<ChatMessage> messages;
+  List<DeviceKey> deviceKeys;
+  List<Proof> proofs;
 
   Map<String, dynamic> toJson() => {
         'v': 1,
@@ -170,6 +176,8 @@ class AppData {
         'scenes': scenes.map((e) => e.toJson()).toList(),
         'gear': gear.map((e) => e.toJson()).toList(),
         'messages': messages.map((e) => e.toJson()).toList(),
+        'deviceKeys': deviceKeys.map((e) => e.toJson()).toList(),
+        'proofs': proofs.map((e) => e.toJson()).toList(),
       };
 
   factory AppData.fromJson(Map<String, dynamic> j) => AppData(
@@ -196,5 +204,7 @@ class AppData {
         scenes: jList(j, 'scenes', Scene.fromJson),
         gear: jList(j, 'gear', GearItem.fromJson),
         messages: jList(j, 'messages', ChatMessage.fromJson),
+        deviceKeys: jList(j, 'deviceKeys', DeviceKey.fromJson),
+        proofs: jList(j, 'proofs', Proof.fromJson),
       );
 }

@@ -5,6 +5,7 @@ import '../Models/util.dart';
 import '../Theme/app_theme.dart';
 import '../Widgets/app_scope.dart';
 import '../Widgets/form_sheet.dart';
+import '../Widgets/proof_flow.dart';
 import '../Widgets/task_image.dart';
 import '../l10n/l10n_x.dart';
 
@@ -36,6 +37,8 @@ class TaskTile extends StatelessWidget {
         : MaterialLocalizations.of(context).formatTimeOfDay(TimeOfDay.fromDateTime(deadline));
 
     final today = dateOnly(DateTime.now());
+    final proof = done == null ? null : app.proofOf(done);
+    final withCamera = task.requiresPhoto && task.assigneeId == app.activeMember?.id;
     final past = dateOnly(day).isBefore(today);
     final date = MaterialLocalizations.of(context).formatMediumDate(day);
     final dayText = past
@@ -74,12 +77,19 @@ class TaskTile extends StatelessWidget {
             if (deadline != null && done == null && !past)
               _Chip(overdue ? l.taskOverdue(deadlineText) : l.taskUntil(deadlineText),
                   overdue ? context.tones.red : context.tones.peach),
+            if (task.requiresPhoto && done == null) _Chip(l.tagPhoto, context.tones.mint),
             if (pending) _Chip(l.taskPendingApproval, context.tones.peach),
             if (missed) _Chip(l.taskMissed, context.tones.red),
           ]),
         ),
         // Pendiente = círculo vacío con borde (se puede pulsar); hecha = círculo relleno; en revisión = reloj.
-        trailing: done != null
+        trailing: proof != null
+            ? IconButton.filledTonal(
+                tooltip: l.proofView,
+                icon: Icon(pending ? Icons.hourglass_top_rounded : Icons.photo_rounded),
+                onPressed: () => showProof(context, proof, task.title),
+              )
+            : done != null
             ? SizedBox.square(
                 dimension: 40,
                 child: Center(
@@ -93,20 +103,24 @@ class TaskTile extends StatelessWidget {
             : past
                 ? null
                 : IconButton.outlined(
-                tooltip: l.markDone,
+                tooltip: withCamera ? l.proofTake : l.markDone,
                 style: IconButton.styleFrom(
                   foregroundColor: context.tones.accentText,
                   side: BorderSide(color: context.tones.accentText.withValues(alpha: 0.7), width: 2),
                   fixedSize: const Size(40, 40),
                 ),
-                icon: const Icon(Icons.check_rounded),
+                icon: Icon(withCamera ? Icons.photo_camera_rounded : Icons.check_rounded),
                 onPressed: () {
+                  if (withCamera) {
+                    sendProof(context, task, day);
+                    return;
+                  }
                   final err = app.completeTask(task, day: day);
                   if (err != null) {
                     context.showError(err);
                   } else {
                     final c = task.completionOn(day);
-                    toast(context, task.requiresApproval ? l.taskPendingApproval : l.taskDoneToast,
+                    toast(context, task.needsReview ? l.taskPendingApproval : l.taskDoneToast,
                         actionLabel: l.undo, onAction: c == null ? null : () => app.undoCompletion(task, c));
                   }
                 },

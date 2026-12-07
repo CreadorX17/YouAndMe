@@ -41,6 +41,7 @@ class TaskItem {
     this.proposed = false, // propuesta de quien obedece, pendiente del Dom
     this.dueDay,
     this.dueMinutes = -1,
+    this.requiresPhoto = false,
     DateTime? createdAt,
     List<Completion>? completions,
   })  : id = id ?? newId(),
@@ -63,11 +64,13 @@ class TaskItem {
   bool active;
   bool proposed;
   DateTime? dueDay;
+  bool requiresPhoto; // pide una foto como prueba (siempre se revisa)
   int dueMinutes; // hora límite del día en minutos desde medianoche (0–1439); -1 = sin hora límite
   final DateTime createdAt;
   List<Completion> completions;
 
   bool get mandatory => !extra;
+  bool get needsReview => requiresApproval || requiresPhoto;
   bool get hasDeadline => dueMinutes >= 0 && dueMinutes < 24 * 60;
 
   /// Momento exacto en que vence la tarea ese día, o null si no tiene hora límite.
@@ -151,6 +154,7 @@ class TaskItem {
         'proposed': proposed,
         'dueDay': dueDay?.toIso8601String(),
         'dueMinutes': dueMinutes,
+        'requiresPhoto': requiresPhoto,
         'createdAt': createdAt.toIso8601String(),
         'completions': completions.map((c) => c.toJson()).toList(),
       };
@@ -172,6 +176,7 @@ class TaskItem {
         proposed: jBool(j, 'proposed'),
         dueDay: jDateN(j, 'dueDay'),
         dueMinutes: jInt(j, 'dueMinutes', -1),
+        requiresPhoto: j['requiresPhoto'] == true,
         createdAt: jDate(j, 'createdAt'),
         completions: jList(j, 'completions', Completion.fromJson),
       );
@@ -594,4 +599,63 @@ class GearItem {
       notes: jStr(j, 'notes'),
       lastCleaned: jDateN(j, 'lastCleaned'),
       favorite: jBool(j, 'favorite'));
+}
+
+/// Clave pública de un dispositivo, para cifrar las pruebas que puede abrir.
+class DeviceKey {
+  DeviceKey({required this.id, required this.authorId, required this.deviceId, required this.publicKey});
+  final String id; // memberId:deviceId
+  final String authorId;
+  final String deviceId;
+  final String publicKey;
+
+  Map<String, dynamic> toJson() => {'id': id, 'authorId': authorId, 'deviceId': deviceId, 'publicKey': publicKey};
+  factory DeviceKey.fromJson(Map<String, dynamic> j) => DeviceKey(
+      id: jStr(j, 'id'), authorId: jStr(j, 'authorId'), deviceId: jStr(j, 'deviceId'), publicKey: jStr(j, 'publicKey'));
+}
+
+/// Prueba en foto de un cumplimiento. El archivo está cifrado y caduca a las 24 horas.
+class Proof {
+  Proof({
+    String? id,
+    required this.taskId,
+    this.completionId = '',
+    required this.authorId,
+    required this.path,
+    required this.keys,
+    DateTime? at,
+  })  : id = id ?? newId(),
+        at = at ?? DateTime.now();
+
+  static const lifetime = Duration(hours: 24);
+
+  final String id;
+  final String taskId;
+  String completionId;
+  final String authorId;
+  final String path;
+  final Map<String, Map<String, String>> keys;
+  final DateTime at;
+
+  bool expired([DateTime? now]) => (now ?? DateTime.now()).difference(at) >= lifetime;
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'taskId': taskId,
+        'completionId': completionId,
+        'authorId': authorId,
+        'path': path,
+        'keys': keys,
+        'at': at.toUtc().toIso8601String(),
+      };
+  factory Proof.fromJson(Map<String, dynamic> j) => Proof(
+      id: jStr(j, 'id'),
+      taskId: jStr(j, 'taskId'),
+      completionId: jStr(j, 'completionId'),
+      authorId: jStr(j, 'authorId'),
+      path: jStr(j, 'path'),
+      keys: {
+        for (final e in ((j['keys'] as Map?) ?? const {}).entries) '${e.key}': Map<String, String>.from(e.value as Map),
+      },
+      at: jDate(j, 'at'));
 }

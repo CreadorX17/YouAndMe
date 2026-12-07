@@ -10,6 +10,7 @@ import '../Theme/app_theme.dart';
 import '../Widgets/app_scope.dart';
 import '../Widgets/pet_switcher.dart';
 import '../Widgets/form_sheet.dart';
+import '../Widgets/proof_flow.dart';
 import '../l10n/l10n_x.dart';
 import 'task_tile.dart';
 
@@ -149,8 +150,13 @@ class _ReviewTab extends StatelessWidget {
         Card(
           child: ListTile(
             title: Text(t.title, style: const TextStyle(fontWeight: FontWeight.w800)),
-            subtitle: Text(l.reviewFrom(app.nameOf(t.assigneeId))),
+            subtitle: Text([
+              l.reviewFrom(app.nameOf(t.assigneeId)),
+              if (t.requiresPhoto && app.proofOf(c) == null) l.proofGone,
+            ].join(' · ')),
             trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+              if (app.proofOf(c) case final proof?)
+                IconButton.filledTonal(tooltip: l.proofView, icon: const Icon(Icons.photo_rounded), onPressed: () => showProof(context, proof, t.title)),
               IconButton(tooltip: l.reject, icon: const Icon(Icons.close_rounded), onPressed: () => app.reviewCompletion(t, c, false)),
               IconButton.filled(tooltip: l.approve, icon: const Icon(Icons.check_rounded), onPressed: () => app.reviewCompletion(t, c, true)),
             ]),
@@ -277,6 +283,8 @@ Future<void> editTask(BuildContext context, {TaskItem? task}) async {
       if (handler)
         FieldSpec('approval', l.taskRequiresApproval, FieldKind.switcher,
             initial: task?.requiresApproval ?? false, hint: l.taskRequiresApprovalHint),
+      if (handler)
+        FieldSpec('photo', l.taskRequiresPhoto, FieldKind.switcher, initial: task?.requiresPhoto ?? false, hint: l.taskRequiresPhotoHint),
       if (!handler) FieldSpec('note', '', FieldKind.switcher, initial: true, hint: l.taskProposeNote),
     ],
   );
@@ -323,6 +331,7 @@ Future<void> editTask(BuildContext context, {TaskItem? task}) async {
       extra: extra,
       penalty: penalty,
       requiresApproval: handler ? r['approval'] == true : false,
+      requiresPhoto: handler && r['photo'] == true,
       dueDay: recurrence == 'once' ? dateOnly(dueDay) : null,
       dueMinutes: dueMinutes,
     ));
@@ -341,6 +350,7 @@ Future<void> editTask(BuildContext context, {TaskItem? task}) async {
       ..extra = extra
       ..penalty = penalty
       ..requiresApproval = r['approval'] == true
+      ..requiresPhoto = handler ? r['photo'] == true : task.requiresPhoto
       ..dueMinutes = dueMinutes;
     task.dueDay = recurrence == 'once' ? dateOnly(dueDay) : task.dueDay;
     app.commit();

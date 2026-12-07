@@ -1870,6 +1870,63 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get taskRequiresPhoto => 'Ask for a photo as proof';
+
+  @override
+  String get taskRequiresPhotoHint =>
+      'Sent encrypted, deleted after 24 hours, and you approve it.';
+
+  @override
+  String get tagPhoto => 'Photo needed';
+
+  @override
+  String get proofTake => 'Take the proof photo';
+
+  @override
+  String get proofSendTitle => 'Send this photo?';
+
+  @override
+  String get proofPrivacyNote =>
+      'It is encrypted: only your devices can open it. It is deleted after 24 hours and the app does not save it to the gallery. Whoever sees it could still take a screenshot.';
+
+  @override
+  String get proofSend => 'Send';
+
+  @override
+  String get proofSending => 'Encrypting and sending…';
+
+  @override
+  String get proofSent => 'Photo sent, waiting for review';
+
+  @override
+  String get proofSendError => 'Could not send. Check your connection.';
+
+  @override
+  String get proofCameraError => 'Could not open the camera';
+
+  @override
+  String get proofNoRecipient =>
+      'Your partner needs to open the updated app (online) before they can receive photos.';
+
+  @override
+  String get proofView => 'View photo';
+
+  @override
+  String get proofDelete => 'Delete photo';
+
+  @override
+  String get proofClose => 'Close';
+
+  @override
+  String get proofGone => 'Photo deleted or expired';
+
+  @override
+  String get proofNotForDevice => 'This photo cannot be opened on this device.';
+
+  @override
+  String get proofLoadError => 'Could not load the photo';
+
+  @override
   String taskUntil(String time) {
     return 'Until $time';
   }
