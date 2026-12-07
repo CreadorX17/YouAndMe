@@ -1939,6 +1939,21 @@ class AppLocalizationsEs extends AppLocalizations {
       'No se pudieron activar. Revisa el permiso de notificaciones y la conexión.';
 
   @override
+  String get rewardEmoji => 'Emoji';
+
+  @override
+  String get rewardEmojiOther => 'O escribe cualquier otro';
+
+  @override
+  String get editReward => 'Editar premio';
+
+  @override
+  String get editConsequence => 'Editar consecuencia';
+
+  @override
+  String get consAgreeAgain => 'Como cambió, tiene que volver a aceptarse.';
+
+  @override
   String taskUntil(String time) {
     return 'Hasta las $time';
   }

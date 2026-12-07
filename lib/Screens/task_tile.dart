@@ -8,6 +8,7 @@ import '../Widgets/form_sheet.dart';
 import '../Widgets/proof_flow.dart';
 import '../Widgets/task_image.dart';
 import '../l10n/l10n_x.dart';
+import 'tasks_screen.dart';
 
 /// Fila de una tarea del día con su estado y el botón para marcarla.
 class TaskTile extends StatelessWidget {
@@ -49,8 +50,12 @@ class TaskTile extends StatelessWidget {
                 ? l.dueTomorrow
                 : l.dueOnDate(date);
 
+    // Quien guía puede cambiar cualquier tarea desde donde la vea.
+    final edit = app.activeIsHandler ? () => editTask(context, task: task) : null;
+
     return Card(
       child: ListTile(
+        onTap: edit,
         contentPadding: const EdgeInsets.fromLTRB(16, 8, 12, 8),
         leading: task.imagePath.isEmpty
             ? null
@@ -83,48 +88,50 @@ class TaskTile extends StatelessWidget {
           ]),
         ),
         // Pendiente = círculo vacío con borde (se puede pulsar); hecha = círculo relleno; en revisión = reloj.
-        trailing: proof != null
-            ? IconButton.filledTonal(
-                tooltip: l.proofView,
-                icon: Icon(pending ? Icons.hourglass_top_rounded : Icons.photo_rounded),
-                onPressed: () => showProof(context, proof, task.title),
-              )
-            : done != null
-            ? SizedBox.square(
-                dimension: 40,
-                child: Center(
-                  child: pending
-                      ? Icon(Icons.hourglass_top_rounded,
-                          size: 28, color: context.tones.accentText, semanticLabel: l.taskPendingApproval)
-                      : Icon(Icons.check_circle_rounded,
-                          size: 32, color: context.scheme.primary, semanticLabel: l.taskDoneToast),
-                ),
-              )
-            : past
-                ? null
-                : IconButton.outlined(
-                tooltip: withCamera ? l.proofTake : l.markDone,
-                style: IconButton.styleFrom(
-                  foregroundColor: context.tones.accentText,
-                  side: BorderSide(color: context.tones.accentText.withValues(alpha: 0.7), width: 2),
-                  fixedSize: const Size(40, 40),
-                ),
-                icon: Icon(withCamera ? Icons.photo_camera_rounded : Icons.check_rounded),
-                onPressed: () {
-                  if (withCamera) {
-                    sendProof(context, task, day);
-                    return;
-                  }
-                  final err = app.completeTask(task, day: day);
-                  if (err != null) {
-                    context.showError(err);
-                  } else {
-                    final c = task.completionOn(day);
-                    toast(context, task.needsReview ? l.taskPendingApproval : l.taskDoneToast,
-                        actionLabel: l.undo, onAction: c == null ? null : () => app.undoCompletion(task, c));
-                  }
-                },
+        trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+          if (edit != null) IconButton(tooltip: l.edit, icon: const Icon(Icons.edit_outlined), onPressed: edit),
+          if (proof != null)
+            IconButton.filledTonal(
+              tooltip: l.proofView,
+              icon: Icon(pending ? Icons.hourglass_top_rounded : Icons.photo_rounded),
+              onPressed: () => showProof(context, proof, task.title),
+            )
+          else if (done != null)
+            SizedBox.square(
+              dimension: 40,
+              child: Center(
+                child: pending
+                    ? Icon(Icons.hourglass_top_rounded,
+                        size: 28, color: context.tones.accentText, semanticLabel: l.taskPendingApproval)
+                    : Icon(Icons.check_circle_rounded,
+                        size: 32, color: context.scheme.primary, semanticLabel: l.taskDoneToast),
               ),
+            )
+          else if (!past)
+            IconButton.outlined(
+              tooltip: withCamera ? l.proofTake : l.markDone,
+              style: IconButton.styleFrom(
+                foregroundColor: context.tones.accentText,
+                side: BorderSide(color: context.tones.accentText.withValues(alpha: 0.7), width: 2),
+                fixedSize: const Size(40, 40),
+              ),
+              icon: Icon(withCamera ? Icons.photo_camera_rounded : Icons.check_rounded),
+              onPressed: () {
+                if (withCamera) {
+                  sendProof(context, task, day);
+                  return;
+                }
+                final err = app.completeTask(task, day: day);
+                if (err != null) {
+                  context.showError(err);
+                } else {
+                  final c = task.completionOn(day);
+                  toast(context, task.needsReview ? l.taskPendingApproval : l.taskDoneToast,
+                      actionLabel: l.undo, onAction: c == null ? null : () => app.undoCompletion(task, c));
+                }
+              },
+            ),
+        ]),
       ),
     );
   }

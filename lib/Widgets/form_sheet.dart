@@ -13,7 +13,7 @@ class Opt {
   final String value, label;
 }
 
-enum FieldKind { text, multiline, number, choice, switcher, chips, tags, date, time, image }
+enum FieldKind { text, multiline, number, choice, switcher, chips, tags, date, time, image, emoji }
 
 class FieldSpec {
   const FieldSpec(
@@ -81,6 +81,7 @@ class _FormSheetState extends State<_FormSheet> {
         case FieldKind.text:
         case FieldKind.multiline:
         case FieldKind.number:
+        case FieldKind.emoji:
           ctrls[f.key] = TextEditingController(text: f.initial?.toString() ?? '');
         case FieldKind.tags:
           ctrls[f.key] = TextEditingController(text: ((f.initial as List?) ?? const []).join(', '));
@@ -133,6 +134,10 @@ class _FormSheetState extends State<_FormSheet> {
           out[f.key] = t;
         case FieldKind.number:
           out[f.key] = int.tryParse(ctrls[f.key]!.text.trim()) ?? 0;
+        case FieldKind.emoji:
+          // Un solo símbolo; si se deja vacío se mantiene el que había.
+          final e = ctrls[f.key]!.text.trim();
+          out[f.key] = e.isEmpty ? (f.initial?.toString() ?? '') : e.characters.first;
         case FieldKind.tags:
           out[f.key] = ctrls[f.key]!
               .text
@@ -284,6 +289,28 @@ class _FormSheetState extends State<_FormSheet> {
         ]);
       case FieldKind.image:
         return _imageField(f);
+      case FieldKind.emoji:
+        final ctrl = ctrls[f.key]!;
+        return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(f.label, style: Theme.of(context).textTheme.labelLarge),
+          const SizedBox(height: 6),
+          Wrap(spacing: 4, runSpacing: 4, children: [
+            for (final o in f.options)
+              ChoiceChip(
+                label: Text(o.value, style: const TextStyle(fontSize: 20)),
+                tooltip: o.label,
+                showCheckmark: false,
+                selected: ctrl.text == o.value,
+                onSelected: (_) => setState(() => ctrl.text = o.value),
+              ),
+          ]),
+          const SizedBox(height: 8),
+          TextField(
+            controller: ctrl,
+            onChanged: (_) => setState(() {}),
+            decoration: InputDecoration(labelText: f.hint),
+          ),
+        ]);
       case FieldKind.date:
         final d = values[f.key] as DateTime?;
         return ListTile(

@@ -60,6 +60,27 @@ Future<void> addConsequence(BuildContext context, {String title = ''}) async {
   if (!handler) toast(context, l.rewardSuggested);
 }
 
+/// Quien guía cambia o borra una consecuencia.
+Future<void> editConsequence(BuildContext context, Consequence c) async {
+  final l = context.l;
+  final app = context.appRead;
+  final r = await showFormSheet(context, title: l.editConsequence, canDelete: true, fields: [
+    FieldSpec('title', l.consTitleField, FieldKind.text, initial: c.title, required: true),
+    FieldSpec('description', l.consDescField, FieldKind.multiline, initial: c.description),
+    FieldSpec('penalty', l.consPenaltyField, FieldKind.number, initial: c.penalty),
+    FieldSpec('intensity', l.consIntensityField, FieldKind.choice,
+        initial: '${c.intensity}', options: [for (var i = 1; i <= 3; i++) Opt('$i', _intensity(l, i))]),
+  ]);
+  if (r == null) return;
+  if (r[deleteKey] == true) return app.deleteConsequence(c.id);
+  final revoked = app.editConsequence(c,
+      title: r['title'] as String,
+      description: r['description'] as String,
+      penalty: (r['penalty'] as int).clamp(0, 9999),
+      intensity: int.parse(r['intensity'] as String));
+  if (revoked && context.mounted) toast(context, l.consAgreeAgain);
+}
+
 class _Agreed extends StatelessWidget {
   const _Agreed();
 
@@ -108,8 +129,9 @@ class _Agreed extends StatelessWidget {
                     child: Text(c.agreedBy.contains(me.id) ? l.consRevoke : l.consAgree),
                   ),
                 const Spacer(),
+                if (app.activeIsHandler)
+                  IconButton(tooltip: l.edit, icon: const Icon(Icons.edit_outlined), onPressed: () => editConsequence(context, c)),
                 if (app.activeIsHandler && target != null) ...[
-                  IconButton(tooltip: l.delete, icon: const Icon(Icons.delete_outline), onPressed: () => app.deleteConsequence(c.id)),
                   FilledButton(
                     onPressed: () async {
                       final ok = await confirm(context, l.consApplyConfirmTitle, l.consApplyConfirmBody, ok: l.consApply);
