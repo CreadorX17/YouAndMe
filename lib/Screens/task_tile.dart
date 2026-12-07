@@ -75,7 +75,9 @@ class TaskTile extends StatelessWidget {
                 decoration: done != null && !pending ? TextDecoration.lineThrough : null)),
         subtitle: Padding(
           padding: const EdgeInsets.only(top: 6),
-          child: Wrap(spacing: 6, runSpacing: 4, children: [
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            if (task.description.isNotEmpty) Padding(padding: const EdgeInsets.only(bottom: 6), child: Text(task.description)),
+            Wrap(spacing: 6, runSpacing: 4, children: [
             _Chip(tag, tone),
             _Chip(l.ptsPlus(task.points, unit), context.tones.yellow),
             if (showDay) _Chip(dayText, past && done == null ? context.tones.red : context.tones.peach),
@@ -85,6 +87,7 @@ class TaskTile extends StatelessWidget {
             if (task.requiresPhoto && done == null) _Chip(l.tagPhoto, context.tones.mint),
             if (pending) _Chip(l.taskPendingApproval, context.tones.peach),
             if (missed) _Chip(l.taskMissed, context.tones.red),
+            ]),
           ]),
         ),
         // Pendiente = círculo vacío con borde (se puede pulsar); hecha = círculo relleno; en revisión = reloj.

@@ -110,6 +110,7 @@ class _AllTab extends StatelessWidget {
             child: ListTile(
               title: Text(t.title, style: const TextStyle(fontWeight: FontWeight.w800)),
               subtitle: Text([
+                if (t.description.isNotEmpty) '${t.description}\n',
                 t.extra ? l.kindExtra : l.kindMandatory,
                 categoryLabel(l, t.category),
                 l.ptsPlus(t.points, unit),
@@ -118,7 +119,7 @@ class _AllTab extends StatelessWidget {
                 if (t.hasDeadline)
                   l.taskUntil(MaterialLocalizations.of(context)
                       .formatTimeOfDay(TimeOfDay.fromDateTime(t.deadlineOn(today)!))),
-              ].join(' · ')),
+              ].join(' · ').replaceFirst('\n · ', '\n')),
               trailing: app.activeIsHandler ? const Icon(Icons.edit_outlined) : null,
               onTap: app.activeIsHandler ? () => editTask(context, task: t) : null,
             ),
