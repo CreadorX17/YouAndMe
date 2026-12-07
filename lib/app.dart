@@ -11,6 +11,7 @@ import 'Navigation/app_router.dart';
 import 'Navigation/web_frame.dart';
 import 'Services/dynamics_service.dart';
 import 'Services/proof_service.dart';
+import 'Services/push_service.dart';
 import 'Services/sync_engine.dart';
 import 'Services/task_image_service.dart';
 import 'Screens/lock_screen.dart';
@@ -18,13 +19,14 @@ import 'Theme/app_theme.dart';
 import 'l10n/app_localizations.dart';
 
 class YouAndMeApp extends StatefulWidget {
-  const YouAndMeApp({super.key, required this.controller, required this.auth, required this.dynamics, required this.sync, this.images, this.proofs, this.watchDeadlines = false});
+  const YouAndMeApp({super.key, required this.controller, required this.auth, required this.dynamics, required this.sync, this.images, this.proofs, this.push, this.watchDeadlines = false});
   final AppController controller;
   final AuthController auth;
   final DynamicsService dynamics;
   final SyncEngine sync;
   final TaskImageService? images;
   final ProofKit? proofs;
+  final PushService? push;
 
   /// Revisa cada medio minuto si venció algún plazo con hora límite (las pruebas lo dejan apagado).
   final bool watchDeadlines;
@@ -37,6 +39,23 @@ class _YouAndMeAppState extends State<YouAndMeApp> with WidgetsBindingObserver {
   late final GoRouter _router = buildRouter(widget.controller, widget.auth);
   Timer? _deadlineTimer;
   late final ProofKit _proofs = widget.proofs ?? ProofKit(OfflineProofStorage());
+
+  late final PushService _push = widget.push ?? NoPushService();
+  String _pushRegistered = '';
+
+  /// Mantiene el registro de avisos al día (dinámica o idioma nuevos), si se activaron.
+  void _refreshPush() {
+    final s = widget.controller.settings;
+    if (!_push.available || !s.push || s.dynamicId.isEmpty) {
+      _pushRegistered = '';
+      return;
+    }
+    final locale = widget.controller.localeCode ?? WidgetsBinding.instance.platformDispatcher.locale.languageCode;
+    final wanted = '${s.dynamicId}:$locale';
+    if (wanted == _pushRegistered) return;
+    _pushRegistered = wanted;
+    unawaited(_push.enable(s.dynamicId, locale));
+  }
 
   /// Publica la clave de este dispositivo en cuanto hay pareja.
   void _publishKey() {
@@ -57,6 +76,8 @@ class _YouAndMeAppState extends State<YouAndMeApp> with WidgetsBindingObserver {
     if (images != null) widget.controller.onImageOrphaned = images.remove;
     widget.sync.start();
     widget.controller.addListener(_publishKey);
+    widget.controller.addListener(_refreshPush);
+    _refreshPush();
     _publishKey();
     _cleanProofs();
     if (widget.watchDeadlines) {
@@ -69,6 +90,7 @@ class _YouAndMeAppState extends State<YouAndMeApp> with WidgetsBindingObserver {
     WidgetsBinding.instance.removeObserver(this);
     _deadlineTimer?.cancel();
     widget.controller.removeListener(_publishKey);
+    widget.controller.removeListener(_refreshPush);
     _router.dispose();
     super.dispose();
   }
@@ -94,6 +116,7 @@ class _YouAndMeAppState extends State<YouAndMeApp> with WidgetsBindingObserver {
         Provider<TaskImageService>.value(value: widget.images ?? OfflineTaskImageService()),
         ChangeNotifierProvider.value(value: widget.sync),
         Provider<ProofKit>.value(value: _proofs),
+        Provider<PushService>.value(value: _push),
       ],
       child: Consumer<AppController>(builder: (context, c, _) {
         final seed = c.settings.seed;

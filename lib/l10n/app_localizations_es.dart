@@ -1928,6 +1928,17 @@ class AppLocalizationsEs extends AppLocalizations {
   String get proofLoadError => 'No se pudo cargar la foto';
 
   @override
+  String get pushTitle => 'Avisos en este móvil';
+
+  @override
+  String get pushSubtitle =>
+      'Mensajes, tareas nuevas y cosas por revisar. El aviso nunca muestra el contenido.';
+
+  @override
+  String get pushFailed =>
+      'No se pudieron activar. Revisa el permiso de notificaciones y la conexión.';
+
+  @override
   String taskUntil(String time) {
     return 'Hasta las $time';
   }

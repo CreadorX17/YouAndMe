@@ -1927,6 +1927,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get proofLoadError => 'Could not load the photo';
 
   @override
+  String get pushTitle => 'Notifications on this phone';
+
+  @override
+  String get pushSubtitle =>
+      'Messages, new tasks and things to review. The notification never shows the content.';
+
+  @override
+  String get pushFailed =>
+      'Could not turn them on. Check the notification permission and your connection.';
+
+  @override
   String taskUntil(String time) {
     return 'Until $time';
   }

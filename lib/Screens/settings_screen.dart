@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 import '../Controllers/auth_controller.dart';
 import '../Models/presets.dart';
 import '../Services/dynamics_service.dart';
+import '../Services/push_service.dart';
 import '../Services/sync_engine.dart';
 import '../Theme/app_theme.dart';
 import '../Widgets/app_scope.dart';
@@ -26,6 +27,31 @@ class SettingsScreen extends StatelessWidget {
         'sky' => l.palette_sky,
         _ => l.palette_butter,
       };
+
+  Future<void> _signOut(BuildContext context) async {
+    final auth = context.read<AuthController>();
+    // sin sesión no se podría dar de baja el dispositivo
+    if (context.appRead.settings.push) await context.read<PushService>().disable();
+    await auth.signOut();
+  }
+
+  Future<void> _setPush(BuildContext context, bool on) async {
+    final app = context.appRead;
+    final push = context.read<PushService>();
+    final l = context.l;
+    if (!on) {
+      app.settings.push = false;
+      app.commit();
+      return push.disable();
+    }
+    final locale = app.localeCode ?? Localizations.localeOf(context).languageCode;
+    if (!await push.enable(app.settings.dynamicId, locale)) {
+      if (context.mounted) toast(context, l.pushFailed);
+      return;
+    }
+    app.settings.push = true;
+    app.commit();
+  }
 
   String _myRole(BuildContext context) => context.appRead.activeIsHandler ? 'handler' : 'pet';
 
@@ -85,6 +111,9 @@ class SettingsScreen extends StatelessWidget {
     });
   }
 
+  /// Las pantallas probadas sueltas no traen el servicio: se tratan como sin avisos.
+  bool _pushAvailable(BuildContext context) => context.read<PushService?>()?.available ?? false;
+
   @override
   Widget build(BuildContext context) {
     final l = context.l;
@@ -102,7 +131,7 @@ class SettingsScreen extends StatelessWidget {
         ListTile(
           leading: const Icon(Icons.account_circle_outlined),
           title: Text(l.signedInAs(context.watch<AuthController>().email ?? '')),
-          trailing: TextButton(onPressed: () => context.read<AuthController>().signOut(), child: Text(l.signOut)),
+          trailing: TextButton(onPressed: () => _signOut(context), child: Text(l.signOut)),
         ),
         title(l.dynamicSection),
         if (s.dynamicId.isEmpty)
@@ -118,6 +147,14 @@ class SettingsScreen extends StatelessWidget {
             title: Text(l.dynamicLinked),
           ),
           _SyncTile(),
+          if (_pushAvailable(context))
+            SwitchListTile(
+              secondary: const Icon(Icons.notifications_outlined),
+              title: Text(l.pushTitle),
+              subtitle: Text(l.pushSubtitle),
+              value: s.push,
+              onChanged: (v) => _setPush(context, v),
+            ),
           ListTile(
             leading: const Icon(Icons.person_add_alt_1_rounded),
             title: Text(l.inviteTitle),
