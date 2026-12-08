@@ -903,6 +903,28 @@ class AppLocalizationsEn extends AppLocalizations {
       'Careful: this photo will also go to an unverified device. Check Settings → Verify keys.';
 
   @override
+  String get checkinMine => 'Mine';
+
+  @override
+  String get checkinSharedNote => 'Your handler can see your check-ins.';
+
+  @override
+  String checkinSubEmpty(String name) {
+    return '$name has not checked in yet.';
+  }
+
+  @override
+  String homeSubMood(String name) {
+    return 'How $name is doing';
+  }
+
+  @override
+  String get homeSeeCheckins => 'See check-ins';
+
+  @override
+  String get homeSeeStats => 'See stats';
+
+  @override
   String get pinTitle => 'PIN lock';
 
   @override

@@ -19,6 +19,7 @@ Ver [producto.md](producto.md): visibles de antemano, perdonables, sin efecto du
 - Bloqueo con PIN. El PIN se guarda con sal + SHA-256 y **no** viaja en las copias exportadas.
 - Huella o rostro al abrir y al volver a la app (Android, opcional, por dispositivo). La app solo recibe sí o no. Si hay PIN, es la alternativa; si no, vale el bloqueo del móvil. Salir un momento a la cámara o la galería no bloquea (límite: 2 minutos).
 - En Android la lista de apps recientes no muestra el contenido. Desde Android 13 las capturas siguen funcionando (y al abrir recientes desde dentro de la app, la tarjeta aún se ve en ese momento); en versiones anteriores quedan bloqueadas.
+- Quien guía ve las estadísticas y los check-ins de su sub (incluida la nota); la pantalla de check-in se lo recuerda a quien lo escribe. El diario privado sigue sin verse.
 - Permisos de Android: internet; avisos (se piden al activarlos) y biometría. La cámara y la galería se abren con las apps del sistema, así que no se piden esos permisos.
 - Sin analíticas ni anuncios; los datos viven en el dispositivo hasta la fase de sincronización.
 - Notificaciones discretas (sin detalles en pantalla bloqueada) previstas para la fase de recordatorios.

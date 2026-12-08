@@ -10,6 +10,7 @@ import '../Widgets/pet_switcher.dart';
 import '../Widgets/profile_menu.dart';
 import '../Widgets/star_badge.dart';
 import '../l10n/l10n_x.dart';
+import 'checkin_screen.dart';
 import 'task_tile.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -62,6 +63,8 @@ class HomeScreen extends StatelessWidget {
             ),
           )
         : null;
+    final watched = app.watchedSub;
+    final subCard = watched == null ? null : _SubCard(subId: watched.id);
     final todayList = <Widget>[
       _SectionTitle(l.homeRituals, action: l.homeSeeAll, onAction: () => context.go(Routes.tasks)),
       if (tasks.isEmpty && extras.isEmpty) Padding(padding: const EdgeInsets.all(20), child: Text(l.homeNothingToday)),
@@ -77,11 +80,47 @@ class HomeScreen extends StatelessWidget {
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Expanded(flex: 5, child: Column(children: todayList)),
           const SizedBox(width: 16),
-          Expanded(flex: 3, child: Column(children: [balance, ?inbox])),
+          Expanded(flex: 3, child: Column(children: [balance, ?inbox, ?subCard])),
         ]),
       ]);
     }
-    return ListView(padding: pagePad(context, bottom: 24), children: [header, balance, ?inbox, ...todayList]);
+    return ListView(padding: pagePad(context, bottom: 24), children: [header, balance, ?inbox, ?subCard, ...todayList]);
+  }
+}
+
+/// Para quien guía: cómo está su sub y acceso a su historial y estadísticas.
+class _SubCard extends StatelessWidget {
+  const _SubCard({required this.subId});
+  final String subId;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final app = context.app;
+    final latest = app.checkInsOf(subId).firstOrNull;
+    final name = app.nameOf(subId);
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      _SectionTitle(l.homeSubMood(name)),
+      if (latest == null)
+        Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: Text(l.checkinSubEmpty(name)))
+      else
+        CheckInCard(latest, onTap: () => context.push(Routes.checkin)),
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        child: Wrap(spacing: 8, children: [
+          TextButton.icon(
+            onPressed: () => context.push(Routes.checkin),
+            icon: const Icon(Icons.favorite_rounded),
+            label: Text(l.homeSeeCheckins),
+          ),
+          TextButton.icon(
+            onPressed: () => context.push(Routes.summary),
+            icon: const Icon(Icons.insights_rounded),
+            label: Text(l.homeSeeStats),
+          ),
+        ]),
+      ),
+    ]);
   }
 }
 

@@ -905,6 +905,28 @@ class AppLocalizationsEs extends AppLocalizations {
       'Ojo: la foto también irá a un dispositivo sin verificar. Revísalo en Ajustes → Verificar claves.';
 
   @override
+  String get checkinMine => 'Míos';
+
+  @override
+  String get checkinSharedNote => 'Quien te guía puede ver tus check-ins.';
+
+  @override
+  String checkinSubEmpty(String name) {
+    return '$name todavía no ha hecho ningún check-in.';
+  }
+
+  @override
+  String homeSubMood(String name) {
+    return 'Cómo está $name';
+  }
+
+  @override
+  String get homeSeeCheckins => 'Ver check-ins';
+
+  @override
+  String get homeSeeStats => 'Ver estadísticas';
+
+  @override
   String get pinTitle => 'Bloqueo con PIN';
 
   @override

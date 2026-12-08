@@ -1700,6 +1700,42 @@ abstract class AppLocalizations {
   /// **'Ojo: la foto también irá a un dispositivo sin verificar. Revísalo en Ajustes → Verificar claves.'**
   String get keysWarning;
 
+  /// No description provided for @checkinMine.
+  ///
+  /// In es, this message translates to:
+  /// **'Míos'**
+  String get checkinMine;
+
+  /// No description provided for @checkinSharedNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Quien te guía puede ver tus check-ins.'**
+  String get checkinSharedNote;
+
+  /// No description provided for @checkinSubEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'{name} todavía no ha hecho ningún check-in.'**
+  String checkinSubEmpty(String name);
+
+  /// No description provided for @homeSubMood.
+  ///
+  /// In es, this message translates to:
+  /// **'Cómo está {name}'**
+  String homeSubMood(String name);
+
+  /// No description provided for @homeSeeCheckins.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver check-ins'**
+  String get homeSeeCheckins;
+
+  /// No description provided for @homeSeeStats.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver estadísticas'**
+  String get homeSeeStats;
+
   /// No description provided for @pinTitle.
   ///
   /// In es, this message translates to:
