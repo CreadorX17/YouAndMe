@@ -35,9 +35,11 @@ class Settings {
     this.push = false,
     this.biometric = false,
     Map<String, String>? chatSeen,
+    Set<String>? trustedKeys,
   })  : modules = modules ?? moduleIds.toSet(),
         terms = terms ?? {},
-        chatSeen = chatSeen ?? {};
+        chatSeen = chatSeen ?? {},
+        trustedKeys = trustedKeys ?? {};
 
   String dynamicName;
   int seed;
@@ -56,6 +58,7 @@ class Settings {
   bool push; // avisos en este dispositivo (no se sincroniza)
   bool biometric; // pedir huella o rostro al abrir (de cada dispositivo)
   Map<String, String> chatSeen; // por persona: última vez que abrió el chat en este dispositivo (ISO; no se sincroniza)
+  Set<String> trustedKeys; // claves públicas comparadas en persona (de cada dispositivo)
   String dynamicId; // dinámica del servidor a la que está vinculada esta cuenta ('' = sin vincular)
 
   Map<String, dynamic> toJson() => {
@@ -79,6 +82,7 @@ class Settings {
         'push': push,
         'biometric': biometric,
         'chatSeen': chatSeen,
+        'trustedKeys': trustedKeys.toList(),
       };
 
   factory Settings.fromJson(Map<String, dynamic> j) => Settings(
@@ -102,6 +106,7 @@ class Settings {
         push: jBool(j, 'push'),
         biometric: jBool(j, 'biometric'),
         chatSeen: Map<String, String>.from((j['chatSeen'] as Map?) ?? const {}),
+        trustedKeys: jStrList(j, 'trustedKeys').toSet(),
       );
 }
 

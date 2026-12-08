@@ -859,6 +859,50 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lockTitle => 'YouAndMe is locked';
 
   @override
+  String get keysTitle => 'Verify keys';
+
+  @override
+  String get keysTileHint => 'Check that photos go to your partner\'s phone.';
+
+  @override
+  String get keysHint =>
+      'With both phones together, compare: the “This phone” code on one must match the one the other shows for it.';
+
+  @override
+  String get keysThisPhone => 'This phone';
+
+  @override
+  String get keysMyOther => 'Another device of yours';
+
+  @override
+  String keysOf(String name) {
+    return '$name\'s device';
+  }
+
+  @override
+  String get keysNone =>
+      'No other devices yet. Your partner needs to open the linked app.';
+
+  @override
+  String get keysVerified => 'Verified';
+
+  @override
+  String get keysUnverified => 'Not verified';
+
+  @override
+  String get keysMatch => 'The code matches';
+
+  @override
+  String get keysUnverify => 'Remove verification';
+
+  @override
+  String get keysRemoveDevice => 'I no longer use it';
+
+  @override
+  String get keysWarning =>
+      'Careful: this photo will also go to an unverified device. Check Settings → Verify keys.';
+
+  @override
   String get pinTitle => 'PIN lock';
 
   @override

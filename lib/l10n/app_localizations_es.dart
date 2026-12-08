@@ -860,6 +860,51 @@ class AppLocalizationsEs extends AppLocalizations {
   String get lockTitle => 'YouAndMe está bloqueada';
 
   @override
+  String get keysTitle => 'Verificar claves';
+
+  @override
+  String get keysTileHint =>
+      'Comprueba que las fotos van al móvil de tu pareja.';
+
+  @override
+  String get keysHint =>
+      'Con los dos móviles juntos, compara: el código de «Este móvil» en uno debe ser igual al que el otro muestra para él.';
+
+  @override
+  String get keysThisPhone => 'Este móvil';
+
+  @override
+  String get keysMyOther => 'Otro dispositivo tuyo';
+
+  @override
+  String keysOf(String name) {
+    return 'Dispositivo de $name';
+  }
+
+  @override
+  String get keysNone =>
+      'Todavía no hay otros dispositivos. Tu pareja tiene que abrir la app vinculada.';
+
+  @override
+  String get keysVerified => 'Verificado';
+
+  @override
+  String get keysUnverified => 'Sin verificar';
+
+  @override
+  String get keysMatch => 'El código coincide';
+
+  @override
+  String get keysUnverify => 'Quitar verificación';
+
+  @override
+  String get keysRemoveDevice => 'Ya no lo uso';
+
+  @override
+  String get keysWarning =>
+      'Ojo: la foto también irá a un dispositivo sin verificar. Revísalo en Ajustes → Verificar claves.';
+
+  @override
   String get pinTitle => 'Bloqueo con PIN';
 
   @override

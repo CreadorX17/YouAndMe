@@ -1622,6 +1622,84 @@ abstract class AppLocalizations {
   /// **'YouAndMe está bloqueada'**
   String get lockTitle;
 
+  /// No description provided for @keysTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Verificar claves'**
+  String get keysTitle;
+
+  /// No description provided for @keysTileHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Comprueba que las fotos van al móvil de tu pareja.'**
+  String get keysTileHint;
+
+  /// No description provided for @keysHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Con los dos móviles juntos, compara: el código de «Este móvil» en uno debe ser igual al que el otro muestra para él.'**
+  String get keysHint;
+
+  /// No description provided for @keysThisPhone.
+  ///
+  /// In es, this message translates to:
+  /// **'Este móvil'**
+  String get keysThisPhone;
+
+  /// No description provided for @keysMyOther.
+  ///
+  /// In es, this message translates to:
+  /// **'Otro dispositivo tuyo'**
+  String get keysMyOther;
+
+  /// No description provided for @keysOf.
+  ///
+  /// In es, this message translates to:
+  /// **'Dispositivo de {name}'**
+  String keysOf(String name);
+
+  /// No description provided for @keysNone.
+  ///
+  /// In es, this message translates to:
+  /// **'Todavía no hay otros dispositivos. Tu pareja tiene que abrir la app vinculada.'**
+  String get keysNone;
+
+  /// No description provided for @keysVerified.
+  ///
+  /// In es, this message translates to:
+  /// **'Verificado'**
+  String get keysVerified;
+
+  /// No description provided for @keysUnverified.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin verificar'**
+  String get keysUnverified;
+
+  /// No description provided for @keysMatch.
+  ///
+  /// In es, this message translates to:
+  /// **'El código coincide'**
+  String get keysMatch;
+
+  /// No description provided for @keysUnverify.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar verificación'**
+  String get keysUnverify;
+
+  /// No description provided for @keysRemoveDevice.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya no lo uso'**
+  String get keysRemoveDevice;
+
+  /// No description provided for @keysWarning.
+  ///
+  /// In es, this message translates to:
+  /// **'Ojo: la foto también irá a un dispositivo sin verificar. Revísalo en Ajustes → Verificar claves.'**
+  String get keysWarning;
+
   /// No description provided for @pinTitle.
   ///
   /// In es, this message translates to:

@@ -359,6 +359,23 @@ class AppController extends ChangeNotifier {
     commit();
   }
 
+  /// Borra la clave de un dispositivo propio que ya no se usa.
+  void removeDeviceKey(DeviceKey k) {
+    if (k.authorId != activeMember?.id) return;
+    data.deviceKeys.removeWhere((x) => x.id == k.id);
+    commit();
+  }
+
+  void setKeyTrusted(String publicKey, bool trusted) {
+    trusted ? settings.trustedKeys.add(publicKey) : settings.trustedKeys.remove(publicKey);
+    commit();
+  }
+
+  /// Solo avisa a quien ya usa la verificación: si algún destinatario no está comprobado.
+  bool hasUnverifiedRecipient(String thisDeviceKey) =>
+      settings.trustedKeys.isNotEmpty &&
+      proofRecipients().any((k) => k.publicKey != thisDeviceKey && !settings.trustedKeys.contains(k.publicKey));
+
   /// Dispositivos que podrán abrir una prueba mía: los míos y los de quien guía.
   List<DeviceKey> proofRecipients() {
     final me = activeMember?.id;
@@ -1013,7 +1030,8 @@ class AppController extends ChangeNotifier {
     final s = Map<String, dynamic>.from(m['settings'] as Map)
       ..['pinHash'] = null
       ..['pinSalt'] = null
-      ..['biometric'] = false;
+      ..['biometric'] = false
+      ..['trustedKeys'] = <String>[];
     m['settings'] = s;
     return const JsonEncoder.withIndent(' ').convert(m);
   }
@@ -1022,10 +1040,12 @@ class AppController extends ChangeNotifier {
     final parsed = AppData.fromJson(Map<String, dynamic>.from(jsonDecode(raw) as Map));
     final keepPin = (settings.pinHash, settings.pinSalt);
     final keepBiometric = settings.biometric;
+    final keepTrusted = settings.trustedKeys;
     data = parsed;
     data.settings.pinHash = keepPin.$1;
     data.settings.pinSalt = keepPin.$2;
     data.settings.biometric = keepBiometric;
+    data.settings.trustedKeys = keepTrusted;
     commit();
   }
 
