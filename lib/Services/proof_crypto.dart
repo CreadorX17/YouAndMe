@@ -14,6 +14,15 @@ class DeviceIdentity {
   final String publicKey; // base64
 }
 
+/// Código para comparar en persona: 30 cifras sacadas de la clave pública.
+Future<String> securityCode(String publicKey) async {
+  final hash = (await Sha256().hash(base64Decode(publicKey))).bytes;
+  return [
+    for (var i = 0; i < 30; i += 5)
+      (hash.sublist(i, i + 5).fold<int>(0, (n, b) => n * 256 + b) % 100000).toString().padLeft(5, '0'),
+  ].join(' ');
+}
+
 /// Foto cifrada lista para subir.
 class SealedProof {
   SealedProof(this.bytes, this.keys);

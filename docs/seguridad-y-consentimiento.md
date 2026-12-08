@@ -34,6 +34,6 @@ Ver [producto.md](producto.md): visibles de antemano, perdonables, sin efecto du
 ### Límites
 
 - No impide capturas de pantalla ni fotografiar la pantalla.
-- Las claves públicas se reparten a través del servidor y aún no se pueden verificar a mano: protege frente a quien lea la base de datos o los archivos, no frente a un servidor manipulado a propósito que añada una clave falsa.
+- Las claves públicas se reparten a través del servidor. Para descartar una clave falsa, en Ajustes → Verificar claves se comparan en persona los códigos de los dos móviles; lo verificado se guarda solo en el dispositivo y, desde entonces, se avisa antes de enviar una foto si hay un destinatario sin verificar. Quien no verifica confía en el servidor.
 - Un dispositivo nuevo (o una reinstalación) no puede abrir fotos enviadas antes de tener su clave.
 - El vídeo queda pendiente.

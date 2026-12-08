@@ -28,6 +28,8 @@ Future<void> sendProof(BuildContext context, TaskItem task, DateTime day) async 
   if (photo == null || !context.mounted) return;
 
   final bytes = photo;
+  final unverified = app.settings.trustedKeys.isNotEmpty && app.hasUnverifiedRecipient((await kit.crypto.identity()).publicKey);
+  if (!context.mounted) return;
   final ok = await showDialog<bool>(
     context: context,
     builder: (dialog) => AlertDialog(
@@ -43,6 +45,11 @@ Future<void> sendProof(BuildContext context, TaskItem task, DateTime day) async 
             ),
             const SizedBox(height: 12),
             Text(l.proofPrivacyNote),
+            if (unverified) ...[
+              const SizedBox(height: 12),
+              Text(l.keysWarning,
+                  style: TextStyle(color: Theme.of(dialog).colorScheme.error, fontWeight: FontWeight.w700)),
+            ],
           ]),
         ),
       ),

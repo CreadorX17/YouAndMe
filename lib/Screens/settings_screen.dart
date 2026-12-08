@@ -16,6 +16,7 @@ import '../Widgets/form_sheet.dart';
 import '../Widgets/pin_pad.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/l10n_x.dart';
+import 'keys_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -265,6 +266,13 @@ class SettingsScreen extends StatelessWidget {
           onTap: () => _setPin(context),
         ),
         const _BiometricTile(),
+        if (s.dynamicId.isNotEmpty)
+          ListTile(
+            leading: const Icon(Icons.verified_user_outlined),
+            title: Text(l.keysTitle),
+            subtitle: Text(l.keysTileHint),
+            onTap: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const KeysScreen())),
+          ),
         ListTile(
           leading: const Icon(Icons.record_voice_over_outlined),
           title: Text('${l.safewordRed} / ${l.safewordYellow}'),
