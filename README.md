@@ -9,7 +9,7 @@ App móvil para parejas y grupos que viven una dinámica BDSM, pensada para el *
 - **Android, web y PC** desde el mismo código. iPhone llegará como PWA.
 - **Solo para personas adultas.** La app pide confirmar la mayoría de edad al crear la cuenta.
 
-> Estado: uso personal en pruebas (versión 0.4). Funciona de principio a fin y ya está probada en dos móviles reales con sincronización.
+> Estado: uso personal en pruebas (versión 2.0). Las novedades están en [`docs/novedades-2.0.md`](docs/novedades-2.0.md).
 
 ## Qué incluye
 
@@ -24,6 +24,9 @@ App móvil para parejas y grupos que viven una dinámica BDSM, pensada para el *
 | **Check-in** | Ánimo, energía, estado mental y necesidades de cada día. |
 | **Diario** | Notas compartidas o privadas; se pueden editar y volver privadas. |
 | **Consentimiento y seguridad** | Temas con respuesta de cada persona, palabras de seguridad y un semáforo de pausa que frena el juego al instante. |
+| **Chat** | Mensajes entre quienes forman la dinámica y órdenes con hora límite. |
+| **Pruebas en foto** | Cifradas de extremo a extremo, con verificación de claves en persona. |
+| **Avisos y widgets** | Avisos sin contenido y nueve widgets de pantalla de inicio (Android). |
 | **Más** | Consecuencias, normas, escenas, accesorios, calendario y perfiles. |
 | **Ajustes** | Idioma, tema, tipografía, bloqueo con PIN, invitar a tu pareja, copia de seguridad y borrar la cuenta. |
 
@@ -101,7 +104,7 @@ Las reglas se pueden comprobar con los scripts de `supabase/tests/`.
 flutter build apk --release --split-per-abi --obfuscate --split-debug-info=../release/symbols
 ```
 
-Genera un APK por arquitectura (el de `arm64-v8a` sirve para casi todos los móviles actuales). Guarda la carpeta `symbols/` junto a cada versión: sirve para descifrar los errores del código ofuscado. El APK sale firmado con la clave de depuración, válido para instalarlo directamente pero **no para subirlo a Google Play**; para eso hay que crear una clave de firma propia.
+Genera un APK por arquitectura (el de `arm64-v8a` sirve para casi todos los móviles actuales). Guarda la carpeta `symbols/` junto a cada versión: sirve para descifrar los errores del código ofuscado. La firma y el resto del proceso están en [`docs/lanzamientos.md`](docs/lanzamientos.md).
 
 ## Privacidad y seguridad
 
@@ -121,9 +124,9 @@ Ramas pequeñas por tema, commits pequeños con prefijo (`feat:`, `fix:`, `test:
 
 ## Qué falta
 
-- Publicar la versión web (PWA) para iPhone y PC, y fijar el *Site URL* definitivo.
-- Icono propio de la app.
-- Juego a distancia: órdenes con plazo, pruebas en foto o vídeo y chat.
+- Avisos en web y iPhone.
+- Pruebas en vídeo.
+- Política de privacidad.
 - Perfil de mascota con dibujos.
 
 ## Licencias

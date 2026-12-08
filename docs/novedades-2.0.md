@@ -1,0 +1,28 @@
+# YouAndMe 2.0
+
+## Novedades
+
+- **Chat** entre quienes forman la dinámica.
+- **Órdenes con hora límite.** Quien obedece ve los plazos y puede marcar tareas por adelantado.
+- **Pruebas en foto**, cifradas de extremo a extremo, con verificación de claves en persona.
+- **Avisos en el móvil** (Android) que no muestran ningún contenido.
+- **Huella o rostro** al abrir la app y contenido oculto en las apps recientes.
+- **Quien guía** ve los check-ins y las estadísticas de su sub, y puede editar tareas, premios y consecuencias.
+- **Premios con emoji propio** y tareas con descripción.
+- **Nueve widgets** para la pantalla de inicio (Android), con vista previa en Más → Widgets.
+- Icono de la app más grande.
+
+## Qué archivo descargar
+
+| Archivo | Para |
+|---|---|
+| `YouAndMe-2.0-arm64.apk` | Casi todos los móviles |
+| `YouAndMe-2.0-arm32.apk` | Móviles antiguos |
+| `YouAndMe-2.0-x86_64.apk` | Emuladores |
+
+## Antes de instalar
+
+Si tienes una copia instalada anterior a la compilación 8 de la 1.0 (incluida la primera 1.0 publicada),
+**desinstálala una vez** antes de instalar esta: cambió la firma. Lo sincronizado sigue en tu cuenta. La clave
+de las pruebas en foto vive en el móvil, así que al desinstalar las fotos anteriores dejan de abrirse en él y
+hay que volver a verificar las claves.
