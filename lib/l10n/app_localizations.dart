@@ -1910,6 +1910,12 @@ abstract class AppLocalizations {
   /// **'Leer 20 minutos'**
   String get widgetSampleTask2;
 
+  /// No description provided for @widgetSampleTask3.
+  ///
+  /// In es, this message translates to:
+  /// **'Beber agua'**
+  String get widgetSampleTask3;
+
   /// No description provided for @widgetSampleReward.
   ///
   /// In es, this message translates to:
@@ -1921,6 +1927,66 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Cena especial'**
   String get widgetSampleScene;
+
+  /// No description provided for @widgetTask.
+  ///
+  /// In es, this message translates to:
+  /// **'Tarea'**
+  String get widgetTask;
+
+  /// No description provided for @widgetMore.
+  ///
+  /// In es, this message translates to:
+  /// **'+{n} más'**
+  String widgetMore(int n);
+
+  /// No description provided for @widgetToLevel.
+  ///
+  /// In es, this message translates to:
+  /// **'Faltan {n} para el nivel {level}'**
+  String widgetToLevel(int n, int level);
+
+  /// No description provided for @widgetEarnedToday.
+  ///
+  /// In es, this message translates to:
+  /// **'+{n} hoy'**
+  String widgetEarnedToday(int n);
+
+  /// No description provided for @widgetMood1.
+  ///
+  /// In es, this message translates to:
+  /// **'Muy mal'**
+  String get widgetMood1;
+
+  /// No description provided for @widgetMood2.
+  ///
+  /// In es, this message translates to:
+  /// **'Mal'**
+  String get widgetMood2;
+
+  /// No description provided for @widgetMood3.
+  ///
+  /// In es, this message translates to:
+  /// **'Regular'**
+  String get widgetMood3;
+
+  /// No description provided for @widgetMood4.
+  ///
+  /// In es, this message translates to:
+  /// **'Bien'**
+  String get widgetMood4;
+
+  /// No description provided for @widgetMood5.
+  ///
+  /// In es, this message translates to:
+  /// **'Muy bien'**
+  String get widgetMood5;
+
+  /// No description provided for @widgetMonths.
+  ///
+  /// In es, this message translates to:
+  /// **'ENE,FEB,MAR,ABR,MAY,JUN,JUL,AGO,SEP,OCT,NOV,DIC'**
+  String get widgetMonths;
 
   /// No description provided for @widgetsTitle.
   ///

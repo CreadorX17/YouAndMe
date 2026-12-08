@@ -5,15 +5,15 @@ uno con datos de ejemplo.
 
 | Widget | Qué muestra | Al tocar |
 |---|---|---|
-| Tareas | Pendientes y sus horas | Tareas |
-| Siguiente | Próxima tarea y cuenta atrás | Tareas |
-| Check-in | Cinco caritas | Check-in con ese ánimo |
-| Puntos | Saldo, nivel y progreso | Resumen |
-| Premio | Cuánto falta | Premios |
-| Tu sub (quien guía) | Último check-in del sub | Check-in |
+| Tareas | Las tres primeras de hoy con su hora, hechas tachadas, avance | Tareas |
+| Siguiente | Cuenta atrás, plazo y puntos que da | Tareas |
+| Check-in | Cinco caritas; marcada la de hoy | Check-in con ese ánimo |
+| Puntos | Saldo, nivel, lo que falta y gráfica de la semana | Resumen |
+| Premio | Emoji, porcentaje y cuánto falta | Premios |
+| Tu sub (quien guía) | Ánimo, energía y la semana | Check-in |
 | Por revisar (quien guía) | Tareas y propuestas en espera | Tareas |
-| Progreso | Obligatorias hechas | Tareas |
-| Cuenta atrás | Días para la próxima escena o tarea con fecha | Calendario |
+| Progreso | Anillo del día, semana y racha | Tareas |
+| Cuenta atrás | Hoja de calendario y días que faltan | Calendario |
 
 ## Privacidad
 
@@ -29,10 +29,11 @@ cuando la pareja cambia algo.
 
 ## Piezas
 
-- App: `lib/Services/home_widgets.dart` (calcula los textos) y `lib/Screens/widgets_screen.dart`.
-- Android: `Widgets.kt`, `res/layout/widget_*.xml`, `res/xml/widget_*.xml`.
+- App: `lib/Services/home_widgets.dart` (calcula los textos y cifras), `widget_samples.dart` (datos de
+  ejemplo) y `lib/Screens/widgets_screen.dart`.
+- Android: `Widgets.kt`, `WidgetArt.kt` (anillo, barras y puntos en un color, teñidos por el layout),
+  `res/layout/widget_*.xml`, `res/xml/widget_*.xml`.
+- Las vistas previas dentro de la app son el widget real pintado por Android con datos de ejemplo, así que
+  no hay un segundo diseño que mantener. Las del selector del sistema (`widget_preview_*.xml`) son fijas.
 
-Cada widget tiene su pastel y su icono, en claro y oscuro; en una fila baja deja solo título y dato principal.
-Los colores e iconos se repiten en `widgets_screen.dart` y en `res/`: si cambia uno, cambiar el otro.
-
-Solo Android (no web ni iPhone).
+En una fila baja cada widget deja solo título y dato principal. Solo Android (no web ni iPhone).

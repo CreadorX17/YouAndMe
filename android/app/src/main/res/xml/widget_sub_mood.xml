@@ -4,6 +4,7 @@
     android:previewLayout="@layout/widget_preview_sub_mood"
     android:minWidth="110dp"
     android:minHeight="110dp"
+    android:minResizeHeight="80dp"
     android:targetCellWidth="2"
     android:targetCellHeight="2"
     android:resizeMode="horizontal|vertical"

@@ -1,128 +1,222 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/widget_root"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@drawable/widget_bg_lilac"
-    android:orientation="vertical"
-    android:padding="10dp">
-    <LinearLayout
-        android:id="@+id/widget_header"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
-        <ImageView
-            android:layout_width="28dp"
-            android:layout_height="28dp"
-            android:background="@drawable/widget_badge"
-            android:importantForAccessibility="no"
-            android:padding="6dp"
-            android:src="@drawable/widget_ic_checkin"
-            android:tint="@color/widget_lilac_fg" />
-        <TextView
-            android:id="@+id/widget_title"
-            android:text="@string/widget_name_checkin"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:layout_weight="1"
-            android:ellipsize="end"
-            android:fontFamily="sans-serif-medium"
-            android:maxLines="1"
-            android:textColor="@color/widget_lilac_fg"
-            android:textSize="13sp" />
-    </LinearLayout>
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
-        <FrameLayout
-            android:id="@+id/mood1"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:contentDescription="@string/widget_mood_1">
-            <TextView
-                android:layout_width="42dp"
-                android:layout_height="42dp"
-                android:layout_gravity="center"
-                android:background="@drawable/widget_mood_bg_1"
-                android:gravity="center"
-                android:importantForAccessibility="no"
-                android:text="😞"
-                android:textColor="@color/widget_ink"
-                android:textSize="22dp" />
-        </FrameLayout>
-        <FrameLayout
-            android:id="@+id/mood2"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:contentDescription="@string/widget_mood_2">
-            <TextView
-                android:layout_width="42dp"
-                android:layout_height="42dp"
-                android:layout_gravity="center"
-                android:background="@drawable/widget_mood_bg_2"
-                android:gravity="center"
-                android:importantForAccessibility="no"
-                android:text="🙁"
-                android:textColor="@color/widget_ink"
-                android:textSize="22dp" />
-        </FrameLayout>
-        <FrameLayout
-            android:id="@+id/mood3"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:contentDescription="@string/widget_mood_3">
-            <TextView
-                android:layout_width="42dp"
-                android:layout_height="42dp"
-                android:layout_gravity="center"
-                android:background="@drawable/widget_mood_bg_3"
-                android:gravity="center"
-                android:importantForAccessibility="no"
-                android:text="😐"
-                android:textColor="@color/widget_ink"
-                android:textSize="22dp" />
-        </FrameLayout>
-        <FrameLayout
-            android:id="@+id/mood4"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:contentDescription="@string/widget_mood_4">
-            <TextView
-                android:layout_width="42dp"
-                android:layout_height="42dp"
-                android:layout_gravity="center"
-                android:background="@drawable/widget_mood_bg_4"
-                android:gravity="center"
-                android:importantForAccessibility="no"
-                android:text="🙂"
-                android:textColor="@color/widget_ink"
-                android:textSize="22dp" />
-        </FrameLayout>
-        <FrameLayout
-            android:id="@+id/mood5"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:contentDescription="@string/widget_mood_5">
-            <TextView
-                android:layout_width="42dp"
-                android:layout_height="42dp"
-                android:layout_gravity="center"
-                android:background="@drawable/widget_mood_bg_5"
-                android:gravity="center"
-                android:importantForAccessibility="no"
-                android:text="😄"
-                android:textColor="@color/widget_ink"
-                android:textSize="22dp" />
-        </FrameLayout>
-    </LinearLayout>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+android:id="@+id/widget_root"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
+android:background="@drawable/widget_bg_lilac">
+<LinearLayout
+android:id="@+id/widget_deco"
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:layout_gravity="bottom|end"
+android:layout_marginEnd="-8dp"
+android:layout_marginBottom="-10dp"
+android:orientation="vertical">
+<LinearLayout
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:orientation="horizontal"
+android:gravity="center_vertical">
+<ImageView
+android:layout_width="16dp"
+android:layout_height="16dp"
+android:tint="@color/widget_lilac_fg"
+android:alpha="0.16"
+android:layout_marginEnd="6dp"
+android:layout_marginBottom="20dp"
+android:importantForAccessibility="no"
+android:src="@drawable/widget_spark" />
+<ImageView
+android:layout_width="64dp"
+android:layout_height="64dp"
+android:tint="@color/widget_lilac_fg"
+android:alpha="0.09"
+android:rotation="-18"
+android:importantForAccessibility="no"
+android:src="@drawable/widget_paw" />
 </LinearLayout>
+</LinearLayout>
+<LinearLayout
+android:id="@+id/widget_content"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
+android:padding="10dp"
+android:orientation="vertical">
+<LinearLayout
+android:id="@+id/widget_header"
+android:layout_width="match_parent"
+android:layout_height="wrap_content"
+android:orientation="horizontal"
+android:gravity="center_vertical">
+<ImageView
+android:layout_width="28dp"
+android:layout_height="28dp"
+android:background="@drawable/widget_dot_lilac"
+android:padding="6dp"
+android:tint="@color/widget_lilac_bg"
+android:importantForAccessibility="no"
+android:src="@drawable/widget_ic_checkin" />
+<TextView
+android:id="@+id/widget_title"
+android:layout_width="0dp"
+android:layout_height="wrap_content"
+android:layout_weight="1"
+android:layout_marginStart="8dp"
+android:ellipsize="end"
+android:maxLines="1"
+android:textColor="@color/widget_lilac_fg"
+android:textSize="13sp"
+android:fontFamily="sans-serif-medium"
+android:textStyle="bold"
+android:text="@string/widget_name_checkin" />
+<TextView
+android:id="@+id/widget_chip"
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:background="@drawable/widget_pill"
+android:paddingStart="8dp"
+android:paddingEnd="8dp"
+android:paddingTop="3dp"
+android:paddingBottom="3dp"
+android:layout_marginStart="4dp"
+android:ellipsize="end"
+android:maxLines="1"
+android:textColor="@color/widget_lilac_fg"
+android:textSize="11sp"
+android:fontFamily="sans-serif-medium"
+android:textStyle="bold"
+android:text="✓ 10:15" />
+</LinearLayout>
+<LinearLayout
+android:layout_width="match_parent"
+android:layout_height="0dp"
+android:layout_weight="1"
+android:orientation="horizontal"
+android:gravity="center_vertical">
+<FrameLayout
+android:id="@+id/mood1"
+android:layout_width="0dp"
+android:layout_height="match_parent"
+android:layout_weight="1"
+android:contentDescription="@string/widget_mood_1">
+<ImageView
+android:id="@+id/mark1"
+android:layout_width="50dp"
+android:layout_height="50dp"
+android:layout_gravity="center"
+android:visibility="gone"
+android:importantForAccessibility="no"
+android:src="@drawable/widget_mark" />
+<TextView
+android:layout_width="42dp"
+android:layout_height="42dp"
+android:layout_gravity="center"
+android:background="@drawable/widget_mood_bg_1"
+android:gravity="center"
+android:importantForAccessibility="no"
+android:text="😞"
+android:textColor="@color/widget_ink"
+android:textSize="22dp" />
+</FrameLayout>
+<FrameLayout
+android:id="@+id/mood2"
+android:layout_width="0dp"
+android:layout_height="match_parent"
+android:layout_weight="1"
+android:contentDescription="@string/widget_mood_2">
+<ImageView
+android:id="@+id/mark2"
+android:layout_width="50dp"
+android:layout_height="50dp"
+android:layout_gravity="center"
+android:visibility="gone"
+android:importantForAccessibility="no"
+android:src="@drawable/widget_mark" />
+<TextView
+android:layout_width="42dp"
+android:layout_height="42dp"
+android:layout_gravity="center"
+android:background="@drawable/widget_mood_bg_2"
+android:gravity="center"
+android:importantForAccessibility="no"
+android:text="🙁"
+android:textColor="@color/widget_ink"
+android:textSize="22dp" />
+</FrameLayout>
+<FrameLayout
+android:id="@+id/mood3"
+android:layout_width="0dp"
+android:layout_height="match_parent"
+android:layout_weight="1"
+android:contentDescription="@string/widget_mood_3">
+<ImageView
+android:id="@+id/mark3"
+android:layout_width="50dp"
+android:layout_height="50dp"
+android:layout_gravity="center"
+android:visibility="gone"
+android:importantForAccessibility="no"
+android:src="@drawable/widget_mark" />
+<TextView
+android:layout_width="42dp"
+android:layout_height="42dp"
+android:layout_gravity="center"
+android:background="@drawable/widget_mood_bg_3"
+android:gravity="center"
+android:importantForAccessibility="no"
+android:text="😐"
+android:textColor="@color/widget_ink"
+android:textSize="22dp" />
+</FrameLayout>
+<FrameLayout
+android:id="@+id/mood4"
+android:layout_width="0dp"
+android:layout_height="match_parent"
+android:layout_weight="1"
+android:contentDescription="@string/widget_mood_4">
+<ImageView
+android:id="@+id/mark4"
+android:layout_width="50dp"
+android:layout_height="50dp"
+android:layout_gravity="center"
+android:importantForAccessibility="no"
+android:src="@drawable/widget_mark" />
+<TextView
+android:layout_width="42dp"
+android:layout_height="42dp"
+android:layout_gravity="center"
+android:background="@drawable/widget_mood_bg_4"
+android:gravity="center"
+android:importantForAccessibility="no"
+android:text="🙂"
+android:textColor="@color/widget_ink"
+android:textSize="22dp" />
+</FrameLayout>
+<FrameLayout
+android:id="@+id/mood5"
+android:layout_width="0dp"
+android:layout_height="match_parent"
+android:layout_weight="1"
+android:contentDescription="@string/widget_mood_5">
+<ImageView
+android:id="@+id/mark5"
+android:layout_width="50dp"
+android:layout_height="50dp"
+android:layout_gravity="center"
+android:visibility="gone"
+android:importantForAccessibility="no"
+android:src="@drawable/widget_mark" />
+<TextView
+android:layout_width="42dp"
+android:layout_height="42dp"
+android:layout_gravity="center"
+android:background="@drawable/widget_mood_bg_5"
+android:gravity="center"
+android:importantForAccessibility="no"
+android:text="😄"
+android:textColor="@color/widget_ink"
+android:textSize="22dp" />
+</FrameLayout>
+</LinearLayout>
+</LinearLayout>
+</FrameLayout>

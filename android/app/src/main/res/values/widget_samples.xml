@@ -1,12 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_sample_tasks">2 pending</string>
-    <string name="widget_sample_tasks_detail">Until 18:00\nUntil 21:00</string>
-    <string name="widget_sample_next">2 pending</string>
+    <string name="widget_sample_next">Make breakfast</string>
     <string name="widget_sample_next_detail">Until 18:00</string>
     <string name="widget_sample_level">Level 3</string>
-    <string name="widget_sample_reward">30 points to go</string>
-    <string name="widget_sample_mood">Energy 4/5</string>
-    <string name="widget_sample_review">To review</string>
+    <string name="widget_sample_to_level">40 to level 4</string>
+    <string name="widget_sample_today">+15 today</string>
+    <string name="widget_sample_prize">Movie night</string>
+    <string name="widget_sample_reward">30 to go</string>
+    <string name="widget_sample_energy">Energy</string>
+    <string name="widget_sample_review">1 to review</string>
+    <string name="widget_sample_proposal">1 proposal</string>
     <string name="widget_sample_countdown">In 5 days</string>
+    <string name="widget_sample_scene">Special dinner</string>
+    <string name="widget_sample_month">DEC</string>
+    <string name="widget_sample_task1">Make breakfast</string>
+    <string name="widget_sample_task2">Read for 20 minutes</string>
+    <string name="widget_sample_task3">Drink water</string>
 </resources>

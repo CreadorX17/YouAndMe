@@ -1016,10 +1016,49 @@ class AppLocalizationsEn extends AppLocalizations {
   String get widgetSampleTask2 => 'Read for 20 minutes';
 
   @override
+  String get widgetSampleTask3 => 'Drink water';
+
+  @override
   String get widgetSampleReward => 'Movie night';
 
   @override
   String get widgetSampleScene => 'Special dinner';
+
+  @override
+  String get widgetTask => 'Task';
+
+  @override
+  String widgetMore(int n) {
+    return '+$n more';
+  }
+
+  @override
+  String widgetToLevel(int n, int level) {
+    return '$n to level $level';
+  }
+
+  @override
+  String widgetEarnedToday(int n) {
+    return '+$n today';
+  }
+
+  @override
+  String get widgetMood1 => 'Very bad';
+
+  @override
+  String get widgetMood2 => 'Bad';
+
+  @override
+  String get widgetMood3 => 'So-so';
+
+  @override
+  String get widgetMood4 => 'Good';
+
+  @override
+  String get widgetMood5 => 'Very good';
+
+  @override
+  String get widgetMonths => 'JAN,FEB,MAR,APR,MAY,JUN,JUL,AUG,SEP,OCT,NOV,DEC';
 
   @override
   String get widgetsTitle => 'Widgets';
