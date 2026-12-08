@@ -925,6 +925,134 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeSeeStats => 'See stats';
 
   @override
+  String get widgetTasks => 'Today\'s tasks';
+
+  @override
+  String get widgetNext => 'Up next';
+
+  @override
+  String get widgetCheckin => 'How are you?';
+
+  @override
+  String get widgetPoints => 'Points';
+
+  @override
+  String get widgetReward => 'Next reward';
+
+  @override
+  String get widgetSubMood => 'How they are';
+
+  @override
+  String get widgetReview => 'To review';
+
+  @override
+  String get widgetProgress => 'Today\'s progress';
+
+  @override
+  String get widgetCountdown => 'Countdown';
+
+  @override
+  String get widgetOpen => 'Open YouAndMe';
+
+  @override
+  String get widgetStale => 'Open the app to see today';
+
+  @override
+  String widgetPending(int n) {
+    return 'Pending: $n';
+  }
+
+  @override
+  String get widgetAllDone => 'All done';
+
+  @override
+  String get widgetNoTasks => 'No tasks';
+
+  @override
+  String widgetUntil(String time) {
+    return 'Until $time';
+  }
+
+  @override
+  String get widgetNoDeadline => 'No deadline';
+
+  @override
+  String get widgetLate => 'Past the deadline';
+
+  @override
+  String get widgetNoRewards => 'No rewards yet';
+
+  @override
+  String get widgetRewardReady => 'Ready to redeem';
+
+  @override
+  String get widgetHandlerOnly => 'For the handler only';
+
+  @override
+  String get widgetNoCheckin => 'No check-ins yet';
+
+  @override
+  String get widgetNoEvents => 'Nothing on the calendar';
+
+  @override
+  String get widgetToday => 'Today';
+
+  @override
+  String get widgetTomorrow => 'Tomorrow';
+
+  @override
+  String get widgetInDays => 'In %d days';
+
+  @override
+  String get widgetDetailsTitle => 'Show details on widgets';
+
+  @override
+  String get widgetDetailsHint =>
+      'Names, titles and notes. Visible without unlocking the app.';
+
+  @override
+  String get widgetsTitle => 'Widgets';
+
+  @override
+  String widgetAdd(String name) {
+    return 'Add $name';
+  }
+
+  @override
+  String get widgetAddByHand =>
+      'You can also long-press your home screen → Widgets → YouAndMe.';
+
+  @override
+  String get widgetTasksAbout => 'What is left for today, with its times.';
+
+  @override
+  String get widgetNextAbout =>
+      'The next task and a countdown to its deadline.';
+
+  @override
+  String get widgetCheckinAbout => 'Five faces to check in right away.';
+
+  @override
+  String get widgetPointsAbout => 'Balance, level and progress.';
+
+  @override
+  String get widgetRewardAbout => 'The closest reward and what is missing.';
+
+  @override
+  String get widgetSubMoodAbout =>
+      'For the handler: the sub\'s latest check-in.';
+
+  @override
+  String get widgetReviewAbout =>
+      'For the handler: tasks and proposals waiting.';
+
+  @override
+  String get widgetProgressAbout => 'Mandatory tasks done today.';
+
+  @override
+  String get widgetCountdownAbout => 'Days to the next scene or date.';
+
+  @override
   String get pinTitle => 'PIN lock';
 
   @override

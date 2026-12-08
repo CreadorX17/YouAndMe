@@ -24,6 +24,7 @@ import '../Screens/soon_screen.dart';
 import '../Screens/summary_screen.dart';
 import '../Screens/tasks_screen.dart';
 import '../Screens/training_screen.dart';
+import '../Screens/widgets_screen.dart';
 import '../Widgets/narrow.dart';
 import 'app_shell.dart';
 
@@ -48,6 +49,7 @@ abstract final class Routes {
   static const rules = '/rules';
   static const checkin = '/checkin';
   static const chat = '/chat';
+  static const widgets = '/widgets';
   static String soon(String id) => '/soon/$id';
 }
 
@@ -89,7 +91,9 @@ GoRouter buildRouter(AppController app, AuthController auth) => GoRouter(
         GoRoute(path: Routes.gear, parentNavigatorKey: _rootKey, builder: (_, _) => const Narrow(child: GearScreen())),
         GoRoute(path: Routes.scenes, parentNavigatorKey: _rootKey, builder: (_, _) => const Narrow(child: ScenesScreen())),
         GoRoute(path: Routes.calendar, parentNavigatorKey: _rootKey, builder: (_, _) => const Narrow(child: CalendarScreen())),
-        GoRoute(path: Routes.checkin, parentNavigatorKey: _rootKey, builder: (_, _) => const Narrow(child: CheckinScreen())),
+        GoRoute(path: Routes.checkin, parentNavigatorKey: _rootKey, builder: (_, s) =>
+            Narrow(child: CheckinScreen(quickMood: int.tryParse(s.uri.queryParameters['mood'] ?? '')))),
+        GoRoute(path: Routes.widgets, parentNavigatorKey: _rootKey, builder: (_, _) => const Narrow(child: WidgetsScreen())),
         GoRoute(path: Routes.chat, parentNavigatorKey: _rootKey, builder: (_, _) => const Narrow(child: ChatScreen())),
         GoRoute(
           path: '/soon/:id',

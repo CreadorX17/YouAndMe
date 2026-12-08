@@ -6,6 +6,7 @@ import 'Controllers/auth_controller.dart';
 import 'Services/auth_service.dart';
 import 'Services/biometric_service.dart';
 import 'Services/dynamics_service.dart';
+import 'Services/home_widgets.dart';
 import 'Services/proof_service.dart';
 import 'Services/push_service.dart';
 import 'Services/storage_service.dart';
@@ -24,6 +25,7 @@ Future<void> main() async {
     watchDeadlines: true,
     push: push,
     biometrics: DeviceBiometricService.create(),
+    homeWidgets: AndroidHomeWidgets.create(),
     controller: controller,
     auth: AuthController(authService),
     dynamics: SupabaseDynamicsService(sb.Supabase.instance.client),

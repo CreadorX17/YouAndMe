@@ -59,8 +59,27 @@ class CheckInCard extends StatelessWidget {
   }
 }
 
-class CheckinScreen extends StatelessWidget {
-  const CheckinScreen({super.key});
+class CheckinScreen extends StatefulWidget {
+  const CheckinScreen({super.key, this.quickMood});
+
+  /// Ánimo elegido en el widget: abre el formulario con él ya marcado.
+  final int? quickMood;
+
+  @override
+  State<CheckinScreen> createState() => _CheckinScreenState();
+}
+
+class _CheckinScreenState extends State<CheckinScreen> {
+  @override
+  void initState() {
+    super.initState();
+    final mood = widget.quickMood;
+    if (mood != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _add(context, mood: mood.clamp(1, 5));
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -135,14 +154,14 @@ class CheckinScreen extends StatelessWidget {
     );
   }
 
-  Future<void> _add(BuildContext context) async {
+  Future<void> _add(BuildContext context, {int mood = 3}) async {
     final l = context.l;
     final app = context.appRead;
     final me = app.activeMember;
     if (me == null) return;
     final scale = [for (var i = 1; i <= 5; i++) Opt('$i', '${_faces[i - 1]}  $i')];
     final r = await showFormSheet(context, title: l.checkinNew, fields: [
-      FieldSpec('mood', l.moodLabel, FieldKind.choice, initial: '3', options: scale),
+      FieldSpec('mood', l.moodLabel, FieldKind.choice, initial: '$mood', options: scale),
       FieldSpec('energy', l.energyLabel, FieldKind.choice, initial: '3', options: [for (var i = 1; i <= 5; i++) Opt('$i', '$i / 5')]),
       FieldSpec('headspace', l.headspaceLabel, FieldKind.choice,
           initial: 'calm', options: [for (final h in _headspaces) Opt(h, _hs(l, h))]),
@@ -150,15 +169,15 @@ class CheckinScreen extends StatelessWidget {
       FieldSpec('note', l.noteLabel, FieldKind.multiline),
     ]);
     if (r == null || !context.mounted) return;
-    final mood = int.parse(r['mood'] as String);
+    final chosen = int.parse(r['mood'] as String);
     app.addCheckIn(CheckIn(
       memberId: me.id,
-      mood: mood,
+      mood: chosen,
       energy: int.parse(r['energy'] as String),
       headspace: r['headspace'] as String,
       needs: r['needs'] as List<String>,
       note: r['note'] as String,
     ));
-    toast(context, mood <= 2 ? l.lowMoodNote : l.checkinSaved);
+    toast(context, chosen <= 2 ? l.lowMoodNote : l.checkinSaved);
   }
 }

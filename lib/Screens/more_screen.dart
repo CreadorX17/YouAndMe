@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 import '../Widgets/narrow.dart';
 
 import '../Navigation/app_router.dart';
+import '../Services/home_widgets.dart';
 import '../Theme/app_theme.dart';
 import '../Widgets/app_scope.dart';
 import '../l10n/app_localizations.dart';
@@ -15,6 +17,10 @@ class MoreModule {
   final String Function(AppLocalizations) label;
   final String? route; // null = próximamente
 }
+
+/// Los widgets solo existen en Android.
+bool moduleAvailable(BuildContext context, MoreModule m) =>
+    m.id != 'widgets' || (context.read<HomeWidgets?>()?.available ?? false);
 
 final List<MoreModule> moreModules = [
   MoreModule('summary', Icons.insights_rounded, (l) => l.modSummary, route: Routes.summary),
@@ -31,6 +37,7 @@ final List<MoreModule> moreModules = [
   MoreModule('gear', Icons.checkroom_rounded, (l) => l.modGear, route: Routes.gear),
   MoreModule('calendar', Icons.calendar_month_rounded, (l) => l.modCalendar, route: Routes.calendar),
   MoreModule('chat', Icons.chat_bubble_rounded, (l) => l.modChat, route: Routes.chat),
+  MoreModule('widgets', Icons.widgets_rounded, (l) => l.widgetsTitle, route: Routes.widgets),
 ];
 
 class MoreScreen extends StatelessWidget {
@@ -53,7 +60,7 @@ class MoreScreen extends StatelessWidget {
         ),
         padding: pagePad(context, h: 12, top: 12, bottom: 12),
         children: [
-          for (final m in moreModules)
+          for (final m in moreModules.where((m) => moduleAvailable(context, m)))
             Card(
               margin: EdgeInsets.zero,
               child: InkWell(

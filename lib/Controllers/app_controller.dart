@@ -1004,6 +1004,11 @@ class AppController extends ChangeNotifier {
     commit();
   }
 
+  void setWidgetDetails(bool on) {
+    settings.widgetDetails = on;
+    commit();
+  }
+
   void unlockWithBiometrics() {
     if (!settings.biometric) return;
     locked = false;
@@ -1031,6 +1036,7 @@ class AppController extends ChangeNotifier {
       ..['pinHash'] = null
       ..['pinSalt'] = null
       ..['biometric'] = false
+      ..['widgetDetails'] = false
       ..['trustedKeys'] = <String>[];
     m['settings'] = s;
     return const JsonEncoder.withIndent(' ').convert(m);
@@ -1040,11 +1046,13 @@ class AppController extends ChangeNotifier {
     final parsed = AppData.fromJson(Map<String, dynamic>.from(jsonDecode(raw) as Map));
     final keepPin = (settings.pinHash, settings.pinSalt);
     final keepBiometric = settings.biometric;
+    final keepWidgetDetails = settings.widgetDetails;
     final keepTrusted = settings.trustedKeys;
     data = parsed;
     data.settings.pinHash = keepPin.$1;
     data.settings.pinSalt = keepPin.$2;
     data.settings.biometric = keepBiometric;
+    data.settings.widgetDetails = keepWidgetDetails;
     data.settings.trustedKeys = keepTrusted;
     commit();
   }

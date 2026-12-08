@@ -927,6 +927,135 @@ class AppLocalizationsEs extends AppLocalizations {
   String get homeSeeStats => 'Ver estadísticas';
 
   @override
+  String get widgetTasks => 'Tareas de hoy';
+
+  @override
+  String get widgetNext => 'Siguiente';
+
+  @override
+  String get widgetCheckin => '¿Cómo estás?';
+
+  @override
+  String get widgetPoints => 'Puntos';
+
+  @override
+  String get widgetReward => 'Próximo premio';
+
+  @override
+  String get widgetSubMood => 'Cómo está';
+
+  @override
+  String get widgetReview => 'Por revisar';
+
+  @override
+  String get widgetProgress => 'Progreso de hoy';
+
+  @override
+  String get widgetCountdown => 'Cuenta atrás';
+
+  @override
+  String get widgetOpen => 'Abre YouAndMe';
+
+  @override
+  String get widgetStale => 'Abre la app para ver el día de hoy';
+
+  @override
+  String widgetPending(int n) {
+    return 'Pendientes: $n';
+  }
+
+  @override
+  String get widgetAllDone => 'Todo al día';
+
+  @override
+  String get widgetNoTasks => 'Sin tareas';
+
+  @override
+  String widgetUntil(String time) {
+    return 'Hasta las $time';
+  }
+
+  @override
+  String get widgetNoDeadline => 'Sin hora límite';
+
+  @override
+  String get widgetLate => 'Plazo vencido';
+
+  @override
+  String get widgetNoRewards => 'Sin premios todavía';
+
+  @override
+  String get widgetRewardReady => 'Ya se puede canjear';
+
+  @override
+  String get widgetHandlerOnly => 'Solo para quien guía';
+
+  @override
+  String get widgetNoCheckin => 'Sin check-ins todavía';
+
+  @override
+  String get widgetNoEvents => 'Nada en el calendario';
+
+  @override
+  String get widgetToday => 'Hoy';
+
+  @override
+  String get widgetTomorrow => 'Mañana';
+
+  @override
+  String get widgetInDays => 'En %d días';
+
+  @override
+  String get widgetDetailsTitle => 'Mostrar detalles en los widgets';
+
+  @override
+  String get widgetDetailsHint =>
+      'Nombres, títulos y notas. Se ven sin desbloquear la app.';
+
+  @override
+  String get widgetsTitle => 'Widgets';
+
+  @override
+  String widgetAdd(String name) {
+    return 'Añadir $name';
+  }
+
+  @override
+  String get widgetAddByHand =>
+      'También puedes mantener pulsada la pantalla de inicio → Widgets → YouAndMe.';
+
+  @override
+  String get widgetTasksAbout => 'Lo que queda por hacer hoy, con sus horas.';
+
+  @override
+  String get widgetNextAbout =>
+      'La próxima tarea y una cuenta atrás hasta su plazo.';
+
+  @override
+  String get widgetCheckinAbout =>
+      'Cinco caritas para hacer un check-in al momento.';
+
+  @override
+  String get widgetPointsAbout => 'Saldo, nivel y progreso.';
+
+  @override
+  String get widgetRewardAbout => 'El premio más cercano y cuánto falta.';
+
+  @override
+  String get widgetSubMoodAbout =>
+      'Para quien guía: el último check-in de su sub.';
+
+  @override
+  String get widgetReviewAbout =>
+      'Para quien guía: tareas y propuestas que esperan.';
+
+  @override
+  String get widgetProgressAbout => 'Tareas obligatorias hechas hoy.';
+
+  @override
+  String get widgetCountdownAbout => 'Días para la próxima escena o fecha.';
+
+  @override
   String get pinTitle => 'Bloqueo con PIN';
 
   @override
