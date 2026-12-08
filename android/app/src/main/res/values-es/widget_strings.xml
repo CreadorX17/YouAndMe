@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="widget_open">Abre YouAndMe</string>
-    <string name="widget_name_tasks">Tareas de hoy</string>
-    <string name="widget_name_next">Siguiente orden</string>
-    <string name="widget_name_checkin">Check-in rápido</string>
-    <string name="widget_name_points">Puntos y nivel</string>
-    <string name="widget_name_reward">Próximo premio</string>
-    <string name="widget_name_sub_mood">Cómo está tu sub</string>
-    <string name="widget_name_review">Pendiente de revisar</string>
-    <string name="widget_name_progress">Progreso del día</string>
+    <string name="widget_name_tasks">Tareas</string>
+    <string name="widget_name_next">Siguiente</string>
+    <string name="widget_name_checkin">Check-in</string>
+    <string name="widget_name_points">Puntos</string>
+    <string name="widget_name_reward">Premio</string>
+    <string name="widget_name_sub_mood">Tu sub</string>
+    <string name="widget_name_review">Por revisar</string>
+    <string name="widget_name_progress">Progreso</string>
     <string name="widget_name_countdown">Cuenta atrás</string>
     <string name="widget_mood_1">Muy mal</string>
     <string name="widget_mood_2">Mal</string>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_sample_tasks">2 pending</string>
+    <string name="widget_sample_tasks_detail">Until 18:00\nUntil 21:00</string>
+    <string name="widget_sample_next">2 pending</string>
+    <string name="widget_sample_next_detail">Until 18:00</string>
+    <string name="widget_sample_level">Level 3</string>
+    <string name="widget_sample_reward">30 points to go</string>
+    <string name="widget_sample_mood">Energy 4/5</string>
+    <string name="widget_sample_review">To review</string>
+    <string name="widget_sample_countdown">In 5 days</string>
+</resources>

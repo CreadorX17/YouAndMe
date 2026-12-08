@@ -1739,7 +1739,7 @@ abstract class AppLocalizations {
   /// No description provided for @widgetTasks.
   ///
   /// In es, this message translates to:
-  /// **'Tareas de hoy'**
+  /// **'Tareas'**
   String get widgetTasks;
 
   /// No description provided for @widgetNext.
@@ -1763,13 +1763,13 @@ abstract class AppLocalizations {
   /// No description provided for @widgetReward.
   ///
   /// In es, this message translates to:
-  /// **'Próximo premio'**
+  /// **'Premio'**
   String get widgetReward;
 
   /// No description provided for @widgetSubMood.
   ///
   /// In es, this message translates to:
-  /// **'Cómo está'**
+  /// **'Tu sub'**
   String get widgetSubMood;
 
   /// No description provided for @widgetReview.
@@ -1781,7 +1781,7 @@ abstract class AppLocalizations {
   /// No description provided for @widgetProgress.
   ///
   /// In es, this message translates to:
-  /// **'Progreso de hoy'**
+  /// **'Progreso'**
   String get widgetProgress;
 
   /// No description provided for @widgetCountdown.
@@ -1889,14 +1889,38 @@ abstract class AppLocalizations {
   /// No description provided for @widgetDetailsTitle.
   ///
   /// In es, this message translates to:
-  /// **'Mostrar detalles en los widgets'**
+  /// **'Mostrar nombres y notas'**
   String get widgetDetailsTitle;
 
   /// No description provided for @widgetDetailsHint.
   ///
   /// In es, this message translates to:
-  /// **'Nombres, títulos y notas. Se ven sin desbloquear la app.'**
+  /// **'Se ven sin desbloquear la app.'**
   String get widgetDetailsHint;
+
+  /// No description provided for @widgetSampleTask1.
+  ///
+  /// In es, this message translates to:
+  /// **'Preparar el desayuno'**
+  String get widgetSampleTask1;
+
+  /// No description provided for @widgetSampleTask2.
+  ///
+  /// In es, this message translates to:
+  /// **'Leer 20 minutos'**
+  String get widgetSampleTask2;
+
+  /// No description provided for @widgetSampleReward.
+  ///
+  /// In es, this message translates to:
+  /// **'Noche de película'**
+  String get widgetSampleReward;
+
+  /// No description provided for @widgetSampleScene.
+  ///
+  /// In es, this message translates to:
+  /// **'Cena especial'**
+  String get widgetSampleScene;
 
   /// No description provided for @widgetsTitle.
   ///
@@ -1915,60 +1939,6 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'También puedes mantener pulsada la pantalla de inicio → Widgets → YouAndMe.'**
   String get widgetAddByHand;
-
-  /// No description provided for @widgetTasksAbout.
-  ///
-  /// In es, this message translates to:
-  /// **'Lo que queda por hacer hoy, con sus horas.'**
-  String get widgetTasksAbout;
-
-  /// No description provided for @widgetNextAbout.
-  ///
-  /// In es, this message translates to:
-  /// **'La próxima tarea y una cuenta atrás hasta su plazo.'**
-  String get widgetNextAbout;
-
-  /// No description provided for @widgetCheckinAbout.
-  ///
-  /// In es, this message translates to:
-  /// **'Cinco caritas para hacer un check-in al momento.'**
-  String get widgetCheckinAbout;
-
-  /// No description provided for @widgetPointsAbout.
-  ///
-  /// In es, this message translates to:
-  /// **'Saldo, nivel y progreso.'**
-  String get widgetPointsAbout;
-
-  /// No description provided for @widgetRewardAbout.
-  ///
-  /// In es, this message translates to:
-  /// **'El premio más cercano y cuánto falta.'**
-  String get widgetRewardAbout;
-
-  /// No description provided for @widgetSubMoodAbout.
-  ///
-  /// In es, this message translates to:
-  /// **'Para quien guía: el último check-in de su sub.'**
-  String get widgetSubMoodAbout;
-
-  /// No description provided for @widgetReviewAbout.
-  ///
-  /// In es, this message translates to:
-  /// **'Para quien guía: tareas y propuestas que esperan.'**
-  String get widgetReviewAbout;
-
-  /// No description provided for @widgetProgressAbout.
-  ///
-  /// In es, this message translates to:
-  /// **'Tareas obligatorias hechas hoy.'**
-  String get widgetProgressAbout;
-
-  /// No description provided for @widgetCountdownAbout.
-  ///
-  /// In es, this message translates to:
-  /// **'Días para la próxima escena o fecha.'**
-  String get widgetCountdownAbout;
 
   /// No description provided for @pinTitle.
   ///

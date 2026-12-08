@@ -925,7 +925,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeSeeStats => 'See stats';
 
   @override
-  String get widgetTasks => 'Today\'s tasks';
+  String get widgetTasks => 'Tasks';
 
   @override
   String get widgetNext => 'Up next';
@@ -937,16 +937,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get widgetPoints => 'Points';
 
   @override
-  String get widgetReward => 'Next reward';
+  String get widgetReward => 'Reward';
 
   @override
-  String get widgetSubMood => 'How they are';
+  String get widgetSubMood => 'Your sub';
 
   @override
   String get widgetReview => 'To review';
 
   @override
-  String get widgetProgress => 'Today\'s progress';
+  String get widgetProgress => 'Progress';
 
   @override
   String get widgetCountdown => 'Countdown';
@@ -1004,11 +1004,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get widgetInDays => 'In %d days';
 
   @override
-  String get widgetDetailsTitle => 'Show details on widgets';
+  String get widgetDetailsTitle => 'Show names and notes';
 
   @override
-  String get widgetDetailsHint =>
-      'Names, titles and notes. Visible without unlocking the app.';
+  String get widgetDetailsHint => 'Visible without unlocking the app.';
+
+  @override
+  String get widgetSampleTask1 => 'Make breakfast';
+
+  @override
+  String get widgetSampleTask2 => 'Read for 20 minutes';
+
+  @override
+  String get widgetSampleReward => 'Movie night';
+
+  @override
+  String get widgetSampleScene => 'Special dinner';
 
   @override
   String get widgetsTitle => 'Widgets';
@@ -1021,36 +1032,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get widgetAddByHand =>
       'You can also long-press your home screen → Widgets → YouAndMe.';
-
-  @override
-  String get widgetTasksAbout => 'What is left for today, with its times.';
-
-  @override
-  String get widgetNextAbout =>
-      'The next task and a countdown to its deadline.';
-
-  @override
-  String get widgetCheckinAbout => 'Five faces to check in right away.';
-
-  @override
-  String get widgetPointsAbout => 'Balance, level and progress.';
-
-  @override
-  String get widgetRewardAbout => 'The closest reward and what is missing.';
-
-  @override
-  String get widgetSubMoodAbout =>
-      'For the handler: the sub\'s latest check-in.';
-
-  @override
-  String get widgetReviewAbout =>
-      'For the handler: tasks and proposals waiting.';
-
-  @override
-  String get widgetProgressAbout => 'Mandatory tasks done today.';
-
-  @override
-  String get widgetCountdownAbout => 'Days to the next scene or date.';
 
   @override
   String get pinTitle => 'PIN lock';

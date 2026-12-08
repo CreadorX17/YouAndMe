@@ -1,6 +1,5 @@
-import 'dart:ui';
-
-import 'package:flutter/material.dart' show BottomSheet, Size;
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:you_and_me/Controllers/app_controller.dart';
@@ -9,7 +8,9 @@ import 'package:you_and_me/Models/app_data.dart';
 import 'package:you_and_me/Models/entities.dart';
 import 'package:you_and_me/Models/member.dart';
 import 'package:you_and_me/Services/home_widgets.dart';
+import 'package:you_and_me/Screens/widgets_screen.dart';
 import 'package:you_and_me/Services/storage_service.dart';
+import 'package:you_and_me/Theme/app_theme.dart';
 import 'package:you_and_me/app.dart';
 import 'package:you_and_me/l10n/app_localizations.dart';
 
@@ -130,13 +131,41 @@ void main() {
     ));
     await tester.pumpAndSettle();
 
-    expect(widgets.shown['tasks_title'], 'Tareas de hoy');
+    expect(widgets.shown['tasks_title'], 'Tareas');
     expect(find.byType(BottomSheet), findsOneWidget);
     await tester.ensureVisible(find.text('Guardar'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Guardar'));
     await tester.pumpAndSettle();
     expect(c.checkInsOf('sub').first.mood, 2);
+  });
+
+  testWidgets('the previews fit a narrow phone with very large text', (tester) async {
+    tester.view.physicalSize = const Size(320, 700);
+    tester.view.devicePixelRatio = 1;
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.view.reset);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    for (final details in [false, true]) {
+      final c = couple()..setWidgetDetails(details);
+      await tester.pumpWidget(ChangeNotifierProvider<AppController>.value(
+        value: c,
+        child: MaterialApp(
+          theme: AppTheme.build(c.settings.seed, Brightness.light),
+          locale: const Locale('es'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const WidgetsScreen(),
+        ),
+      ));
+      await tester.pumpAndSettle();
+      for (var i = 0; i < 20; i++) {
+        await tester.drag(find.byType(ListView), const Offset(0, -400));
+        await tester.pumpAndSettle();
+      }
+      expect(find.byTooltip('Añadir Cuenta atrás'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    }
   });
 
   testWidgets('"More" offers the widgets and adds the chosen one', (tester) async {
@@ -158,8 +187,14 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Widgets'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Añadir Tareas de hoy'));
+    // vista previa sin nombres hasta que se piden
+    expect(find.textContaining('Preparar el desayuno'), findsNothing);
+    await tester.tap(find.byTooltip('Añadir Tareas'));
     await tester.pumpAndSettle();
     expect(widgets.pinned, ['tasks']);
+
+    await tester.tap(find.text('Mostrar nombres y notas'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Preparar el desayuno'), findsWidgets);
   });
 }
