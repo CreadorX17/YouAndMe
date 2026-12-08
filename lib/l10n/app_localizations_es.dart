@@ -927,7 +927,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get homeSeeStats => 'Ver estadísticas';
 
   @override
-  String get widgetTasks => 'Tareas de hoy';
+  String get widgetTasks => 'Tareas';
 
   @override
   String get widgetNext => 'Siguiente';
@@ -939,16 +939,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get widgetPoints => 'Puntos';
 
   @override
-  String get widgetReward => 'Próximo premio';
+  String get widgetReward => 'Premio';
 
   @override
-  String get widgetSubMood => 'Cómo está';
+  String get widgetSubMood => 'Tu sub';
 
   @override
   String get widgetReview => 'Por revisar';
 
   @override
-  String get widgetProgress => 'Progreso de hoy';
+  String get widgetProgress => 'Progreso';
 
   @override
   String get widgetCountdown => 'Cuenta atrás';
@@ -1006,11 +1006,22 @@ class AppLocalizationsEs extends AppLocalizations {
   String get widgetInDays => 'En %d días';
 
   @override
-  String get widgetDetailsTitle => 'Mostrar detalles en los widgets';
+  String get widgetDetailsTitle => 'Mostrar nombres y notas';
 
   @override
-  String get widgetDetailsHint =>
-      'Nombres, títulos y notas. Se ven sin desbloquear la app.';
+  String get widgetDetailsHint => 'Se ven sin desbloquear la app.';
+
+  @override
+  String get widgetSampleTask1 => 'Preparar el desayuno';
+
+  @override
+  String get widgetSampleTask2 => 'Leer 20 minutos';
+
+  @override
+  String get widgetSampleReward => 'Noche de película';
+
+  @override
+  String get widgetSampleScene => 'Cena especial';
 
   @override
   String get widgetsTitle => 'Widgets';
@@ -1023,37 +1034,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get widgetAddByHand =>
       'También puedes mantener pulsada la pantalla de inicio → Widgets → YouAndMe.';
-
-  @override
-  String get widgetTasksAbout => 'Lo que queda por hacer hoy, con sus horas.';
-
-  @override
-  String get widgetNextAbout =>
-      'La próxima tarea y una cuenta atrás hasta su plazo.';
-
-  @override
-  String get widgetCheckinAbout =>
-      'Cinco caritas para hacer un check-in al momento.';
-
-  @override
-  String get widgetPointsAbout => 'Saldo, nivel y progreso.';
-
-  @override
-  String get widgetRewardAbout => 'El premio más cercano y cuánto falta.';
-
-  @override
-  String get widgetSubMoodAbout =>
-      'Para quien guía: el último check-in de su sub.';
-
-  @override
-  String get widgetReviewAbout =>
-      'Para quien guía: tareas y propuestas que esperan.';
-
-  @override
-  String get widgetProgressAbout => 'Tareas obligatorias hechas hoy.';
-
-  @override
-  String get widgetCountdownAbout => 'Días para la próxima escena o fecha.';
 
   @override
   String get pinTitle => 'Bloqueo con PIN';

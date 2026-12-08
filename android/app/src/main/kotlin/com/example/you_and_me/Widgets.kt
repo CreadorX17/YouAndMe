@@ -7,7 +7,12 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.os.Build
+import android.os.Bundle
 import android.os.SystemClock
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.style.RelativeSizeSpan
+import android.util.TypedValue
 import android.view.View
 import android.widget.RemoteViews
 import java.text.SimpleDateFormat
@@ -20,16 +25,20 @@ const val WIDGET_ROUTE = "widget_route"
 private const val PREFS = "home_widgets"
 
 /** Los textos llegan ya calculados desde la app; aquí solo se pintan. */
-abstract class BaseWidget(private val id: String) : AppWidgetProvider() {
+abstract class BaseWidget(private val id: String, private val layout: Int) : AppWidgetProvider() {
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
-        for (widgetId in ids) manager.updateAppWidget(widgetId, render(context))
+        for (widgetId in ids) manager.updateAppWidget(widgetId, render(context, manager.getAppWidgetOptions(widgetId)))
     }
 
-    protected open fun render(context: Context): RemoteViews {
+    override fun onAppWidgetOptionsChanged(context: Context, manager: AppWidgetManager, widgetId: Int, options: Bundle) {
+        manager.updateAppWidget(widgetId, render(context, options))
+    }
+
+    open fun render(context: Context, options: Bundle): RemoteViews {
         val data = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         fun text(key: String) = data.getString(key, "") ?: ""
 
-        val views = RemoteViews(context.packageName, R.layout.widget_info)
+        val views = RemoteViews(context.packageName, layout)
         views.setTextViewText(R.id.widget_title, text("${id}_title").ifEmpty { "YouAndMe" })
         var value = text("${id}_value")
         var detail = text("${id}_detail")
@@ -67,7 +76,12 @@ abstract class BaseWidget(private val id: String) : AppWidgetProvider() {
             if (deadline != null) detail = text("next_late")
         }
 
-        show(views, R.id.widget_value, value)
+        show(views, R.id.widget_value, styled(value))
+        // un premio con título es una frase; solo el emoji va en grande
+        if (id == "reward") {
+            val size = if (value.codePointCount(0, value.length) <= 4) 34f else 18f
+            views.setTextViewTextSize(R.id.widget_value, TypedValue.COMPLEX_UNIT_SP, size)
+        }
         show(views, R.id.widget_detail, detail.ifEmpty { if (data.all.isEmpty()) context.getString(R.string.widget_open) else "" })
         if (progress == null) {
             views.setViewVisibility(R.id.widget_progress, View.GONE)
@@ -75,11 +89,32 @@ abstract class BaseWidget(private val id: String) : AppWidgetProvider() {
             views.setViewVisibility(R.id.widget_progress, View.VISIBLE)
             views.setProgressBar(R.id.widget_progress, 100, progress!!, false)
         }
+        // En una fila baja solo caben el título y lo principal.
+        if (options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT) in 1..119) {
+            val pad = (8 * context.resources.displayMetrics.density).toInt()
+            views.setViewPadding(R.id.widget_root, pad, pad, pad, pad)
+            views.setTextViewTextSize(R.id.widget_value, TypedValue.COMPLEX_UNIT_SP, if (id == "reward") 18f else 24f)
+            views.setTextViewTextSize(R.id.widget_timer, TypedValue.COMPLEX_UNIT_SP, 24f)
+            views.setInt(R.id.widget_value, "setMaxLines", 1)
+            views.setViewVisibility(R.id.widget_progress, View.GONE)
+            val counting = deadline != null && left > 0
+            if (counting) views.setViewVisibility(R.id.widget_value, View.GONE)
+            if (counting || value.isNotEmpty()) views.setViewVisibility(R.id.widget_detail, View.GONE)
+        }
         views.setOnClickPendingIntent(R.id.widget_root, open(context, text("${id}_route")))
         return views
     }
 
-    private fun show(views: RemoteViews, view: Int, text: String) {
+    /** En las cifras, lo que sigue al número ("pts", "/ 5") va más pequeño. */
+    private fun styled(value: String): CharSequence {
+        val space = value.indexOf(' ')
+        if (id !in listOf("points", "progress") || space < 1 || !value[0].isDigit()) return value
+        return SpannableString(value).apply {
+            setSpan(RelativeSizeSpan(0.55f), space, value.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        }
+    }
+
+    private fun show(views: RemoteViews, view: Int, text: CharSequence) {
         views.setTextViewText(view, text)
         views.setViewVisibility(view, if (text.isEmpty()) View.GONE else View.VISIBLE)
     }
@@ -102,22 +137,25 @@ abstract class BaseWidget(private val id: String) : AppWidgetProvider() {
     }
 }
 
-class TasksWidget : BaseWidget("tasks")
-class NextWidget : BaseWidget("next")
-class PointsWidget : BaseWidget("points")
-class RewardWidget : BaseWidget("reward")
-class SubMoodWidget : BaseWidget("subMood")
-class ReviewWidget : BaseWidget("review")
-class ProgressWidget : BaseWidget("progress")
-class CountdownWidget : BaseWidget("countdown")
+class TasksWidget : BaseWidget("tasks", R.layout.widget_tasks)
+class NextWidget : BaseWidget("next", R.layout.widget_next)
+class PointsWidget : BaseWidget("points", R.layout.widget_points)
+class RewardWidget : BaseWidget("reward", R.layout.widget_reward)
+class SubMoodWidget : BaseWidget("subMood", R.layout.widget_sub_mood)
+class ReviewWidget : BaseWidget("review", R.layout.widget_review)
+class ProgressWidget : BaseWidget("progress", R.layout.widget_progress)
+class CountdownWidget : BaseWidget("countdown", R.layout.widget_countdown)
 
 /** Cinco caritas: cada una abre el check-in con ese ánimo marcado. */
-class CheckinWidget : BaseWidget("checkin") {
-    override fun render(context: Context): RemoteViews {
+class CheckinWidget : BaseWidget("checkin", R.layout.widget_checkin) {
+    override fun render(context: Context, options: Bundle): RemoteViews {
         val data = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val views = RemoteViews(context.packageName, R.layout.widget_checkin)
         views.setTextViewText(R.id.widget_title, data.getString("checkin_title", null) ?: "YouAndMe")
         val route = data.getString("checkin_route", "") ?: ""
+        // en una fila baja no cabe el título: quedan solo las caritas
+        val height = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT)
+        views.setViewVisibility(R.id.widget_header, if (height in 1..87) View.GONE else View.VISIBLE)
         listOf(R.id.mood1, R.id.mood2, R.id.mood3, R.id.mood4, R.id.mood5).forEachIndexed { i, face ->
             views.setOnClickPendingIntent(face, open(context, if (route.isEmpty()) "" else "$route?mood=${i + 1}"))
         }
