@@ -8,11 +8,15 @@ import '../Navigation/app_router.dart';
 import '../Widgets/app_scope.dart';
 import '../Widgets/mood_calendar.dart';
 import '../l10n/app_localizations.dart';
+import '../l10n/l10n_x.dart';
 
 /// Widgets de la pantalla de inicio. La app calcula los textos y Android solo los pinta.
 abstract class HomeWidgets {
   bool get available;
   Future<void> update(Map<String, String> data);
+
+  /// Imagen (PNG) del widget tal como lo pinta Android con esos datos. Null si no se puede.
+  Future<Uint8List?> preview(String id, Map<String, String> data, int width, int height);
 
   /// Pide al sistema poner ese widget en la pantalla de inicio. False si el lanzador no lo permite.
   Future<bool> pin(String id);
@@ -29,6 +33,8 @@ class NoHomeWidgets implements HomeWidgets {
   bool get available => false;
   @override
   Future<void> update(Map<String, String> data) async {}
+  @override
+  Future<Uint8List?> preview(String id, Map<String, String> data, int width, int height) async => null;
   @override
   Future<bool> pin(String id) async => false;
   @override
@@ -48,6 +54,10 @@ class AndroidHomeWidgets implements HomeWidgets {
 
   @override
   Future<void> update(Map<String, String> data) => _safe(() => _channel.invokeMethod<void>('update', data));
+
+  @override
+  Future<Uint8List?> preview(String id, Map<String, String> data, int width, int height) => _safe(() =>
+      _channel.invokeMethod<Uint8List>('preview', {'id': id, 'data': data, 'width': width, 'height': height}));
 
   @override
   Future<bool> pin(String id) async => await _safe(() => _channel.invokeMethod<bool>('pin', id)) ?? false;
@@ -85,8 +95,18 @@ Map<String, String> widgetData(AppController app, AppLocalizations l, {required 
   final today = dateOnly(at);
   final out = <String, String>{'day': dayKey(today), 'stale': l.widgetStale, 'open': l.widgetOpen};
 
-  void put(String id, String title, {String value = '', String detail = '', double? progress, String route = ''}) {
+  void put(String id, String title,
+      {String value = '',
+      String detail = '',
+      double? progress,
+      String chip = '',
+      String foot = '',
+      String foot2 = '',
+      String route = ''}) {
     out['${id}_title'] = title;
+    out['${id}_chip'] = chip;
+    out['${id}_foot'] = foot;
+    out['${id}_foot2'] = foot2;
     out['${id}_value'] = value;
     out['${id}_detail'] = detail;
     out['${id}_progress'] = progress == null ? '' : '${(progress.clamp(0, 1) * 100).round()}';
@@ -116,38 +136,68 @@ Map<String, String> widgetData(AppController app, AppLocalizations l, {required 
   final unit = app.settings.terms['points'] ?? l.pointsAbbr;
   String time(TaskItem t) => fmtTime(t.deadlineOn(today)!);
 
+  final week = [for (var i = 6; i >= 0; i--) DateTime(today.year, today.month, today.day - i)];
+  out['week_days'] = week.map((d) => weekdayLetter(l, d.weekday)).join(',');
+
   // ── tareas de hoy, siguiente y progreso ──
   final all = pet == null
       ? <TaskItem>[]
       : [...app.tasksOn(pet.id, today, extra: false), ...app.tasksOn(pet.id, today, extra: true)];
   final pending = all.where((t) => t.completionOn(today) == null && !t.missedOn(today) && !t.excusedOn(today)).toList()
     ..sort((a, b) => (a.hasDeadline ? a.dueMinutes : 24 * 60).compareTo(b.hasDeadline ? b.dueMinutes : 24 * 60));
+  final finished = all.where((t) => t.completionOn(today) != null).toList();
 
-  final lines = details
-      ? [for (final t in pending.take(4)) '• ${t.title}${t.hasDeadline ? ' · ${time(t)}' : ''}']
-      : [for (final t in pending.where((t) => t.hasDeadline).take(4)) l.widgetUntil(time(t))];
+  final rows = [...pending, ...finished].take(3).toList();
+  for (var i = 0; i < rows.length; i++) {
+    final t = rows[i];
+    out['tasks_r${i + 1}_text'] = details ? t.title : l.widgetTask;
+    out['tasks_r${i + 1}_time'] = t.hasDeadline ? time(t) : '';
+    out['tasks_r${i + 1}_done'] = t.completionOn(today) != null ? '1' : '';
+  }
+  final more = pending.length + finished.length - rows.length;
   put('tasks', titles['tasks']!,
-      value: pending.isEmpty ? (all.isEmpty ? l.widgetNoTasks : l.widgetAllDone) : l.widgetPending(pending.length),
-      detail: lines.join('\n'),
+      value: rows.isEmpty ? l.widgetNoTasks : '',
+      progress: rows.isEmpty ? null : finished.length / (pending.length + finished.length),
+      chip: rows.isEmpty ? '' : '${finished.length}/${pending.length + finished.length}',
+      foot: more > 0 ? l.widgetMore(more) : (rows.isNotEmpty && pending.isEmpty ? l.widgetAllDone : ''),
       route: Routes.tasks);
 
   final next = pending.firstOrNull;
   put('next', titles['next']!,
       value: next == null ? l.widgetAllDone : (details ? next.title : l.widgetPending(pending.length)),
       detail: next == null ? '' : (next.hasDeadline ? l.widgetUntil(time(next)) : l.widgetNoDeadline),
+      chip: next != null && next.hasDeadline ? time(next) : '',
+      foot: next == null ? '' : '+${l.ptsAmount(next.points, unit)}',
+      foot2: next != null && details && pending.length > 1 ? l.widgetMore(pending.length - 1) : '',
       route: Routes.tasks);
   out['next_deadline'] = next?.deadlineOn(today)?.millisecondsSinceEpoch.toString() ?? '';
   out['next_late'] = l.widgetLate;
 
   final mandatory = all.where((t) => t.mandatory).toList();
   final done = mandatory.where((t) => t.completionOn(today) != null).length;
+  final series = pet == null ? <double?>[] : app.complianceSeries(pet.id, 60, now: at);
+  var streak = 0;
+  for (final day in series.reversed) {
+    if (day == null) continue;
+    if (day < 100) break;
+    streak++;
+  }
   put('progress', titles['progress']!,
-      value: mandatory.isEmpty ? l.widgetNoTasks : '$done / ${mandatory.length}',
+      value: mandatory.isEmpty ? '' : '$done/${mandatory.length}',
+      detail: mandatory.isEmpty ? l.widgetNoTasks : '',
       progress: mandatory.isEmpty ? null : done / mandatory.length,
+      chip: streak > 1 ? '🔥 $streak' : '',
       route: Routes.tasks);
+  out['progress_week'] = series.length < 7
+      ? ''
+      : series.sublist(series.length - 7).map((v) => v == null ? -1 : v.round()).join(',');
 
   // ── check-in rápido ──
-  put('checkin', titles['checkin']!, route: Routes.checkin);
+  final mine = app.activeMember == null ? null : app.checkInsOf(app.activeMember!.id).firstOrNull;
+  final mineToday = mine != null && dateOnly(mine.at) == today ? mine : null;
+  put('checkin', titles['checkin']!,
+      chip: mineToday == null ? '' : '✓ ${fmtTime(mineToday.at)}', route: Routes.checkin);
+  out['checkin_mood'] = mineToday == null ? '' : '${mineToday.mood}';
 
   // ── puntos y premio ──
   if (pet == null) {
@@ -156,22 +206,34 @@ Map<String, String> widgetData(AppController app, AppLocalizations l, {required 
   } else {
     final balance = app.balance(pet.id);
     final level = app.level(pet.id);
+    final earnedToday = app.earned(pet.id, since: today);
     put('points', titles['points']!,
         value: l.ptsAmount(balance, unit),
-        detail: l.homeLevel(level.level),
+        detail: l.widgetToLevel(level.xpForNext - level.xp, level.level + 1),
         progress: level.progress,
+        chip: l.homeLevel(level.level),
+        foot: earnedToday > 0 ? l.widgetEarnedToday(earnedToday) : '',
         route: Routes.summary);
+    final ledger = app.ledgerOf(pet.id);
+    out['points_bars'] = [
+      for (final d in week)
+        ledger.where((e) => e.delta > 0 && dateOnly(e.at) == d).fold(0, (a, e) => a + e.delta),
+    ].join(',');
 
     final rewards = app.data.rewards.where((r) => !r.proposed && r.cost > 0).toList()..sort((a, b) => a.cost.compareTo(b.cost));
     final goal = rewards.where((r) => r.cost > balance).firstOrNull ?? rewards.lastOrNull;
     if (goal == null) {
       put('reward', titles['reward']!, detail: l.widgetNoRewards, route: Routes.rewards);
     } else {
+      final ratio = (balance / goal.cost).clamp(0.0, 1.0);
       put('reward', titles['reward']!,
-          value: details ? '${goal.emoji} ${goal.title}' : goal.emoji,
+          value: details ? goal.title : '',
           detail: goal.cost > balance ? l.missingPoints(goal.cost - balance) : l.widgetRewardReady,
-          progress: balance / goal.cost,
+          progress: ratio,
+          chip: '${(ratio * 100).floor()}%',
+          foot: '${balance.clamp(0, goal.cost)} / ${l.ptsAmount(goal.cost, unit)}',
           route: Routes.rewards);
+      out['reward_emoji'] = goal.emoji;
     }
   }
 
@@ -180,17 +242,25 @@ Map<String, String> widgetData(AppController app, AppLocalizations l, {required 
   if (watched == null) {
     put('subMood', titles['subMood']!, detail: l.widgetHandlerOnly);
   } else {
-    final c = app.checkInsOf(watched.id).firstOrNull;
-    put('subMood', titles['subMood']!,
-        value: c == null ? '' : moodFaces[(c.mood - 1).clamp(0, 4)],
-        detail: c == null
-            ? l.widgetNoCheckin
-            : [
-                '${l.energyLabel} ${c.energy}/5 · ${two(c.at.day)}/${two(c.at.month)} ${fmtTime(c.at)}',
-                if (details) watched.display,
-                if (details && c.note.isNotEmpty) c.note,
-              ].join('\n'),
-        route: Routes.checkin);
+    final history = app.checkInsOf(watched.id);
+    final c = history.firstOrNull;
+    if (c == null) {
+      put('subMood', titles['subMood']!, detail: l.widgetNoCheckin, route: Routes.checkin);
+    } else {
+      final mood = (c.mood - 1).clamp(0, 4);
+      put('subMood', titles['subMood']!,
+          value: moodFaces[mood],
+          detail: details ? [watched.display, if (c.note.isNotEmpty) c.note].join(' · ') : '',
+          chip: dateOnly(c.at) == today ? fmtTime(c.at) : '${two(c.at.day)}/${two(c.at.month)}',
+          foot: [l.widgetMood1, l.widgetMood2, l.widgetMood3, l.widgetMood4, l.widgetMood5][mood],
+          foot2: l.energyLabel,
+          route: Routes.checkin);
+      out['subMood_energy'] = '${c.energy}';
+      // el último de cada día
+      out['subMood_week'] = [
+        for (final d in week) history.where((e) => dateOnly(e.at) == d).firstOrNull?.mood ?? 0,
+      ].join(',');
+    }
   }
 
   if (!app.activeIsHandler) {
@@ -200,9 +270,9 @@ Map<String, String> widgetData(AppController app, AppLocalizations l, {required 
     final proposals = app.proposals.length;
     put('review', titles['review']!,
         value: '${reviews + proposals}',
-        detail: reviews + proposals == 0
-            ? l.widgetAllDone
-            : [if (reviews > 0) l.homePendingReviews(reviews), if (proposals > 0) l.homeProposals(proposals)].join('\n'),
+        detail: reviews + proposals == 0 ? l.widgetAllDone : '',
+        foot: reviews > 0 ? l.homePendingReviews(reviews) : '',
+        foot2: proposals > 0 ? l.homeProposals(proposals) : '',
         route: Routes.tasks);
   }
 
@@ -215,8 +285,10 @@ Map<String, String> widgetData(AppController app, AppLocalizations l, {required 
   ]..sort((a, b) => a.$1.compareTo(b.$1));
   final event = events.firstOrNull;
   put('countdown', titles['countdown']!,
-      detail: event == null ? l.widgetNoEvents : (details ? event.$2 : '${two(event.$1.day)}/${two(event.$1.month)}'),
+      detail: event == null ? l.widgetNoEvents : (details ? event.$2 : ''),
       route: Routes.calendar);
+  out['countdown_month'] = event == null ? '' : l.widgetMonths.split(',')[event.$1.month - 1];
+  out['countdown_num'] = event == null ? '' : '${event.$1.day}';
   // Android calcula los días que faltan, así el número no se queda viejo.
   out['countdown_epochDay'] =
       event == null ? '' : '${DateTime.utc(event.$1.year, event.$1.month, event.$1.day).millisecondsSinceEpoch ~/ 86400000}';

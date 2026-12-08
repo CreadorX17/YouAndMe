@@ -21,6 +21,16 @@ class MainActivity : FlutterFragmentActivity() {
                         Widgets.save(applicationContext, call.arguments as Map<*, *>)
                         result.success(null)
                     }
+                    "preview" -> {
+                        val image = runCatching {
+                            Widgets.preview(
+                                applicationContext, call.argument<String>("id")!!,
+                                call.argument<Map<String, String>>("data")!!,
+                                call.argument<Int>("width")!!, call.argument<Int>("height")!!,
+                            )
+                        }.getOrNull() // sin vista previa la pantalla sigue sirviendo
+                        result.success(image)
+                    }
                     "pin" -> result.success(Widgets.pin(this, call.arguments as String))
                     "takeLaunch" -> {
                         result.success(intent?.getStringExtra(WIDGET_ROUTE))

@@ -5,6 +5,11 @@
     <color name="widget_badge">#1FFFFFFF</color>
     <color name="widget_track">#2EFFFFFF</color>
     <color name="widget_lilac_bg">#2E2744</color>
+    <color name="widget_lilac_bg2">#3D3260</color>
+    <color name="widget_mint_bg2">#264A3C</color>
+    <color name="widget_pink_bg2">#55304A</color>
+    <color name="widget_peach_bg2">#553A27</color>
+    <color name="widget_yellow_bg2">#50441E</color>
     <color name="widget_lilac_fg">#CDBBFA</color>
     <color name="widget_mint_bg">#1D362D</color>
     <color name="widget_mint_fg">#B5E8D0</color>

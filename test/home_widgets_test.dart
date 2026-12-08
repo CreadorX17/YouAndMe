@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -10,6 +12,7 @@ import 'package:you_and_me/Models/member.dart';
 import 'package:you_and_me/Services/home_widgets.dart';
 import 'package:you_and_me/Screens/widgets_screen.dart';
 import 'package:you_and_me/Services/storage_service.dart';
+import 'package:you_and_me/Services/widget_samples.dart';
 import 'package:you_and_me/Theme/app_theme.dart';
 import 'package:you_and_me/app.dart';
 import 'package:you_and_me/l10n/app_localizations.dart';
@@ -28,6 +31,14 @@ class FakeWidgets implements HomeWidgets {
   bool get available => true;
   @override
   Future<void> update(Map<String, String> data) async => shown = data;
+  final previews = <String, Map<String, String>>{};
+
+  @override
+  Future<Uint8List?> preview(String id, Map<String, String> data, int width, int height) async {
+    previews[id] = data;
+    return null;
+  }
+
   @override
   Future<bool> pin(String id) async {
     pinned.add(id);
@@ -78,10 +89,10 @@ void main() {
   test('each widget gets its content, with details only if asked', () {
     final c = couple();
     var d = widgetData(c, es, signedIn: true, now: now);
-    expect(d['tasks_value'], 'Pendientes: 2');
-    expect(d['tasks_detail'], 'Hasta las 18:00');
+    expect(d['tasks_chip'], '0/2');
+    expect((d['tasks_r1_text'], d['tasks_r1_time']), ('Tarea', '18:00'));
     expect(d['next_deadline'], '${DateTime(2026, 12, 8, 18).millisecondsSinceEpoch}');
-    expect(d['progress_value'], '0 / 2');
+    expect(d['progress_value'], '0/2');
     expect(d['reward_progress'], '0');
     expect(d['review_detail'], 'Solo para quien guía');
     expect(d['subMood_detail'], 'Solo para quien guía');
@@ -89,7 +100,7 @@ void main() {
 
     c.setWidgetDetails(true);
     d = widgetData(c, es, signedIn: true, now: now);
-    expect(d['tasks_detail'], '• Informe secreto · 18:00\n• Agua');
+    expect((d['tasks_r1_text'], d['tasks_r2_text']), ('Informe secreto', 'Agua'));
     expect(d['next_value'], 'Informe secreto');
     expect(d['countdown_detail'], 'Noche especial');
   });
@@ -98,7 +109,8 @@ void main() {
     final c = couple(active: 'dom');
     final d = widgetData(c, es, signedIn: true, now: now);
     expect(d['subMood_value'], '🙂');
-    expect(d['subMood_detail'], 'Energía 2/5 · 08/12 10:00');
+    expect((d['subMood_foot'], d['subMood_energy'], d['subMood_chip']), ('Bien', '2', '10:00'));
+    expect(d['subMood_week'], '0,0,0,0,0,0,4');
     expect(d['review_value'], '0');
   });
 
@@ -107,6 +119,15 @@ void main() {
     expect(d['tasks_value'], '');
     expect(d['tasks_detail'], 'Abre YouAndMe');
     expect(d['subMood_value'], '');
+  });
+
+  test('the previews use made-up data that fills every widget', () {
+    final d = widgetSampleData(es, details: true, now: now);
+    expect((d['tasks_chip'], d['progress_value'], d['points_chip'], d['review_value']), ('1/3', '1/3', 'Nivel 2', '2'));
+    expect((d['progress_chip'], d['progress_week']), ('🔥 4', '100,33,100,100,100,100,-1'));
+    expect(d['subMood_week']!.split(','), hasLength(7));
+    expect(d['points_bars'], '15,25,10,30,15,20,15');
+    expect((d['countdown_num'], d['countdown_month'], d['reward_emoji']), ('13', 'DIC', '🎬'));
   });
 
   test('only known screens can be opened from outside', () {
@@ -187,14 +208,15 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Widgets'));
     await tester.pumpAndSettle();
-    // vista previa sin nombres hasta que se piden
-    expect(find.textContaining('Preparar el desayuno'), findsNothing);
+    // vista previa con datos de ejemplo, sin nombres hasta que se piden
+    expect(widgets.previews['tasks']!['tasks_r1_text'], 'Tarea');
+    expect(widgets.previews['tasks']!.values.join(), isNot(contains('Informe secreto')));
     await tester.tap(find.byTooltip('Añadir Tareas'));
     await tester.pumpAndSettle();
     expect(widgets.pinned, ['tasks']);
 
     await tester.tap(find.text('Mostrar nombres y notas'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Preparar el desayuno'), findsWidgets);
+    expect(widgets.previews['tasks']!.values, contains('Preparar el desayuno'));
   });
 }
