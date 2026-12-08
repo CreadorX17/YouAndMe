@@ -1736,6 +1736,240 @@ abstract class AppLocalizations {
   /// **'Ver estadísticas'**
   String get homeSeeStats;
 
+  /// No description provided for @widgetTasks.
+  ///
+  /// In es, this message translates to:
+  /// **'Tareas de hoy'**
+  String get widgetTasks;
+
+  /// No description provided for @widgetNext.
+  ///
+  /// In es, this message translates to:
+  /// **'Siguiente'**
+  String get widgetNext;
+
+  /// No description provided for @widgetCheckin.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cómo estás?'**
+  String get widgetCheckin;
+
+  /// No description provided for @widgetPoints.
+  ///
+  /// In es, this message translates to:
+  /// **'Puntos'**
+  String get widgetPoints;
+
+  /// No description provided for @widgetReward.
+  ///
+  /// In es, this message translates to:
+  /// **'Próximo premio'**
+  String get widgetReward;
+
+  /// No description provided for @widgetSubMood.
+  ///
+  /// In es, this message translates to:
+  /// **'Cómo está'**
+  String get widgetSubMood;
+
+  /// No description provided for @widgetReview.
+  ///
+  /// In es, this message translates to:
+  /// **'Por revisar'**
+  String get widgetReview;
+
+  /// No description provided for @widgetProgress.
+  ///
+  /// In es, this message translates to:
+  /// **'Progreso de hoy'**
+  String get widgetProgress;
+
+  /// No description provided for @widgetCountdown.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuenta atrás'**
+  String get widgetCountdown;
+
+  /// No description provided for @widgetOpen.
+  ///
+  /// In es, this message translates to:
+  /// **'Abre YouAndMe'**
+  String get widgetOpen;
+
+  /// No description provided for @widgetStale.
+  ///
+  /// In es, this message translates to:
+  /// **'Abre la app para ver el día de hoy'**
+  String get widgetStale;
+
+  /// No description provided for @widgetPending.
+  ///
+  /// In es, this message translates to:
+  /// **'Pendientes: {n}'**
+  String widgetPending(int n);
+
+  /// No description provided for @widgetAllDone.
+  ///
+  /// In es, this message translates to:
+  /// **'Todo al día'**
+  String get widgetAllDone;
+
+  /// No description provided for @widgetNoTasks.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin tareas'**
+  String get widgetNoTasks;
+
+  /// No description provided for @widgetUntil.
+  ///
+  /// In es, this message translates to:
+  /// **'Hasta las {time}'**
+  String widgetUntil(String time);
+
+  /// No description provided for @widgetNoDeadline.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin hora límite'**
+  String get widgetNoDeadline;
+
+  /// No description provided for @widgetLate.
+  ///
+  /// In es, this message translates to:
+  /// **'Plazo vencido'**
+  String get widgetLate;
+
+  /// No description provided for @widgetNoRewards.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin premios todavía'**
+  String get widgetNoRewards;
+
+  /// No description provided for @widgetRewardReady.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya se puede canjear'**
+  String get widgetRewardReady;
+
+  /// No description provided for @widgetHandlerOnly.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo para quien guía'**
+  String get widgetHandlerOnly;
+
+  /// No description provided for @widgetNoCheckin.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin check-ins todavía'**
+  String get widgetNoCheckin;
+
+  /// No description provided for @widgetNoEvents.
+  ///
+  /// In es, this message translates to:
+  /// **'Nada en el calendario'**
+  String get widgetNoEvents;
+
+  /// No description provided for @widgetToday.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy'**
+  String get widgetToday;
+
+  /// No description provided for @widgetTomorrow.
+  ///
+  /// In es, this message translates to:
+  /// **'Mañana'**
+  String get widgetTomorrow;
+
+  /// No description provided for @widgetInDays.
+  ///
+  /// In es, this message translates to:
+  /// **'En %d días'**
+  String get widgetInDays;
+
+  /// No description provided for @widgetDetailsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Mostrar detalles en los widgets'**
+  String get widgetDetailsTitle;
+
+  /// No description provided for @widgetDetailsHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombres, títulos y notas. Se ven sin desbloquear la app.'**
+  String get widgetDetailsHint;
+
+  /// No description provided for @widgetsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Widgets'**
+  String get widgetsTitle;
+
+  /// No description provided for @widgetAdd.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir {name}'**
+  String widgetAdd(String name);
+
+  /// No description provided for @widgetAddByHand.
+  ///
+  /// In es, this message translates to:
+  /// **'También puedes mantener pulsada la pantalla de inicio → Widgets → YouAndMe.'**
+  String get widgetAddByHand;
+
+  /// No description provided for @widgetTasksAbout.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que queda por hacer hoy, con sus horas.'**
+  String get widgetTasksAbout;
+
+  /// No description provided for @widgetNextAbout.
+  ///
+  /// In es, this message translates to:
+  /// **'La próxima tarea y una cuenta atrás hasta su plazo.'**
+  String get widgetNextAbout;
+
+  /// No description provided for @widgetCheckinAbout.
+  ///
+  /// In es, this message translates to:
+  /// **'Cinco caritas para hacer un check-in al momento.'**
+  String get widgetCheckinAbout;
+
+  /// No description provided for @widgetPointsAbout.
+  ///
+  /// In es, this message translates to:
+  /// **'Saldo, nivel y progreso.'**
+  String get widgetPointsAbout;
+
+  /// No description provided for @widgetRewardAbout.
+  ///
+  /// In es, this message translates to:
+  /// **'El premio más cercano y cuánto falta.'**
+  String get widgetRewardAbout;
+
+  /// No description provided for @widgetSubMoodAbout.
+  ///
+  /// In es, this message translates to:
+  /// **'Para quien guía: el último check-in de su sub.'**
+  String get widgetSubMoodAbout;
+
+  /// No description provided for @widgetReviewAbout.
+  ///
+  /// In es, this message translates to:
+  /// **'Para quien guía: tareas y propuestas que esperan.'**
+  String get widgetReviewAbout;
+
+  /// No description provided for @widgetProgressAbout.
+  ///
+  /// In es, this message translates to:
+  /// **'Tareas obligatorias hechas hoy.'**
+  String get widgetProgressAbout;
+
+  /// No description provided for @widgetCountdownAbout.
+  ///
+  /// In es, this message translates to:
+  /// **'Días para la próxima escena o fecha.'**
+  String get widgetCountdownAbout;
+
   /// No description provided for @pinTitle.
   ///
   /// In es, this message translates to:

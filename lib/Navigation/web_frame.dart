@@ -80,7 +80,8 @@ class _Sidebar extends StatelessWidget {
         item(m.icon, m.label(l), m.route ?? Routes.soon(m.id), badge: m.id == 'chat' ? unread : 0);
     const mainIds = ['summary', 'rewards'];
     final account = ['safety', 'people', 'settings'].map(mod);
-    final others = moreModules.where((m) => !mainIds.contains(m.id) && !['safety', 'people', 'settings'].contains(m.id));
+    final others = moreModules.where(
+        (m) => moduleAvailable(context, m) && !mainIds.contains(m.id) && !['safety', 'people', 'settings'].contains(m.id));
 
     return Material(
       color: scheme.surfaceContainerLow,

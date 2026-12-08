@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:go_router/go_router.dart';
@@ -11,6 +12,7 @@ import 'Navigation/app_router.dart';
 import 'Navigation/web_frame.dart';
 import 'Services/biometric_service.dart';
 import 'Services/dynamics_service.dart';
+import 'Services/home_widgets.dart';
 import 'Services/proof_service.dart';
 import 'Services/push_service.dart';
 import 'Services/sync_engine.dart';
@@ -20,7 +22,7 @@ import 'Theme/app_theme.dart';
 import 'l10n/app_localizations.dart';
 
 class YouAndMeApp extends StatefulWidget {
-  const YouAndMeApp({super.key, required this.controller, required this.auth, required this.dynamics, required this.sync, this.images, this.proofs, this.push, this.biometrics, this.watchDeadlines = false});
+  const YouAndMeApp({super.key, required this.controller, required this.auth, required this.dynamics, required this.sync, this.images, this.proofs, this.push, this.biometrics, this.homeWidgets, this.watchDeadlines = false});
   final AppController controller;
   final AuthController auth;
   final DynamicsService dynamics;
@@ -29,6 +31,7 @@ class YouAndMeApp extends StatefulWidget {
   final ProofKit? proofs;
   final PushService? push;
   final BiometricService? biometrics;
+  final HomeWidgets? homeWidgets;
 
   /// Revisa cada medio minuto si venció algún plazo con hora límite (las pruebas lo dejan apagado).
   final bool watchDeadlines;
@@ -45,6 +48,33 @@ class _YouAndMeAppState extends State<YouAndMeApp> with WidgetsBindingObserver {
   late final PushService _push = widget.push ?? NoPushService();
   late final BiometricService _biometrics = widget.biometrics ?? NoBiometricService();
   String _pushRegistered = '';
+
+  late final HomeWidgets _widgets = widget.homeWidgets ?? NoHomeWidgets();
+  bool _widgetsQueued = false;
+  Map<String, String> _widgetsShown = const {};
+
+  /// Varios cambios seguidos se pintan una sola vez.
+  void _refreshWidgets() {
+    if (!_widgets.available || _widgetsQueued) return;
+    _widgetsQueued = true;
+    scheduleMicrotask(() {
+      _widgetsQueued = false;
+      if (!mounted) return;
+      final c = widget.controller;
+      final code = c.localeCode ?? WidgetsBinding.instance.platformDispatcher.locale.languageCode;
+      final l = lookupAppLocalizations(Locale(code == 'es' ? 'es' : 'en'));
+      final data = widgetData(c, l, signedIn: widget.auth.signedIn);
+      if (mapEquals(data, _widgetsShown)) return;
+      _widgetsShown = data;
+      unawaited(_widgets.update(data));
+    });
+  }
+
+  /// Abre la pantalla del widget que se tocó.
+  void _openFromWidget(String route) {
+    if (!isWidgetRoute(route)) return;
+    route == Routes.tasks ? _router.go(route) : _router.push(route);
+  }
 
   /// Mantiene el registro de avisos al día (dinámica o idioma nuevos), si se activaron.
   void _refreshPush() {
@@ -80,6 +110,13 @@ class _YouAndMeAppState extends State<YouAndMeApp> with WidgetsBindingObserver {
     widget.sync.start();
     widget.controller.addListener(_publishKey);
     widget.controller.addListener(_refreshPush);
+    widget.controller.addListener(_refreshWidgets);
+    widget.auth.addListener(_refreshWidgets);
+    _widgets.onOpen = _openFromWidget;
+    unawaited(_widgets.takeLaunch().then((route) {
+      if (route != null && mounted) WidgetsBinding.instance.addPostFrameCallback((_) => _openFromWidget(route));
+    }));
+    _refreshWidgets();
     _refreshPush();
     _publishKey();
     _cleanProofs();
@@ -94,6 +131,9 @@ class _YouAndMeAppState extends State<YouAndMeApp> with WidgetsBindingObserver {
     _deadlineTimer?.cancel();
     widget.controller.removeListener(_publishKey);
     widget.controller.removeListener(_refreshPush);
+    widget.controller.removeListener(_refreshWidgets);
+    widget.auth.removeListener(_refreshWidgets);
+    _widgets.onOpen = null;
     _router.dispose();
     super.dispose();
   }
@@ -104,6 +144,7 @@ class _YouAndMeAppState extends State<YouAndMeApp> with WidgetsBindingObserver {
     if (state == AppLifecycleState.paused) c.lockNow();
     if (state == AppLifecycleState.resumed) {
       c.processMissed();
+      _refreshWidgets(); // puede haber cambiado el día
       _cleanProofs();
       widget.sync.syncNow();
     }
@@ -121,6 +162,7 @@ class _YouAndMeAppState extends State<YouAndMeApp> with WidgetsBindingObserver {
         Provider<ProofKit>.value(value: _proofs),
         Provider<PushService>.value(value: _push),
         Provider<BiometricService>.value(value: _biometrics),
+        Provider<HomeWidgets>.value(value: _widgets),
       ],
       child: Consumer<AppController>(builder: (context, c, _) {
         final seed = c.settings.seed;

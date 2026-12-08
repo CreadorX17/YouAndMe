@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_open">Open YouAndMe</string>
+    <string name="widget_name_tasks">Today\'s tasks</string>
+    <string name="widget_name_next">Next order</string>
+    <string name="widget_name_checkin">Quick check-in</string>
+    <string name="widget_name_points">Points and level</string>
+    <string name="widget_name_reward">Next reward</string>
+    <string name="widget_name_sub_mood">How your sub is</string>
+    <string name="widget_name_review">Waiting for review</string>
+    <string name="widget_name_progress">Today\'s progress</string>
+    <string name="widget_name_countdown">Countdown</string>
+    <string name="widget_mood_1">Very bad</string>
+    <string name="widget_mood_2">Bad</string>
+    <string name="widget_mood_3">So-so</string>
+    <string name="widget_mood_4">Good</string>
+    <string name="widget_mood_5">Very good</string>
+</resources>
