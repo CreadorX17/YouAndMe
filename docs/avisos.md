@@ -10,6 +10,7 @@ Android, con Firebase Cloud Messaging. Se activan en cada móvil en **Ajustes �
 | Tarea nueva | A quien la tiene asignada |
 | Tarea propuesta | A quien guía |
 | Tarea o foto pendiente de revisar | A quien guía |
+| Check-in nuevo | A quien guía |
 
 Como mucho un aviso cada 30 segundos por móvil, y los nuevos sustituyen al anterior.
 
@@ -20,7 +21,7 @@ El aviso solo dice «YouAndMe: tienes una novedad». No lleva texto del chat, no
 ## Piezas
 
 - App: `lib/Services/push_service.dart`.
-- Base de datos: migración `20261207000002_push.sql` (tabla `push_tokens`, disparador `records_notify`).
+- Base de datos: migración `20261207000002_push.sql` (tabla `push_tokens`, disparador `records_notify`); `20261208000001_checkin_push.sql` añade el check-in.
 - Envío: función `supabase/functions/notify`. Solo la acepta la base de datos (contraseña generada en `push_config`).
 
 ## Puesta en marcha
