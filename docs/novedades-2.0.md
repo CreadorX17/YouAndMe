@@ -1,5 +1,13 @@
 # YouAndMe 2.0
 
+## Actualización del 8 de diciembre (compilación 17)
+
+- La app queda fuera de las copias de seguridad de Android.
+- Borrar una cuenta sin pareja elimina también sus imágenes del servidor.
+- Mensaje más claro cuando una foto de prueba no se puede abrir en este móvil.
+
+Si ya tienes la 2.0, **instala encima, sin desinstalar**: así conservas tus claves de las fotos.
+
 ## Novedades
 
 - **Chat** entre quienes forman la dinámica.

@@ -23,6 +23,8 @@ Ver [producto.md](producto.md): visibles de antemano, perdonables, sin efecto du
 - Permisos de Android: internet; avisos (se piden al activarlos) y biometría. La cámara y la galería se abren con las apps del sistema, así que no se piden esos permisos.
 - Sin analíticas ni anuncios; los datos viven en el dispositivo hasta la fase de sincronización.
 - Notificaciones discretas (sin detalles en pantalla bloqueada) previstas para la fase de recordatorios.
+- Android: la app queda fuera de las copias de seguridad y del traspaso entre móviles (`data_extraction_rules.xml`), porque ahí viven la sesión y la clave de las fotos.
+- Borrar la cuenta quita antes los archivos de las dinámicas en las que no queda nadie más.
 - Solo para mayores de 18 años.
 
 ## Pruebas en foto (fase 3)
