@@ -902,7 +902,7 @@
   "proofDelete": "Borrar foto",
   "proofClose": "Cerrar",
   "proofGone": "Foto borrada o caducada",
-  "proofNotForDevice": "Esta foto no se puede abrir en este dispositivo.",
+  "proofNotForDevice": "Este móvil no puede abrir esta foto. Suele pasar si se envió antes de instalar o reinstalar la app aquí. Pide que la envíen otra vez.",
   "proofLoadError": "No se pudo cargar la foto",
   "pushTitle": "Avisos en este móvil",
   "pushSubtitle": "Mensajes, tareas nuevas y cosas por revisar. El aviso nunca muestra el contenido.",

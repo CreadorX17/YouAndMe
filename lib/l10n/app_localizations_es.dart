@@ -2156,7 +2156,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get proofNotForDevice =>
-      'Esta foto no se puede abrir en este dispositivo.';
+      'Este móvil no puede abrir esta foto. Suele pasar si se envió antes de instalar o reinstalar la app aquí. Pide que la envíen otra vez.';
 
   @override
   String get proofLoadError => 'No se pudo cargar la foto';

@@ -2154,7 +2154,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get proofGone => 'Photo deleted or expired';
 
   @override
-  String get proofNotForDevice => 'This photo cannot be opened on this device.';
+  String get proofNotForDevice =>
+      'This phone cannot open this photo. It usually means it was sent before the app was installed or reinstalled here. Ask for it to be sent again.';
 
   @override
   String get proofLoadError => 'Could not load the photo';
