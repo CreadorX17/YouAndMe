@@ -4055,7 +4055,7 @@ abstract class AppLocalizations {
   /// No description provided for @proofNotForDevice.
   ///
   /// In es, this message translates to:
-  /// **'Esta foto no se puede abrir en este dispositivo.'**
+  /// **'Este móvil no puede abrir esta foto. Suele pasar si se envió antes de instalar o reinstalar la app aquí. Pide que la envíen otra vez.'**
   String get proofNotForDevice;
 
   /// No description provided for @proofLoadError.

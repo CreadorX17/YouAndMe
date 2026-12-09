@@ -693,7 +693,7 @@
   "proofDelete": "Delete photo",
   "proofClose": "Close",
   "proofGone": "Photo deleted or expired",
-  "proofNotForDevice": "This photo cannot be opened on this device.",
+  "proofNotForDevice": "This phone cannot open this photo. It usually means it was sent before the app was installed or reinstalled here. Ask for it to be sent again.",
   "proofLoadError": "Could not load the photo",
   "pushTitle": "Notifications on this phone",
   "pushSubtitle": "Messages, new tasks and things to review. The notification never shows the content.",
