@@ -18,6 +18,13 @@ class AuthException implements Exception {
   String toString() => 'AuthException($failure)';
 }
 
+/// Dinámicas en las que `userId` es la única persona: al borrar su cuenta desaparecen enteras.
+Set<String> soleDynamics(List<Map<String, dynamic>> memberships, String userId) {
+  final mine = {for (final m in memberships) if (m['user_id'] == userId) m['dynamic_id'] as String};
+  final shared = {for (final m in memberships) if (m['user_id'] != userId) m['dynamic_id'] as String};
+  return mine.difference(shared);
+}
+
 /// Interfaz mínima de cuenta; así las pruebas usan una versión falsa sin red.
 abstract class AuthService {
   bool get isSignedIn;
@@ -100,8 +107,26 @@ class SupabaseAuthService implements AuthService {
 
   @override
   Future<void> deleteAccount() => _guard(() async {
+        // La base de datos no puede borrar archivos: se quitan antes, mientras la cuenta aún tiene acceso.
+        // Si falla, la cuenta no se borra y se puede reintentar.
+        await _removeFiles();
         await _client.rpc('delete_my_account');
         // La cuenta ya no existe: solo se cierra la sesión de este dispositivo.
         await _auth.signOut(scope: sb.SignOutScope.local);
       });
+
+  Future<void> _removeFiles() async {
+    final rows = await _client.from('memberships').select('dynamic_id, user_id');
+    for (final dynamicId in soleDynamics(rows, userId!)) {
+      for (final bucket in const ['task-images', 'task-proofs']) {
+        final files = _client.storage.from(bucket);
+        while (true) {
+          final found = await files.list(path: dynamicId);
+          if (found.isEmpty) break;
+          final removed = await files.remove([for (final f in found) '$dynamicId/${f.name}']);
+          if (removed.isEmpty) throw Exception('files not removed');
+        }
+      }
+    }
+  }
 }
