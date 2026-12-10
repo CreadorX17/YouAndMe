@@ -23,9 +23,12 @@ de la app sigue pidiéndose.
 
 ## Cuándo se actualizan
 
-Cuando la app está abierta o se vuelve a abrir. Lo que depende del día (tareas, progreso) avisa si está
-desactualizado, y las cuentas atrás se recalculan solas cada media hora. No se refrescan en segundo plano
-cuando la pareja cambia algo.
+Solos, con la app abierta o cerrada: un trabajo de Android (WorkManager) corre cada 30 minutos aproximadamente
+y poco después de medianoche. Con la app viva en segundo plano sincroniza ella misma; con la app cerrada
+arranca un motor de Flutter sin pantalla (`widgetsBackground` en `main.dart`), sincroniza y pinta los widgets.
+Android puede retrasarlo con el ahorro de batería o el reposo, y 30 minutos es el mínimo que permite. Solo hay
+trabajo programado si hay algún widget colocado o recordatorios activos. Lo que depende del día avisa si está
+desactualizado. Los cambios de la pareja aparecen en la siguiente actualización, no al instante.
 
 ## Piezas
 

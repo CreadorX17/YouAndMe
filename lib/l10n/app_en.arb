@@ -715,5 +715,21 @@
   "chatToday": "Today",
   "chatYesterday": "Yesterday",
   "chatDeleteTitle": "Delete this message?",
-  "chatDeleteBody": "It is deleted for everyone in the group."
+  "chatDeleteBody": "It is deleted for everyone in the group.",
+  "reminderChannel": "Task reminders",
+  "reminderBeforeTitle": "Task due soon",
+  "reminderBeforeGeneric": "A task is due in {when}.",
+  "reminderBeforeNamed": "“{task}” is due at {time}.",
+  "reminderDailyTitle": "Your tasks today",
+  "reminderDaily": "{n, plural, one{You have 1 task left today.} other{You have {n} tasks left today.}}",
+  "reminderMinutes": "{n, plural, one{1 minute} other{{n} minutes}}",
+  "reminderHours": "{n, plural, one{1 hour} other{{n} hours}}",
+  "remindersTitle": "Task reminders",
+  "remindersSubtitle": "Notifications on this phone so nothing slips. Everyone picks their own.",
+  "remindersDenied": "Turn on YouAndMe notifications in your phone settings.",
+  "remindersBefore": "Before the deadline",
+  "remindersBeforeHow": "Remind me this long before:",
+  "remindersDaily": "Daily summary",
+  "remindersDailyAt": "At {time}",
+  "remindersNames": "Task names only appear if you turn on “Show names and notes” in Widgets."
 }

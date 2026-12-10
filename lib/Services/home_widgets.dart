@@ -26,6 +26,9 @@ abstract class HomeWidgets {
 
   /// Toques con la app ya abierta.
   set onOpen(void Function(String route)? handler);
+
+  /// Android pide poner los widgets al día mientras la app está en segundo plano.
+  set onRefresh(Future<void> Function()? handler);
 }
 
 class NoHomeWidgets implements HomeWidgets {
@@ -41,10 +44,21 @@ class NoHomeWidgets implements HomeWidgets {
   Future<String?> takeLaunch() async => null;
   @override
   set onOpen(void Function(String route)? handler) {}
+  @override
+  set onRefresh(Future<void> Function()? handler) {}
 }
 
 class AndroidHomeWidgets implements HomeWidgets {
+  AndroidHomeWidgets() {
+    _channel.setMethodCallHandler((call) async {
+      if (call.method == 'open') _onOpen?.call(call.arguments as String);
+      if (call.method == 'refresh') await _onRefresh?.call();
+    });
+  }
+
   static const _channel = MethodChannel('youandme/widgets');
+  void Function(String route)? _onOpen;
+  Future<void> Function()? _onRefresh;
 
   static HomeWidgets create() =>
       !kIsWeb && defaultTargetPlatform == TargetPlatform.android ? AndroidHomeWidgets() : NoHomeWidgets();
@@ -66,11 +80,10 @@ class AndroidHomeWidgets implements HomeWidgets {
   Future<String?> takeLaunch() => _safe(() => _channel.invokeMethod<String>('takeLaunch'));
 
   @override
-  set onOpen(void Function(String route)? handler) => _channel.setMethodCallHandler(handler == null
-      ? null
-      : (call) async {
-          if (call.method == 'open') handler(call.arguments as String);
-        });
+  set onOpen(void Function(String route)? handler) => _onOpen = handler;
+
+  @override
+  set onRefresh(Future<void> Function()? handler) => _onRefresh = handler;
 
   Future<T?> _safe<T>(Future<T?> Function() action) async {
     try {

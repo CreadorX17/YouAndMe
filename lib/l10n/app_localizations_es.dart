@@ -2224,4 +2224,85 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get chatDeleteBody => 'Se borra para todas las personas del grupo.';
+
+  @override
+  String get reminderChannel => 'Recordatorios de tareas';
+
+  @override
+  String get reminderBeforeTitle => 'Tarea por vencer';
+
+  @override
+  String reminderBeforeGeneric(String when) {
+    return 'Una tarea vence en $when.';
+  }
+
+  @override
+  String reminderBeforeNamed(String task, String time) {
+    return '«$task» vence a las $time.';
+  }
+
+  @override
+  String get reminderDailyTitle => 'Tus tareas de hoy';
+
+  @override
+  String reminderDaily(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Hoy tienes $n tareas pendientes.',
+      one: 'Hoy tienes 1 tarea pendiente.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reminderMinutes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n minutos',
+      one: '1 minuto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reminderHours(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n horas',
+      one: '1 hora',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get remindersTitle => 'Recordatorios de tareas';
+
+  @override
+  String get remindersSubtitle =>
+      'Avisos en este móvil para que no se te pasen. Cada persona elige los suyos.';
+
+  @override
+  String get remindersDenied =>
+      'Activa los avisos de YouAndMe en los ajustes del móvil.';
+
+  @override
+  String get remindersBefore => 'Antes de la hora límite';
+
+  @override
+  String get remindersBeforeHow => 'Avisar con esta antelación:';
+
+  @override
+  String get remindersDaily => 'Resumen del día';
+
+  @override
+  String remindersDailyAt(String time) {
+    return 'A las $time';
+  }
+
+  @override
+  String get remindersNames =>
+      'Los nombres de las tareas solo salen si activas «Mostrar nombres y notas» en Widgets.';
 }
