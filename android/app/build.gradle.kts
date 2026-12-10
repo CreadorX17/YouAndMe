@@ -51,6 +51,7 @@ android {
         release {
             // Sin key.properties se firma con la clave de depuración: vale para probar, no para repartir.
             signingConfig = signingConfigs.getByName(if (keyFile.exists()) "release" else "debug")
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
 }
