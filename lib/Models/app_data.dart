@@ -35,6 +35,11 @@ class Settings {
     this.push = false,
     this.biometric = false,
     this.widgetDetails = false,
+    this.remindTasks = false,
+    this.remindBefore = true,
+    this.remindBeforeMinutes = 60,
+    this.remindDaily = true,
+    this.remindDailyMinutes = 540,
     Map<String, String>? chatSeen,
     Set<String>? trustedKeys,
   })  : modules = modules ?? moduleIds.toSet(),
@@ -59,6 +64,11 @@ class Settings {
   bool push; // avisos en este dispositivo (no se sincroniza)
   bool widgetDetails; // nombres y títulos visibles en los widgets (de cada dispositivo)
   bool biometric; // pedir huella o rostro al abrir (de cada dispositivo)
+  bool remindTasks; // recordatorios de tareas en este dispositivo (no se sincroniza)
+  bool remindBefore; // avisar antes de la hora límite
+  int remindBeforeMinutes; // cuánto antes
+  bool remindDaily; // resumen del día
+  int remindDailyMinutes; // hora del resumen, en minutos desde medianoche
   Map<String, String> chatSeen; // por persona: última vez que abrió el chat en este dispositivo (ISO; no se sincroniza)
   Set<String> trustedKeys; // claves públicas comparadas en persona (de cada dispositivo)
   String dynamicId; // dinámica del servidor a la que está vinculada esta cuenta ('' = sin vincular)
@@ -84,6 +94,11 @@ class Settings {
         'push': push,
         'biometric': biometric,
         'widgetDetails': widgetDetails,
+        'remindTasks': remindTasks,
+        'remindBefore': remindBefore,
+        'remindBeforeMinutes': remindBeforeMinutes,
+        'remindDaily': remindDaily,
+        'remindDailyMinutes': remindDailyMinutes,
         'chatSeen': chatSeen,
         'trustedKeys': trustedKeys.toList(),
       };
@@ -109,6 +124,11 @@ class Settings {
         push: jBool(j, 'push'),
         biometric: jBool(j, 'biometric'),
         widgetDetails: jBool(j, 'widgetDetails'),
+        remindTasks: jBool(j, 'remindTasks'),
+        remindBefore: jBool(j, 'remindBefore', true),
+        remindBeforeMinutes: jInt(j, 'remindBeforeMinutes', 60),
+        remindDaily: jBool(j, 'remindDaily', true),
+        remindDailyMinutes: jInt(j, 'remindDailyMinutes', 540),
         chatSeen: Map<String, String>.from((j['chatSeen'] as Map?) ?? const {}),
         trustedKeys: jStrList(j, 'trustedKeys').toSet(),
       );

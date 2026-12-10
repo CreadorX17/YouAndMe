@@ -32,3 +32,16 @@ El aviso solo dice «YouAndMe: tienes una novedad». No lleva texto del chat, no
 ## Pendiente
 
 Avisos en la web (iPhone y PC).
+
+## Recordatorios de tareas (en el móvil)
+
+Se activan en **Ajustes → Recordatorios de tareas**, desactivados por defecto, y cada persona elige los suyos:
+
+- **Antes de la hora límite:** 10 min, 30 min, 1 h (por defecto) o 2 h antes.
+- **Resumen del día:** a la hora que quiera (por defecto 9:00), con cuántas tareas obligatorias quedan.
+
+Son avisos locales: Android los lanza a su hora sin internet ni servidor (`Reminders.kt`, `lib/Services/reminders.dart`).
+Se reprograman al abrir la app, tras sincronizar, al reiniciar el móvil y desde el trabajo en segundo plano de los
+widgets. Nunca avisan en pausa. Por defecto no llevan nombres de tareas (solo cuántas y cuándo); los nombres salen
+si se activa «Mostrar nombres y notas» en Widgets. Con el móvil bloqueado solo se lee «YouAndMe». Android 12+ puede
+retrasar un aviso unos minutos con el móvil en reposo (no se pide el permiso de alarmas exactas).

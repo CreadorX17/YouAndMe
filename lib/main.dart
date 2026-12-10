@@ -9,6 +9,7 @@ import 'Services/biometric_service.dart';
 import 'Services/dynamics_service.dart';
 import 'Services/home_widgets.dart';
 import 'Services/proof_service.dart';
+import 'Services/reminders.dart';
 import 'Services/push_service.dart';
 import 'Services/storage_service.dart';
 import 'Services/sync_engine.dart';
@@ -28,6 +29,7 @@ Future<void> main() async {
     push: push,
     biometrics: DeviceBiometricService.create(),
     homeWidgets: AndroidHomeWidgets.create(),
+    reminders: AndroidReminderScheduler.create(),
     controller: controller,
     auth: AuthController(authService),
     dynamics: SupabaseDynamicsService(sb.Supabase.instance.client),
@@ -47,13 +49,14 @@ Future<void> widgetsBackground(List<String> args) async {
     final auth = await SupabaseAuthService.init();
     final controller = AppController(StorageService());
     final sync = SyncEngine(controller, SupabaseSyncRemote(sb.Supabase.instance.client), debounce: null, pollEvery: null);
-    final data = await backgroundWidgetData(
+    final result = await backgroundRefresh(
       app: controller,
       sync: sync.syncNow,
       signedIn: auth.isSignedIn,
       languageCode: args.isEmpty ? 'en' : args.first,
     );
-    await channel.invokeMethod<void>('update', data);
+    await channel.invokeMethod<void>('update', result.widgets);
+    await channel.invokeMethod<void>('reminders', reminderPayload(result.reminders, result.channelName));
     sync.dispose();
   } catch (_) {
     // un fallo aquí no debe molestar: los widgets conservan lo último que mostraban

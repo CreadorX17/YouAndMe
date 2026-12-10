@@ -2222,4 +2222,85 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chatDeleteBody => 'It is deleted for everyone in the group.';
+
+  @override
+  String get reminderChannel => 'Task reminders';
+
+  @override
+  String get reminderBeforeTitle => 'Task due soon';
+
+  @override
+  String reminderBeforeGeneric(String when) {
+    return 'A task is due in $when.';
+  }
+
+  @override
+  String reminderBeforeNamed(String task, String time) {
+    return '“$task” is due at $time.';
+  }
+
+  @override
+  String get reminderDailyTitle => 'Your tasks today';
+
+  @override
+  String reminderDaily(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'You have $n tasks left today.',
+      one: 'You have 1 task left today.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reminderMinutes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n minutes',
+      one: '1 minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reminderHours(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n hours',
+      one: '1 hour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get remindersTitle => 'Task reminders';
+
+  @override
+  String get remindersSubtitle =>
+      'Notifications on this phone so nothing slips. Everyone picks their own.';
+
+  @override
+  String get remindersDenied =>
+      'Turn on YouAndMe notifications in your phone settings.';
+
+  @override
+  String get remindersBefore => 'Before the deadline';
+
+  @override
+  String get remindersBeforeHow => 'Remind me this long before:';
+
+  @override
+  String get remindersDaily => 'Daily summary';
+
+  @override
+  String remindersDailyAt(String time) {
+    return 'At $time';
+  }
+
+  @override
+  String get remindersNames =>
+      'Task names only appear if you turn on “Show names and notes” in Widgets.';
 }

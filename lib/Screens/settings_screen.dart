@@ -17,6 +17,7 @@ import '../Widgets/pin_pad.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/l10n_x.dart';
 import 'keys_screen.dart';
+import 'reminders_settings.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -164,6 +165,7 @@ class SettingsScreen extends StatelessWidget {
             onTap: () => _invite(context),
           ),
         ],
+        ...reminderSettings(context),
         title(l.language),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),

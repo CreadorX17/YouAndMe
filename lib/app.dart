@@ -15,6 +15,7 @@ import 'Services/dynamics_service.dart';
 import 'Services/home_widgets.dart';
 import 'Services/proof_service.dart';
 import 'Services/push_service.dart';
+import 'Services/reminders.dart';
 import 'Services/sync_engine.dart';
 import 'Services/task_image_service.dart';
 import 'Screens/lock_screen.dart';
@@ -22,7 +23,7 @@ import 'Theme/app_theme.dart';
 import 'l10n/app_localizations.dart';
 
 class YouAndMeApp extends StatefulWidget {
-  const YouAndMeApp({super.key, required this.controller, required this.auth, required this.dynamics, required this.sync, this.images, this.proofs, this.push, this.biometrics, this.homeWidgets, this.watchDeadlines = false});
+  const YouAndMeApp({super.key, required this.controller, required this.auth, required this.dynamics, required this.sync, this.images, this.proofs, this.push, this.biometrics, this.homeWidgets, this.reminders, this.watchDeadlines = false});
   final AppController controller;
   final AuthController auth;
   final DynamicsService dynamics;
@@ -32,6 +33,7 @@ class YouAndMeApp extends StatefulWidget {
   final PushService? push;
   final BiometricService? biometrics;
   final HomeWidgets? homeWidgets;
+  final ReminderScheduler? reminders;
 
   /// Revisa cada medio minuto si venció algún plazo con hora límite (las pruebas lo dejan apagado).
   final bool watchDeadlines;
@@ -52,6 +54,27 @@ class _YouAndMeAppState extends State<YouAndMeApp> with WidgetsBindingObserver {
   late final HomeWidgets _widgets = widget.homeWidgets ?? NoHomeWidgets();
   bool _widgetsQueued = false;
   Map<String, String> _widgetsShown = const {};
+
+  late final ReminderScheduler _reminders = widget.reminders ?? NoReminderScheduler();
+  List<Reminder>? _remindersShown;
+  bool _remindersQueued = false;
+
+  /// Deja programados los avisos de tareas de las próximas horas; solo se reprograma si cambian.
+  void _refreshReminders() {
+    if (!_reminders.available || _remindersQueued) return;
+    _remindersQueued = true;
+    scheduleMicrotask(() {
+      _remindersQueued = false;
+      if (!mounted) return;
+      final c = widget.controller;
+      final code = c.localeCode ?? WidgetsBinding.instance.platformDispatcher.locale.languageCode;
+      final l = lookupAppLocalizations(Locale(code == 'es' ? 'es' : 'en'));
+      final items = widget.auth.signedIn ? upcomingReminders(c, l) : const <Reminder>[];
+      if (_remindersShown != null && listEquals(items, _remindersShown)) return;
+      _remindersShown = items;
+      unawaited(_reminders.schedule(items, l.reminderChannel));
+    });
+  }
 
   /// Varios cambios seguidos se pintan una sola vez.
   void _refreshWidgets() {
@@ -75,7 +98,9 @@ class _YouAndMeAppState extends State<YouAndMeApp> with WidgetsBindingObserver {
     await widget.sync.syncNow();
     if (!mounted) return;
     _widgetsShown = const {};
+    _remindersShown = null;
     _refreshWidgets();
+    _refreshReminders();
   }
 
   /// Abre la pantalla del widget que se tocó.
@@ -119,13 +144,16 @@ class _YouAndMeAppState extends State<YouAndMeApp> with WidgetsBindingObserver {
     widget.controller.addListener(_publishKey);
     widget.controller.addListener(_refreshPush);
     widget.controller.addListener(_refreshWidgets);
+    widget.controller.addListener(_refreshReminders);
     widget.auth.addListener(_refreshWidgets);
+    widget.auth.addListener(_refreshReminders);
     _widgets.onOpen = _openFromWidget;
     _widgets.onRefresh = _refreshInBackground;
     unawaited(_widgets.takeLaunch().then((route) {
       if (route != null && mounted) WidgetsBinding.instance.addPostFrameCallback((_) => _openFromWidget(route));
     }));
     _refreshWidgets();
+    _refreshReminders();
     _refreshPush();
     _publishKey();
     _cleanProofs();
@@ -141,7 +169,9 @@ class _YouAndMeAppState extends State<YouAndMeApp> with WidgetsBindingObserver {
     widget.controller.removeListener(_publishKey);
     widget.controller.removeListener(_refreshPush);
     widget.controller.removeListener(_refreshWidgets);
+    widget.controller.removeListener(_refreshReminders);
     widget.auth.removeListener(_refreshWidgets);
+    widget.auth.removeListener(_refreshReminders);
     _widgets.onOpen = null;
     _widgets.onRefresh = null;
     _router.dispose();
@@ -155,6 +185,7 @@ class _YouAndMeAppState extends State<YouAndMeApp> with WidgetsBindingObserver {
     if (state == AppLifecycleState.resumed) {
       c.processMissed();
       _refreshWidgets(); // puede haber cambiado el día
+      _refreshReminders();
       _cleanProofs();
       widget.sync.syncNow();
     }
@@ -173,6 +204,7 @@ class _YouAndMeAppState extends State<YouAndMeApp> with WidgetsBindingObserver {
         Provider<PushService>.value(value: _push),
         Provider<BiometricService>.value(value: _biometrics),
         Provider<HomeWidgets>.value(value: _widgets),
+        Provider<ReminderScheduler>.value(value: _reminders),
       ],
       child: Consumer<AppController>(builder: (context, c, _) {
         final seed = c.settings.seed;

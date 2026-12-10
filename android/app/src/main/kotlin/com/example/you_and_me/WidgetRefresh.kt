@@ -54,6 +54,7 @@ object WidgetRefresh {
 /** Tras actualizar la app se retoma el trabajo, porque el sistema no avisa a los widgets ya colocados. */
 class WidgetRefreshReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
+        Reminders.rearm(context)
         if (Widgets.anyPlaced(context)) WidgetRefresh.schedule(context)
     }
 }
@@ -61,7 +62,7 @@ class WidgetRefreshReceiver : BroadcastReceiver() {
 class WidgetRefreshWorker(context: Context, params: WorkerParameters) : Worker(context, params) {
     override fun doWork(): Result {
         val context = applicationContext
-        if (!Widgets.anyPlaced(context)) {
+        if (!Widgets.anyPlaced(context) && !Reminders.wanted(context)) {
             WidgetRefresh.cancel(context)
             return Result.success()
         }
@@ -89,6 +90,11 @@ class WidgetRefreshWorker(context: Context, params: WorkerParameters) : Worker(c
                         when (call.method) {
                             "update" -> {
                                 Widgets.save(context, call.arguments as Map<*, *>)
+                                result.success(null)
+                            }
+                            "reminders" -> {
+                                @Suppress("UNCHECKED_CAST")
+                                Reminders.set(context, call.arguments as List<Map<*, *>>)
                                 result.success(null)
                             }
                             "done" -> {

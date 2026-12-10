@@ -1,6 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.USE_BIOMETRIC"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <application
         android:label="YouAndMe"
         android:name="${applicationName}"
@@ -41,8 +43,11 @@
         <receiver android:name=".WidgetRefreshReceiver" android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
             </intent-filter>
         </receiver>
+        <!-- Avisos de tareas a su hora -->
+        <receiver android:name=".ReminderReceiver" android:exported="false"/>
         <!-- Widgets de la pantalla de inicio -->
         <receiver android:name=".TasksWidget" android:exported="false" android:label="@string/widget_name_tasks">
             <intent-filter>

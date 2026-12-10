@@ -4177,6 +4177,102 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Se borra para todas las personas del grupo.'**
   String get chatDeleteBody;
+
+  /// No description provided for @reminderChannel.
+  ///
+  /// In es, this message translates to:
+  /// **'Recordatorios de tareas'**
+  String get reminderChannel;
+
+  /// No description provided for @reminderBeforeTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Tarea por vencer'**
+  String get reminderBeforeTitle;
+
+  /// No description provided for @reminderBeforeGeneric.
+  ///
+  /// In es, this message translates to:
+  /// **'Una tarea vence en {when}.'**
+  String reminderBeforeGeneric(String when);
+
+  /// No description provided for @reminderBeforeNamed.
+  ///
+  /// In es, this message translates to:
+  /// **'«{task}» vence a las {time}.'**
+  String reminderBeforeNamed(String task, String time);
+
+  /// No description provided for @reminderDailyTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Tus tareas de hoy'**
+  String get reminderDailyTitle;
+
+  /// No description provided for @reminderDaily.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, one{Hoy tienes 1 tarea pendiente.} other{Hoy tienes {n} tareas pendientes.}}'**
+  String reminderDaily(int n);
+
+  /// No description provided for @reminderMinutes.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, one{1 minuto} other{{n} minutos}}'**
+  String reminderMinutes(int n);
+
+  /// No description provided for @reminderHours.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, one{1 hora} other{{n} horas}}'**
+  String reminderHours(int n);
+
+  /// No description provided for @remindersTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Recordatorios de tareas'**
+  String get remindersTitle;
+
+  /// No description provided for @remindersSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Avisos en este móvil para que no se te pasen. Cada persona elige los suyos.'**
+  String get remindersSubtitle;
+
+  /// No description provided for @remindersDenied.
+  ///
+  /// In es, this message translates to:
+  /// **'Activa los avisos de YouAndMe en los ajustes del móvil.'**
+  String get remindersDenied;
+
+  /// No description provided for @remindersBefore.
+  ///
+  /// In es, this message translates to:
+  /// **'Antes de la hora límite'**
+  String get remindersBefore;
+
+  /// No description provided for @remindersBeforeHow.
+  ///
+  /// In es, this message translates to:
+  /// **'Avisar con esta antelación:'**
+  String get remindersBeforeHow;
+
+  /// No description provided for @remindersDaily.
+  ///
+  /// In es, this message translates to:
+  /// **'Resumen del día'**
+  String get remindersDaily;
+
+  /// No description provided for @remindersDailyAt.
+  ///
+  /// In es, this message translates to:
+  /// **'A las {time}'**
+  String remindersDailyAt(String time);
+
+  /// No description provided for @remindersNames.
+  ///
+  /// In es, this message translates to:
+  /// **'Los nombres de las tareas solo salen si activas «Mostrar nombres y notas» en Widgets.'**
+  String get remindersNames;
 }
 
 class _AppLocalizationsDelegate

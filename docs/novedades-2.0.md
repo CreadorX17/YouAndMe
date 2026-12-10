@@ -1,5 +1,10 @@
 # YouAndMe 2.0
 
+## Actualización del 10 de diciembre (compilación 18)
+
+- **Los widgets se actualizan solos**, también con la app cerrada: cada 30 minutos aproximadamente y pasada la medianoche.
+- **Recordatorios de tareas** (Ajustes → Recordatorios de tareas): cada persona elige si quiere un aviso antes de la hora límite (por defecto, 1 hora antes) y/o un resumen del día a la hora que prefiera. Desactivados por defecto.
+
 ## Actualización del 8 de diciembre (compilación 17)
 
 - La app queda fuera de las copias de seguridad de Android.

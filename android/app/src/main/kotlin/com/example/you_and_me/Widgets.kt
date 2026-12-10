@@ -38,7 +38,7 @@ abstract class BaseWidget(private val id: String, private val layout: Int) : App
     override fun onEnabled(context: Context) = WidgetRefresh.schedule(context)
 
     override fun onDisabled(context: Context) {
-        if (!Widgets.anyPlaced(context)) WidgetRefresh.cancel(context)
+        if (!Widgets.anyPlaced(context) && !Reminders.wanted(context)) WidgetRefresh.cancel(context)
     }
 
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
