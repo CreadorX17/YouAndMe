@@ -70,6 +70,14 @@ class _YouAndMeAppState extends State<YouAndMeApp> with WidgetsBindingObserver {
     });
   }
 
+  /// Android pide poner los widgets al día con la app en segundo plano: se sincroniza y se vuelve a pintar.
+  Future<void> _refreshInBackground() async {
+    await widget.sync.syncNow();
+    if (!mounted) return;
+    _widgetsShown = const {};
+    _refreshWidgets();
+  }
+
   /// Abre la pantalla del widget que se tocó.
   void _openFromWidget(String route) {
     if (!isWidgetRoute(route)) return;
@@ -113,6 +121,7 @@ class _YouAndMeAppState extends State<YouAndMeApp> with WidgetsBindingObserver {
     widget.controller.addListener(_refreshWidgets);
     widget.auth.addListener(_refreshWidgets);
     _widgets.onOpen = _openFromWidget;
+    _widgets.onRefresh = _refreshInBackground;
     unawaited(_widgets.takeLaunch().then((route) {
       if (route != null && mounted) WidgetsBinding.instance.addPostFrameCallback((_) => _openFromWidget(route));
     }));
@@ -134,6 +143,7 @@ class _YouAndMeAppState extends State<YouAndMeApp> with WidgetsBindingObserver {
     widget.controller.removeListener(_refreshWidgets);
     widget.auth.removeListener(_refreshWidgets);
     _widgets.onOpen = null;
+    _widgets.onRefresh = null;
     _router.dispose();
     super.dispose();
   }

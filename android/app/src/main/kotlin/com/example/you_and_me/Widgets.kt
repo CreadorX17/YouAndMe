@@ -35,6 +35,12 @@ private fun stored(context: Context): Map<String, String> =
 
 /** Los textos llegan ya calculados desde la app; aquí solo se pintan. */
 abstract class BaseWidget(private val id: String, private val layout: Int) : AppWidgetProvider() {
+    override fun onEnabled(context: Context) = WidgetRefresh.schedule(context)
+
+    override fun onDisabled(context: Context) {
+        if (!Widgets.anyPlaced(context)) WidgetRefresh.cancel(context)
+    }
+
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
         val data = stored(context)
         for (widgetId in ids) {
@@ -301,6 +307,12 @@ object Widgets {
         val manager = AppWidgetManager.getInstance(context)
         if (!manager.isRequestPinAppWidgetSupported) return false
         return manager.requestPinAppWidget(ComponentName(context, provider), null, null)
+    }
+
+    /** Hay algún widget de YouAndMe en la pantalla de inicio. */
+    fun anyPlaced(context: Context): Boolean {
+        val manager = AppWidgetManager.getInstance(context)
+        return providers.values.any { manager.getAppWidgetIds(ComponentName(context, it)).isNotEmpty() }
     }
 
     fun save(context: Context, data: Map<*, *>) {

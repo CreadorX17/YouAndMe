@@ -49,6 +49,8 @@ class FakeWidgets implements HomeWidgets {
   Future<String?> takeLaunch() async => launch;
   @override
   set onOpen(void Function(String route)? handler) => open = handler;
+  @override
+  set onRefresh(Future<void> Function()? handler) {}
 }
 
 void main() {

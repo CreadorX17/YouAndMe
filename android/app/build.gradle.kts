@@ -64,6 +64,8 @@ kotlin {
 dependencies {
     // Temas AppCompat: sin ellos el diálogo de huella falla en Android 8 o anterior.
     implementation("androidx.appcompat:appcompat:1.7.0")
+    // Pone los widgets al día aunque la app esté cerrada.
+    implementation("androidx.work:work-runtime:2.10.0")
 }
 
 flutter {

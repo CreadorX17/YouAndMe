@@ -12,9 +12,18 @@ import io.flutter.plugin.common.MethodChannel
 class MainActivity : FlutterFragmentActivity() {
     private var widgets: MethodChannel? = null
 
+    companion object {
+        /** Canal de la app abierta (o viva en segundo plano); null si no hay pantalla de Flutter. */
+        @Volatile var channel: MethodChannel? = null
+
+        /** Se abrió la app: el trabajo en segundo plano debe apartarse. */
+        @Volatile var opened = false
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         widgets = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "youandme/widgets").also {
+            channel = it
             it.setMethodCallHandler { call, result ->
                 when (call.method) {
                     "update" -> {
@@ -42,6 +51,11 @@ class MainActivity : FlutterFragmentActivity() {
         }
     }
 
+    override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+        channel = null
+        super.cleanUpFlutterEngine(flutterEngine)
+    }
+
     // Toque en un widget con la app ya abierta.
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
@@ -49,7 +63,10 @@ class MainActivity : FlutterFragmentActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        opened = true
         super.onCreate(savedInstanceState)
+        // Los widgets que ya estaban puestos antes de esta versión empiezan a actualizarse solos.
+        if (Widgets.anyPlaced(applicationContext)) WidgetRefresh.schedule(applicationContext)
         // La lista de apps recientes no muestra lo que había en pantalla.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             setRecentsScreenshotEnabled(false) // las capturas de pantalla siguen funcionando

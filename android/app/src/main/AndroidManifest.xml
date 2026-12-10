@@ -37,6 +37,12 @@
                 <data android:scheme="io.supabase.youandme" android:host="login-callback"/>
             </intent-filter>
         </activity>
+        <!-- Tras actualizar la app se retoma la actualización automática de los widgets -->
+        <receiver android:name=".WidgetRefreshReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+            </intent-filter>
+        </receiver>
         <!-- Widgets de la pantalla de inicio -->
         <receiver android:name=".TasksWidget" android:exported="false" android:label="@string/widget_name_tasks">
             <intent-filter>
